@@ -1,0 +1,55 @@
+# Content review register
+
+Last review: **2026-12-07**. Re-run the checks below at least once per semester and before any presentation or wider release.
+
+## How content was checked
+
+| Check | Method | Result |
+|---|---|---|
+| Official links | Every URL was requested with `curl -L` and its final HTTP status recorded. Links that returned **200** carry `verified: '2026-12-07'` and show “Link checked 2026-12-07” on the site. | 90 candidate URLs checked in one batch, plus follow-up checks of individual redirects and timeouts; see table below for exceptions. |
+| English availability | For resources marked “English available”, the English page was fetched and its `<html lang>` / title inspected. | Confirmed for NIA, BOCA, Study in Taiwan, CWA, THSR, Taiwan Railway, Taipei Metro, Taiwan Tourism Administration, NTUST and NTUST OIA. EasyCard’s `/en/` page declares `lang="zh-TW"`, so EasyCard is shown as “English: not confirmed”. |
+| Key administrative facts | Web search of official and university sources (see below). | Wording adjusted to avoid stating disputed specifics. |
+| Image licences | Read from Wikimedia Commons metadata; each image reviewed visually. | See IMAGE_CREDITS.md. |
+| Automated integrity | `tests/unit/data-integrity.test.ts` checks unique ids, `https://` links, ISO dates, image files and credits. | Passing. |
+
+## Verified information
+
+- **Foreigners in Taiwan hotline is 1990.** The National Immigration Agency notice (https://www.immigration.gov.tw/5475/5478/6928/6940/204896/204917/, page title “Foreigners In Taiwan Hotline: 1990”) states the number changed from 0800-024-111, which was discontinued from 1 July 2022. Older third-party pages still show the old number — do not use it.
+- **Emergency numbers 110 (police) and 119 (fire/ambulance)** are standard national numbers.
+- **Carrefour Taiwan rebrand.** `https://www.carrefour.com.tw/` now redirects to `https://www.uni-prosperity.com.tw/` titled “萬家福｜PROSPERiTY PLAZA”. The store profile describes the chain as “Carrefour / PROSPERiTY PLAZA” and notes that stores may carry either name.
+- **NTUST services.** Official URLs were confirmed by fetching pages and reading titles: student information system `i.ntust.edu.tw` (“臺灣科技大學校務資訊系統入口網”), Moodle `moodle2.ntust.edu.tw` (“臺灣科技大學Moodle教學平台”), OIA `oia.ntust.edu.tw`, and the Library at `library.ntust.edu.tw` (linked from the NTUST homepage; `www.lib.ntust.edu.tw` did not respond).
+- **NTUST location.** The example journeys use Gongguan MRT station as the nearest station to NTUST. The route steps deliberately tell users to check a route planner rather than naming every transfer.
+
+## Information deliberately kept general (needs human confirmation per student)
+
+| Topic | What the site says | Why it is general | Sources |
+|---|---|---|---|
+| ARC application deadline | Students on a resident visa usually need an ARC; there is a deadline counted from arrival or visa date; confirm it with NIA or the international office and do not wait. | Search results conflict: several university pages state **15 days**, while National Taiwan University and NTNU pages state **30 days**. The NIA rule should be read directly and the site updated with a cited figure. | NIA; NTU OIA ARC page; KMU, NTOU, NCKU OIA pages (found 2026-12-07) |
+| NHI eligibility | Foreign students with an ARC generally join NHI after a qualifying residence period (commonly six months); use student or private insurance until then. | Universities describe the counting rules differently (start date, trips abroad). A news report mentions a possible policy change to the waiting period; it was not confirmed. | Study in Taiwan, NHI Administration, NTU/NCCU/NCHU pages |
+| Visa types | Depends on nationality and programme; follow BOCA rules. | Requirements vary by nationality. | BOCA |
+| Telecom and bank requirements | Shops and banks set their own document requirements. | Varies by provider and changes often. | — |
+| Taipei garbage bags | Taipei requires official city garbage bags for general waste. | Well-established Taipei policy; other cities differ. | Taipei Department of Environmental Protection |
+| Taipei MRT eating/drinking rule | Eating, drinking and chewing gum are prohibited in the paid area and on trains; fines can apply. | Long-standing rule; exact fines are not stated. | Taipei Metro |
+| Taroko National Park access | Parts were damaged in the April 2024 earthquake and access has been restricted; check current status. | Reopening status changes. | Taroko National Park |
+
+## Unverified or excluded information
+
+| Item | Status | Action needed |
+|---|---|---|
+| **Bus+ app** | Its website (`busplus.com.tw`) did not respond, so no official link could be verified. **Removed** from the Digital Lifelines directory; it is mentioned only by name as an example app in the bus guide. | Add back with an official link once verified. |
+| Hi-Life website | Returned HTTP 403 to the automated check (bot blocking). Shown with “Link not yet verified”. | Open manually in a browser and set `verified` if it works. |
+| NHI Administration website | HTTP 403 to automated check. Shown as not yet verified. | Same as above. |
+| Watsons Taiwan, momo shop, Uber Taiwan, Taiwan Taxi | Blocked or did not respond to automated checks. Watsons appears only by name; the others are not linked. | Verify manually before adding links. |
+| App platform availability (iOS/Android) | Based on the services’ public presence; not checked in app stores. | Optional: confirm in app stores. |
+| Mandarin phrases (67) and dietary card sentences | Written in Taiwanese Mandarin usage with Traditional characters and dictionary-tone Pinyin. Not yet reviewed by a native speaker. | Ask a native Taiwanese Mandarin speaker (e.g. a classmate or the language centre) to review `src/data/phrases.ts` and `DIETARY_OPTIONS` in `src/data/food.ts`. |
+| Dish descriptions and typical ingredients | General descriptions; recipes vary by vendor. The UI states that ingredients are typical, not verified. | Optional review by a local student. |
+| Destination descriptions | General, widely documented facts; all link to official visitor sites. No opening hours or prices are stated. | Re-check seasonal notes (e.g. Taroko, Alishan Forest Railway) before presentations. |
+| Transport comparison ratings | Relative, qualitative ratings (low/medium/high) — not fares or times. | None. |
+
+## Review checklist for each update
+
+1. Re-run the link check (any HTTP client; record final status codes) and update `LAST_LINK_CHECK` in `src/data/sources.ts` plus individual `verified` dates.
+2. Re-read the NIA, BOCA and NHI pages for the ARC deadline and NHI eligibility, and update the arrival tasks with cited figures if they are now clearly stated.
+3. Check Taroko and Alishan access status.
+4. Check store brand changes (e.g. PROSPERiTY PLAZA).
+5. Run `npm test` (data-integrity test) and update this file.

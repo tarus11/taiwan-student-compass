@@ -1,0 +1,269 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import App from '../../src/App'
+import { ARRIVAL_TASKS } from '../../src/data/arrival'
+import { CULTURE_SCENARIOS } from '../../src/data/culture'
+import { STORAGE_KEY } from '../../src/utils/progress'
+
+function renderAt(path: string) {
+  window.location.hash = `#${path}`
+  return render(<App />)
+}
+const stored = () => JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '{}')
+
+describe('routing', () => {
+  it.each([
+    ['/', /Make Taiwan feel like home/],
+    ['/arrive', /^Arrive$/],
+    ['/arrive/checklist', /Arrival Checklist/],
+    ['/arrive/mandarin', /Mandarin Survival Kit/],
+    ['/live', /^Live$/],
+    ['/live/transport', /Getting Around Taiwan/],
+    ['/live/food', /Eat Smart Taiwan/],
+    ['/live/essentials', /Everyday Essentials/],
+    ['/explore', /^Explore$/],
+    ['/explore/culture', /Understanding Taiwan/],
+    ['/explore/discover', /Discover Taiwan/],
+    ['/digital-lifelines', /Digital Lifelines/],
+    ['/my-compass', /My Compass/],
+    ['/about', /About this project/],
+  ])('renders %s directly', async (path, heading) => {
+    renderAt(path)
+    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument()
+  })
+
+  it('shows a helpful page for unknown routes', async () => {
+    renderAt('/does-not-exist')
+    expect(await screen.findByRole('heading', { level: 1, name: /wandered off/ })).toBeInTheDocument()
+  })
+
+  it('has eight module entry points on the home page', async () => {
+    renderAt('/')
+    const list = screen.getByRole('heading', { name: /Eight modules/ }).closest('section')!
+    expect(within(list).getAllByRole('link', { name: /Open module/ })).toHaveLength(8)
+  })
+})
+
+describe('responsive navigation', () => {
+  it('opens and closes the mobile menu', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    const toggle = screen.getByRole('button', { name: 'Open menu' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(toggle)
+    const mobileNav = document.getElementById('mobile-nav')!
+    expect(within(mobileNav).getByRole('link', { name: 'Eat Smart Taiwan' })).toBeInTheDocument()
+    await user.click(within(mobileNav).getByRole('link', { name: 'Eat Smart Taiwan' }))
+    expect(await screen.findByRole('heading', { level: 1, name: /Eat Smart Taiwan/ })).toBeInTheDocument()
+    expect(document.getElementById('mobile-nav')).toBeNull()
+  })
+})
+
+describe('Arrival Checklist', () => {
+  it('checks tasks, updates progress, persists and resets only after confirmation', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderAt('/arrive/checklist')
+    const first = ARRIVAL_TASKS[0]
+    const box = await screen.findByRole('checkbox', { name: new RegExp(first.title) })
+    await user.click(box)
+    expect(box).toBeChecked()
+    expect(screen.getAllByText(`1 of ${ARRIVAL_TASKS.length} tasks`).length).toBeGreaterThan(0)
+    await waitFor(() => expect(stored().arrival).toEqual([first.id]))
+
+    // Returning user: progress survives a reload.
+    unmount()
+    renderAt('/arrive/checklist')
+    expect(await screen.findByRole('checkbox', { name: new RegExp(first.title) })).toBeChecked()
+
+    await user.click(screen.getByRole('button', { name: /Reset/ }))
+    const dialog = screen.getByRole('dialog', { name: /Reset your checklist/ })
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(screen.getByRole('checkbox', { name: new RegExp(first.title) })).toBeChecked()
+
+    await user.click(screen.getByRole('button', { name: /Reset/ }))
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Reset checklist' }))
+    expect(screen.getByRole('checkbox', { name: new RegExp(first.title) })).not.toBeChecked()
+  })
+
+  it('filters by stage', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/checklist')
+    await screen.findByRole('heading', { level: 2, name: 'Before departure' })
+    await user.click(screen.getByRole('button', { name: 'First month' }))
+    expect(screen.queryByRole('heading', { level: 2, name: 'Before departure' })).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'First month' })).toBeInTheDocument()
+  })
+})
+
+describe('Mandarin Survival Kit', () => {
+  it('saves a favourite phrase and shows the speech fallback', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin')
+    expect(await screen.findByText(/Audio is not available in this browser/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Save “Thank you” to favourites' }))
+    await waitFor(() => expect(stored().phraseFavourites).toEqual(['thank-you']))
+    expect(screen.getByRole('button', { name: 'Save “Thank you” to favourites' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('navigates flashcards forwards and backwards', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin?mode=cards')
+    expect(await screen.findByText(/Card 1 of/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Next card' }))
+    expect(screen.getByText(/Card 2 of/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Previous card' }))
+    await user.click(screen.getByRole('button', { name: 'Previous card' }))
+    expect(screen.getByText(/Card \d+ of/).textContent).toMatch(/Card (\d+) of \1/)
+  })
+
+  it('opens the enlarged show-to-staff mode', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin')
+    await user.click(await screen.findByRole('button', { name: 'Enlarge “Where is the MRT station?” to show someone' }))
+    expect(within(screen.getByRole('dialog')).getByText('捷運站在哪裡？')).toBeInTheDocument()
+  })
+})
+
+describe('Taiwan Culture Challenge', () => {
+  it('gives feedback, scores accurately, saves the best score and restarts', async () => {
+    const user = userEvent.setup()
+    renderAt('/explore/culture')
+    for (const [i, s] of CULTURE_SCENARIOS.entries()) {
+      await screen.findByRole('heading', { name: s.situation })
+      // Answer the first half correctly, the rest with a non-recommended option.
+      const pick = i < 6 ? s.options.find((o) => o.id === s.recommended)! : s.options.find((o) => o.id !== s.recommended)!
+      await user.click(screen.getByRole('button', { name: new RegExp(pick.text.slice(0, 25).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }))
+      expect(screen.getByText(/Cultural context:/)).toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: /Next scenario|See my results/ }))
+    }
+    expect(await screen.findByRole('heading', { name: `You scored 6 out of ${CULTURE_SCENARIOS.length}` })).toBeInTheDocument()
+    await waitFor(() => expect(stored().quizBest).toMatchObject({ score: 6, total: CULTURE_SCENARIOS.length }))
+    await user.click(screen.getByRole('button', { name: /Play again/ }))
+    expect(screen.getByRole('heading', { name: CULTURE_SCENARIOS[0].situation })).toBeInTheDocument()
+  })
+})
+
+describe('Discover Taiwan', () => {
+  it('adds to bucket list and marks visited, persisting without duplicates', async () => {
+    const user = userEvent.setup()
+    renderAt('/explore/discover')
+    await user.click(await screen.findByRole('button', { name: 'List' }))
+    const card = screen.getByRole('heading', { name: 'Tainan' }).closest('li')!
+    await user.click(within(card).getByRole('button', { name: /Bucket list/ }))
+    await user.click(within(card).getByRole('button', { name: /Mark visited/ }))
+    await waitFor(() => {
+      expect(stored().bucketList).toEqual(['tainan'])
+      expect(stored().visited).toEqual(['tainan'])
+    })
+    expect(screen.getByText('1 of 21')).toBeInTheDocument()
+  })
+
+  it('selects a destination from the map', async () => {
+    const user = userEvent.setup()
+    renderAt('/explore/discover')
+    await user.click(await screen.findByRole('button', { name: 'Penghu' }))
+    expect(screen.getByRole('heading', { level: 2, name: 'Penghu' })).toBeInTheDocument()
+  })
+})
+
+describe('Eat Smart dietary card', () => {
+  it('generates a card from selections and persists them', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/food')
+    await user.click(await screen.findByRole('button', { name: 'Peanut allergy' }))
+    expect(screen.getByText(/我對花生過敏/)).toBeInTheDocument()
+    await waitFor(() => expect(stored().dietary).toEqual(['allergy-peanut']))
+  })
+})
+
+describe('Everyday Essentials service finder', () => {
+  it('shows guidance for a chosen service', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/essentials')
+    await user.click(await screen.findByRole('button', { name: 'Print or photocopy something' }))
+    expect(screen.getByRole('heading', { name: 'Print or copy documents' })).toBeInTheDocument()
+    expect(screen.getByText('這裡可以列印嗎？')).toBeInTheDocument()
+  })
+})
+
+describe('Getting Around Taiwan', () => {
+  it('recommends transport for a trip type and compares options', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/transport')
+    await user.click(await screen.findByRole('button', { name: 'Trip to the east coast' }))
+    expect(screen.getByText(/Best match: Taiwan Railway/)).toBeInTheDocument()
+    await user.click(within(screen.getByRole('group', { name: 'Options to compare' })).getByRole('button', { name: /Taxis/ }))
+    expect(screen.getByRole('columnheader', { name: 'Taxis' })).toBeInTheDocument()
+  })
+})
+
+describe('Digital Lifelines and My Compass', () => {
+  it('bookmarks a resource and shows it in My Compass', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderAt('/digital-lifelines')
+    await user.click(await screen.findByRole('button', { name: 'Bookmark LINE' }))
+    await waitFor(() => expect(stored().resourceBookmarks).toEqual(['line']))
+    unmount()
+    renderAt('/my-compass')
+    const card = await screen.findByRole('region', { name: 'Bookmarked resources' })
+    expect(within(card).getByRole('link', { name: 'LINE' })).toHaveAttribute('href', '#/digital-lifelines?focus=line')
+  })
+
+  it('shows meaningful empty states for first-time users', async () => {
+    renderAt('/my-compass')
+    expect(await screen.findByText(/Nothing is saved yet/)).toBeInTheDocument()
+    expect(screen.getByText(/No saved phrases yet/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Start your arrival checklist' })).toBeInTheDocument()
+  })
+
+  it('rejects an invalid import file without changing progress', async () => {
+    const user = userEvent.setup()
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, visited: ['tainan'] }))
+    renderAt('/my-compass')
+    const input = (await screen.findByText(/Import progress/)).querySelector('input')!
+    await user.upload(input, new File(['{"version": 7}'], 'bad.json', { type: 'application/json' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Import failed/)
+    expect(stored().visited).toEqual(['tainan'])
+  })
+
+  it('imports a valid file after confirmation', async () => {
+    const user = userEvent.setup()
+    renderAt('/my-compass')
+    const input = (await screen.findByText(/Import progress/)).querySelector('input')!
+    const file = JSON.stringify({ app: 'taiwan-student-compass', progress: { version: 1, visited: ['penghu', 'kinmen'] } })
+    await user.upload(input, new File([file], 'good.json', { type: 'application/json' }))
+    const dialog = await screen.findByRole('dialog', { name: /Replace your progress/ })
+    await user.click(within(dialog).getByRole('button', { name: 'Import and replace' }))
+    await waitFor(() => expect(stored().visited).toEqual(['penghu', 'kinmen']))
+  })
+
+  it('resets all progress only after confirmation', async () => {
+    const user = userEvent.setup()
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, arrival: [ARRIVAL_TASKS[0].id] }))
+    renderAt('/my-compass')
+    await user.click(await screen.findByRole('button', { name: /Reset all progress/ }))
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete everything' }))
+    await waitFor(() => expect(window.localStorage.getItem(STORAGE_KEY) === null || stored().arrival.length === 0).toBe(true))
+    expect(await screen.findByText(/Nothing is saved yet/)).toBeInTheDocument()
+  })
+})
+
+describe('global search', () => {
+  it('finds content and navigates to it', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    await user.click(screen.getByRole('button', { name: 'Search' }))
+    await user.type(await screen.findByRole('searchbox', { name: 'Search all content' }), 'stinky')
+    await user.click(await screen.findByRole('button', { name: /Stinky tofu/ }))
+    expect(await screen.findByRole('heading', { level: 1, name: /Eat Smart Taiwan/ })).toBeInTheDocument()
+  })
+
+  it('shows a clear no-results message', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    await user.click(screen.getByRole('button', { name: 'Search' }))
+    await user.type(await screen.findByRole('searchbox', { name: 'Search all content' }), 'zzzzqqq')
+    expect(await screen.findByText(/No results for/)).toBeInTheDocument()
+  })
+})

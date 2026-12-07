@@ -1,0 +1,231 @@
+/**
+ * Shared content types. All site content lives in src/data as typed records
+ * with stable string ids so that progress stored in localStorage keeps
+ * pointing at the right item when content is edited.
+ */
+
+/** A reference to an external source used to back up factual content. */
+export interface SourceLink {
+  /** Organisation that publishes the source, e.g. "National Immigration Agency". */
+  organisation: string
+  url: string
+  /** What the source covers. */
+  description: string
+  /**
+   * ISO date (YYYY-MM-DD) on which the link was confirmed to resolve.
+   * Omit if it has not been checked; the UI then labels it "verify".
+   */
+  verified?: string
+}
+
+export type ArrivalStageId = 'before' | 'airport' | 'first72' | 'week1' | 'month1'
+
+export interface ArrivalStage {
+  id: ArrivalStageId
+  title: string
+  summary: string
+}
+
+export interface ArrivalTask {
+  id: string
+  stage: ArrivalStageId
+  title: string
+  /** Actionable explanation shown when the task is expanded. */
+  details: string
+  steps?: string[]
+  essential: boolean
+  /** Flags guidance that depends on nationality, visa type or university. */
+  varies?: string
+  sources?: SourceLink[]
+}
+
+export type PhraseCategory =
+  | 'greetings'
+  | 'transport'
+  | 'food'
+  | 'shopping'
+  | 'campus'
+  | 'housing'
+  | 'numbers'
+  | 'help'
+
+export interface Phrase {
+  id: string
+  category: PhraseCategory
+  english: string
+  chinese: string
+  pinyin: string
+  context: string
+}
+
+export type TransportId = 'easycard' | 'mrt' | 'bus' | 'youbike' | 'tra' | 'hsr' | 'airport-mrt' | 'taxi'
+
+export interface TransportGuide {
+  id: TransportId
+  name: string
+  chinese: string
+  summary: string
+  whatItIs: string
+  whenUseful: string
+  access: string
+  payment: string
+  steps: string[]
+  etiquette: string[]
+  mistakes: string[]
+  apps: string[]
+  /** 1 (low) – 3 (high), used only by the comparison tool. */
+  ratings: { cost: 1 | 2 | 3; speed: 1 | 2 | 3; range: 1 | 2 | 3; flexibility: 1 | 2 | 3 }
+  bestFor: string[]
+  sources: SourceLink[]
+}
+
+export interface ExampleJourney {
+  id: string
+  title: string
+  from: string
+  to: string
+  summary: string
+  legs: { mode: TransportId | 'walk'; instruction: string }[]
+  tips: string[]
+  sources: SourceLink[]
+}
+
+export type MealType = 'breakfast' | 'rice' | 'noodles' | 'dumplings' | 'bento' | 'street' | 'drinks' | 'dessert' | 'vegetarian'
+export type Ingredient = 'pork' | 'beef' | 'chicken' | 'seafood' | 'egg' | 'dairy' | 'soy' | 'wheat' | 'peanut' | 'vegetables' | 'rice'
+export type DietaryNote = 'often-vegetarian' | 'vegetarian-versions' | 'contains-meat' | 'contains-pork' | 'contains-seafood' | 'common-allergens' | 'can-be-spicy'
+
+export interface FoodProfile {
+  id: string
+  english: string
+  chinese: string
+  pinyin: string
+  meal: MealType
+  description: string
+  ingredients: Ingredient[]
+  ingredientText: string
+  dietary: DietaryNote[]
+  orderPhrase: { chinese: string; pinyin: string; english: string }
+  /** Emoji-free illustration theme for the generated food tile. */
+  tone: 'warm' | 'green' | 'cream' | 'deep'
+}
+
+export interface DietaryOption {
+  id: string
+  label: string
+  chinese: string
+  pinyin: string
+  group: 'diet' | 'avoid' | 'allergy'
+}
+
+export type StoreCategory = 'convenience' | 'supermarket' | 'warehouse' | 'market' | 'personal-care' | 'international' | 'household'
+
+export type ServiceId =
+  | 'groceries'
+  | 'ready-meals'
+  | 'heat-meal'
+  | 'printing'
+  | 'parcels'
+  | 'atm'
+  | 'bills'
+  | 'easycard'
+  | 'personal-care'
+  | 'kiosk'
+
+export interface StoreProfile {
+  id: string
+  name: string
+  chinese: string
+  category: StoreCategory
+  description: string
+  services: ServiceId[]
+  tips: string[]
+  website?: SourceLink
+}
+
+export interface ServiceGuide {
+  id: ServiceId
+  title: string
+  question: string
+  storeCategories: StoreCategory[]
+  providers: string[]
+  steps: string[]
+  phraseIds: string[]
+  considerations: string[]
+}
+
+export interface CultureTopic {
+  id: string
+  title: string
+  summary: string
+  points: { kind: 'rule' | 'common' | 'context'; text: string }[]
+}
+
+export interface CultureScenario {
+  id: string
+  topic: string
+  situation: string
+  options: { id: string; text: string; feedback: string }[]
+  /** id of the recommended option. */
+  recommended: string
+  context: string
+}
+
+export type Region = 'north' | 'central' | 'south' | 'east' | 'islands'
+export type Interest = 'urban' | 'nature' | 'heritage' | 'weekend' | 'coast' | 'festivals'
+export type TripLength = 'half-day' | 'day' | 'overnight' | 'multi-day'
+
+export interface Destination {
+  id: string
+  name: string
+  chinese: string
+  region: Region
+  area: string
+  interests: Interest[]
+  duration: TripLength
+  description: string
+  significance: string
+  experiences: string[]
+  transport: string
+  considerations: string
+  /** Approximate WGS84 coordinates, used for the SVG map and external map links. */
+  coords: { lat: number; lon: number }
+  image?: string
+  official?: SourceLink
+}
+
+export type ResourceCategory =
+  | 'university'
+  | 'immigration'
+  | 'government'
+  | 'transport'
+  | 'navigation'
+  | 'communication'
+  | 'language'
+  | 'weather'
+  | 'safety'
+  | 'tourism'
+  | 'shopping'
+  | 'waste'
+
+export interface DigitalResource {
+  id: string
+  name: string
+  category: ResourceCategory
+  description: string
+  whyUseful: string
+  platforms: ('Web' | 'iOS' | 'Android')[]
+  /** true = English interface confirmed, false = Chinese only, undefined = not verified. */
+  english?: boolean
+  url: string
+  verified?: string
+}
+
+export interface ImageCredit {
+  file: string
+  subject: string
+  title: string
+  author: string
+  license: string
+  licenseUrl: string
+  source: string
+}

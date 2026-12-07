@@ -1,0 +1,144 @@
+# Taiwan Student Compass
+
+**Arrive. Adapt. Explore. Thrive.**
+
+*Make Taiwan feel like home.* An interactive digital companion that helps international students arrive confidently, navigate everyday life, understand local culture and discover Taiwan.
+
+Taiwan Student Compass is an independent, student-centred onboarding and lifestyle learning platform, created as a final project for the Master's programme in Digital Learning and Education at the National Taiwan University of Science and Technology (NTUST / Taiwan Tech). **It is not an official NTUST or Taiwanese government website.**
+
+---
+
+## Objectives
+
+- Give newly admitted international students one trustworthy, practical starting point for their first months in Taiwan.
+- Apply digital learning design — microlearning, self-directed learning, scenario-based learning, immediate feedback, information literacy and intercultural learning — to real everyday tasks.
+- Prove that a useful, polished educational web app can be built and run at **zero additional cost**.
+
+## Audience
+
+- **Primary:** newly admitted and incoming international students at Taiwanese universities (initial context: NTUST).
+- **Secondary:** current international students, exchange students and prospective students.
+
+The content is written to apply across Taiwan. University-specific items (currently NTUST) are isolated in the data files so other universities can be added later.
+
+## Features
+
+| Module | What students can do |
+|---|---|
+| **Arrival Checklist** | 30 tasks across five stages with expandable how-to steps, essential/optional labels, “varies by person” flags, official sources, stage filters, overall/stage/essential progress, print and reset-with-confirmation. |
+| **Mandarin Survival Kit** | 67 phrases (Traditional Chinese, tone-marked Pinyin, usage context) in 8 categories; search in English, Chinese or toneless Pinyin; favourites; copy; full-screen “show to staff” mode; flashcards with flip, previous/next, shuffle and “I know this”; optional pronunciation through the browser’s built-in speech engine with a text fallback. |
+| **Getting Around Taiwan** | Eight transport guides (EasyCard, MRT, buses, YouBike, Taiwan Railway, HSR, Airport MRT, taxis), a trip-type recommender, a side-by-side comparison tool, an MRT vs TRA vs HSR explainer, an original MRT trip diagram and four clearly-labelled example journeys. |
+| **Eat Smart Taiwan** | 23 dish profiles with typographic illustrations, ordering phrases and dietary notes; filters by meal, ingredient, avoided ingredient and dietary note; a personal dietary card generator (vegetarian, vegan, halal, no pork/beef/seafood/spice/alcohol, 7 allergies) with copy and full-screen display; prominent safety limitations. |
+| **Everyday Essentials** | “What do you need to do today?” service finder (10 services: where to go, providers, steps, phrases, considerations) and 13 searchable store profiles. |
+| **Understanding Taiwan** | 10 culture guides whose points are labelled *official rule*, *common practice* or *depends on context*, plus the 12-scenario **Taiwan Culture Challenge** with immediate explanatory feedback, progress, final score, review list, replay and saved best score. |
+| **Discover Taiwan** | 21 destinations with licensed photos, filters (region, interest, trip length, my lists), favourites, bucket list, visited tracking, an original accessible SVG map (pins are real buttons) with a list-view alternative, full profiles and “open in maps” links. |
+| **Digital Lifelines** | 31 official websites and apps in 12 categories with link-check dates, availability, English-support flags, search, filters and bookmarks. |
+| **My Compass** | Dashboard of real progress (no sample data): checklist, phrases learned/saved, quiz best, saved/bucket-list/visited destinations, bookmarks, a recommended next step, JSON export, validated import and reset-all with confirmation. |
+| **Global search** | Client-side search across pages, tasks, phrases, transport, food, stores, culture, destinations and resources; grouped results, keyboard shortcut (`/` or Ctrl/⌘+K), arrow-key navigation and deep links that scroll to and highlight the item. |
+
+## Technology stack
+
+React 19 · TypeScript 6 · Vite 8 · Tailwind CSS 4 · React Router 7 (`HashRouter`) · Lucide icons · browser `localStorage` · Web Speech API · Vitest + React Testing Library · Playwright · ESLint · GitHub Actions · GitHub Pages.
+
+No backend, database, paid API, analytics, cookies, external fonts or external runtime requests are used.
+
+## Getting started
+
+Requirements: Node.js 22.13+ or 24 (CI uses the version in `.nvmrc`) and npm.
+
+```bash
+npm ci            # install exact dependency versions from package-lock.json
+npm run dev       # start the dev server at http://localhost:5173
+```
+
+## Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Local development server with hot reload |
+| `npm run build` | Type-check and create the production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run preview:subpath` | Serve `dist/` under `/taiwan-student-compass/`, exactly like GitHub Pages |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, all projects |
+| `npm test` | Unit and component tests (Vitest + React Testing Library) |
+| `npm run test:e2e` | End-to-end tests in Chromium, desktop + mobile (needs `npx playwright install chromium` once) |
+| `npm run check` | Lint + typecheck + tests |
+| `npm run contrast` | Print WCAG contrast ratios for the colour palette |
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, type-checks, tests, builds and publishes `dist/` to GitHub Pages. One-time setup: **Settings → Pages → Source: GitHub Actions**. Full instructions: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+The site will be served at `https://<username>.github.io/taiwan-student-compass/`.
+
+## Architecture
+
+```
+src/
+  data/          All content as typed records with stable ids (tasks, phrases, transport, food,
+                 stores, culture, destinations, resources, sources, image credits, modules/nav)
+  types/         Shared content types
+  utils/         Pure logic: progress model + validation, filters, search, quiz, deck, map
+                 projection, speech, clipboard, storage, recommendations
+  hooks/         ProgressContext (single store persisted to localStorage), Announcer (live region
+                 + toast), useFocusParam (deep-link scrolling)
+  components/    layout/ (Header, Footer, Layout), navigation/ (Breadcrumbs, SearchDialog),
+                 common/ (Modal, ProgressBar, Photo, Notice, filters…), interactive/ (Flashcards,
+                 CultureChallenge, TaiwanMap, DietaryCardBuilder, RouteDiagram…)
+  pages/         One lazily-loaded page per route
+tests/unit/      Vitest unit, data-integrity and component tests
+tests/e2e/       Playwright tests against the built site served from the Pages sub-path
+scripts/         serve-subpath.mjs (Pages-like local server), check-contrast.mjs
+public/images/   Optimised WebP photographs (see IMAGE_CREDITS.md)
+```
+
+**Routing and assets.** `HashRouter` keeps every route under `index.html` (e.g. `…/taiwan-student-compass/#/live/food`), so direct links and refreshes never hit a GitHub Pages 404. Vite’s `base: './'` makes all asset URLs relative, so the same build works on localhost and under any repository sub-path without hard-coding a username or repository name. Files in `public/` are referenced through `asset()` in `src/utils/assets.ts`.
+
+**Content is separate from presentation.** Pages render whatever is in `src/data`. Every record has a stable id; saved progress refers only to ids, so editing text never breaks a user’s progress. Removed ids are silently dropped on load.
+
+## Data storage and privacy
+
+- Everything personal is stored under one `localStorage` key (`tsc-progress-v1`) on the user’s own browser: lists of completed/saved item ids, dietary card choices and the best quiz score.
+- No names, passport or visa details, student IDs, financial data, email addresses or locations are collected — the app has no forms that ask for them.
+- Data loaded from storage or imported from a file is validated (shape, id format, known ids, size); invalid data is rejected without touching existing progress.
+- If storage is blocked (some private modes), the app keeps working for the session and tells the user to export a backup.
+
+## Cost and dependency considerations
+
+| Need | Zero-cost solution |
+|---|---|
+| Hosting | GitHub Pages on a public repository, default `github.io` domain |
+| Build & deploy | GitHub-hosted Actions runners (free for public repositories) |
+| Database / accounts | Browser `localStorage`, JSON export/import |
+| Maps | Original SVG map + links that open the user’s own map app (no API key) |
+| Pronunciation | Browser Web Speech API (`speechSynthesis`) |
+| Search | Client-side index built from the content files |
+| Fonts | System font stacks with Traditional Chinese fallbacks |
+| Images | CC0 / CC BY / CC BY-SA photographs stored in the repository |
+
+There is no AI chatbot or LLM at runtime; OpenAI Codex / Claude were used only as development assistants.
+
+## Known limitations
+
+- Administrative guidance (visas, ARC, insurance) is general and links to official sources; it is **not** legal advice and must be confirmed for each student. See [CONTENT_REVIEW.md](CONTENT_REVIEW.md).
+- Transport, store and destination information is descriptive, not live. No fares, timetables or opening hours are shown.
+- Pronunciation quality depends on the voices installed on the user’s device; some browsers have no Mandarin voice.
+- Progress is per browser and device unless exported/imported.
+- On small screens some map pins in northern Taiwan are close together; the List view is the accessible alternative (see docs/QA_REPORT.md).
+- Mandarin phrases and translations were prepared carefully but should be reviewed by a native Taiwanese Mandarin speaker before wider release.
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md) — conventions and rules for future AI-assisted (Codex) development sessions
+- [CONTENT_REVIEW.md](CONTENT_REVIEW.md) — what was verified, how, and what still needs review
+- [IMAGE_CREDITS.md](IMAGE_CREDITS.md) — image sources and licences
+- [docs/QA_REPORT.md](docs/QA_REPORT.md) — test, build, accessibility and performance results
+- [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) — 10-minute presentation script
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — GitHub Pages setup
+
+## Author and licence
+
+Created by **t4ruz**, Master’s student in Digital Learning and Education, National Taiwan University of Science and Technology, as a final academic project.
+
+Source code is released under the [MIT Licence](LICENSE). Photographs remain under their own Creative Commons or public-domain terms listed in [IMAGE_CREDITS.md](IMAGE_CREDITS.md).
