@@ -8,7 +8,7 @@ export function VerifiedTag({ date }: { date?: string }) {
       <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Link checked {date}
     </span>
   ) : (
-    <span className="tag bg-[#fbeee6] text-terracotta-ink">
+    <span className="tag bg-blush text-terracotta-ink">
       <CircleAlert className="h-3.5 w-3.5" aria-hidden="true" /> Link not yet verified
     </span>
   )

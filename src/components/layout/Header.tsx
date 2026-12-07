@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV, type NavItem } from '../../data/modules'
 import { Wordmark } from '../common/CompassLogo'
+import { ThemeToggle } from './ThemeToggle'
 
 const SearchDialog = lazy(() => import('../navigation/SearchDialog'))
 
@@ -92,9 +93,9 @@ export function Header() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="no-underline">
+    <header className="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur supports-[backdrop-filter]:bg-page/85">
+      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" className="min-w-0 no-underline">
           <Wordmark />
           <span className="sr-only"> (home)</span>
         </Link>
@@ -119,7 +120,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center sm:gap-1">
           {/* Accessible name is the visible word "Search"; the shortcut hint is decorative. */}
           <button type="button" className="icon-btn lg:w-auto lg:gap-2 lg:border lg:border-line lg:px-3" onClick={() => setSearchOpen(true)} aria-keyshortcuts="/ Control+K">
             <Search className="h-5 w-5" aria-hidden="true" />
@@ -128,6 +129,7 @@ export function Header() {
               /
             </kbd>
           </button>
+          <ThemeToggle />
           <button
             type="button"
             className="icon-btn lg:hidden"
@@ -149,7 +151,7 @@ export function Header() {
                 <NavLink
                   to={item.path}
                   end={item.path === '/'}
-                  className={({ isActive: a }) => `flex min-h-11 items-center rounded-md px-3 font-semibold no-underline ${a ? 'bg-lime text-jade' : 'text-charcoal hover:bg-lime-50'}`}
+                  className={({ isActive: a }) => `flex min-h-11 items-center rounded-md px-3 font-semibold no-underline ${a ? 'bg-tint text-jade' : 'text-charcoal hover:bg-lime-50'}`}
                 >
                   {item.label}
                 </NavLink>

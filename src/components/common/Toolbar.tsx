@@ -69,7 +69,7 @@ export function ResultCount({ shown, total, noun, onClear }: { shown: number; to
 export function EmptyState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="panel flex flex-col items-center px-6 py-10 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-sage-ink">{icon}</div>
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-tint text-sage-ink">{icon}</div>
       <p className="font-display text-xl text-jade">{title}</p>
       {children && <div className="mt-2 max-w-md text-sm text-muted">{children}</div>}
     </div>

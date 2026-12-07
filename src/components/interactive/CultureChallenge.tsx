@@ -125,7 +125,7 @@ export function CultureChallenge() {
                       : state === 'correct'
                         ? 'border-sage-ink bg-lime-50'
                         : state === 'wrong'
-                          ? 'border-terracotta-ink bg-[#fbeee6]'
+                          ? 'border-terracotta-ink bg-blush'
                           : 'border-line bg-paper opacity-70'
                   }`}
                 >

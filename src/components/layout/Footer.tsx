@@ -4,7 +4,7 @@ import { Wordmark } from '../common/CompassLogo'
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-jade text-lime">
+    <footer className="mt-20 bg-forest text-lime">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Wordmark light />

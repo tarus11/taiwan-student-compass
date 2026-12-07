@@ -22,7 +22,7 @@ export function Photo({ src, alt, className = '', eager = false, credit = false,
   const info = creditFor(src)
   if (failed) {
     return (
-      <div role={alt ? 'img' : undefined} aria-label={alt || undefined} className={`topo flex items-center justify-center bg-lime text-sage-ink ${className}`}>
+      <div role={alt ? 'img' : undefined} aria-label={alt || undefined} className={`topo flex items-center justify-center bg-tint text-sage-ink ${className}`}>
         <ImageOff className="h-8 w-8" aria-hidden="true" />
       </div>
     )

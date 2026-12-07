@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-jade" aria-labelledby="hero-title">
+      <section className="relative isolate overflow-hidden bg-forest" aria-labelledby="hero-title">
         <img
           src={asset('images/hero.webp')}
           srcSet={`${asset('images/hero-960.webp')} 960w, ${asset('images/hero.webp')} 1920w`}
@@ -47,7 +47,7 @@ export default function Home() {
           fetchPriority="high"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-jade via-jade/80 to-jade/20" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest via-forest/80 to-forest/20" aria-hidden="true" />
         <div className="container-page py-20 sm:py-28 lg:py-36">
           <p className="eyebrow !text-lime">Arrive. Adapt. Explore. Thrive.</p>
           <h1 id="hero-title" className="mt-4 max-w-2xl text-5xl !text-ivory sm:text-6xl lg:text-7xl">
@@ -75,7 +75,7 @@ export default function Home() {
           </div>
         </div>
         {heroCredit && (
-          <p className="absolute bottom-2 right-3 rounded bg-jade/80 px-1.5 py-0.5 text-[0.65rem] text-lime">
+          <p className="absolute bottom-2 right-3 rounded bg-forest/80 px-1.5 py-0.5 text-[0.65rem] text-lime">
             Taipei skyline · Photo: {heroCredit.author}, {heroCredit.license}
           </p>
         )}
@@ -121,9 +121,9 @@ export default function Home() {
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {MODULES.map((m, i) => (
               <li key={m.id}>
-                <Link to={m.path} className="group flex h-full flex-col rounded-lg border border-line bg-ivory p-5 no-underline transition-colors hover:border-jade">
+                <Link to={m.path} className="group flex h-full flex-col rounded-lg border border-line bg-page p-5 no-underline transition-colors hover:border-jade">
                   <span className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-md bg-lime text-jade">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-md bg-tint text-jade">
                       <ModuleIcon name={m.icon} className="h-5 w-5" />
                     </span>
                     <span className="font-display text-sm text-muted">0{i + 1}</span>
@@ -166,7 +166,7 @@ export default function Home() {
       </section>
 
       {/* Discover highlights */}
-      <section className="bg-jade py-16 text-lime sm:py-20" aria-labelledby="discover-title">
+      <section className="bg-forest py-16 text-lime sm:py-20" aria-labelledby="discover-title">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">

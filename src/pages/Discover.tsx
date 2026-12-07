@@ -174,10 +174,10 @@ export default function Discover() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <ResultCount shown={filtered.length} total={DESTINATIONS.length} noun="destinations" onClear={clear} />
             <div role="group" aria-label="View" className="inline-flex rounded-lg border border-line bg-paper p-1">
-              <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')} className={`btn ${view === 'map' ? 'bg-jade text-ivory' : 'text-jade'}`}>
+              <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')} className={`btn ${view === 'map' ? 'bg-forest text-ivory' : 'text-jade'}`}>
                 <MapIcon className="h-4 w-4" aria-hidden="true" /> Map
               </button>
-              <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} className={`btn ${view === 'list' ? 'bg-jade text-ivory' : 'text-jade'}`}>
+              <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')} className={`btn ${view === 'list' ? 'bg-forest text-ivory' : 'text-jade'}`}>
                 <ListChecks className="h-4 w-4" aria-hidden="true" /> List
               </button>
             </div>

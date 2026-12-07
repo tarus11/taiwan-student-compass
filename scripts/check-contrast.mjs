@@ -28,7 +28,33 @@ const pairs = [
   ['terracotta', 'ivory', 'Original terracotta as text (reference only)'],
   ['white', 'terracotta', 'White on original terracotta (reference only)'],
 ]
+const D = { page: '#101816', paper: '#172320', lime50: '#1C2B27', tint: '#243A33', charcoal: '#E4E9E2', muted: '#A9B7B0', jade: '#D4E6C2', sageInk: '#8FCAB3', terracottaInk: '#F0A582', forest: '#1D4A42', forest700: '#265A51', blush: '#35241D', clay: '#3B2A21', sand: '#2A2B23', ivory: '#F7F5EF', lime: '#E2EAC8', white: '#FFFFFF', accent: '#A4532F' }
+const darkPairs = [
+  ['charcoal', 'page', 'Body text'],
+  ['charcoal', 'paper', 'Body text on cards'],
+  ['muted', 'page', 'Secondary text'],
+  ['muted', 'paper', 'Secondary text on cards'],
+  ['muted', 'lime50', 'Secondary text on header band'],
+  ['muted', 'tint', 'Muted text on tint'],
+  ['jade', 'page', 'Headings'],
+  ['jade', 'paper', 'Headings on cards'],
+  ['jade', 'tint', 'Text on tint tags'],
+  ['sageInk', 'page', 'Links / Pinyin'],
+  ['sageInk', 'lime50', 'Pinyin on tinted panels'],
+  ['terracottaInk', 'page', 'Eyebrow labels'],
+  ['terracottaInk', 'blush', 'Warning tags'],
+  ['terracottaInk', 'clay', 'Food tile text'],
+  ['jade', 'sand', 'Food tile text'],
+  ['ivory', 'forest', 'Primary button / footer'],
+  ['ivory', 'forest700', 'Primary button hover'],
+  ['lime', 'forest', 'Footer text'],
+  ['page', 'jade', 'Selected chip'],
+  ['white', 'accent', 'Accent button'],
+]
+const line = (r, fg, bg, use) => console.log(`${r.toFixed(2).padStart(6)}:1  ${r >= 4.5 ? 'AA   ' : r >= 3 ? 'AA-lg' : 'FAIL '}  ${fg} on ${bg} — ${use}`)
+console.log('Light theme')
 for (const [fg, bg, use] of pairs) {
-  const r = ratio(C[fg], C[bg])
-  console.log(`${r.toFixed(2).padStart(6)}:1  ${r >= 4.5 ? 'AA   ' : r >= 3 ? 'AA-lg' : 'FAIL '}  ${fg} on ${bg} — ${use}`)
+  line(ratio(C[fg], C[bg]), fg, bg, use)
 }
+console.log('\nDark theme')
+for (const [fg, bg, use] of darkPairs) line(ratio(D[fg], D[bg]), fg, bg, use)

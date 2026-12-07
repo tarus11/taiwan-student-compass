@@ -10,7 +10,7 @@ All results below were produced by actually running the commands listed. Nothing
 |---|---|---|
 | Lint | `npm run lint` | ✅ 0 errors, 0 warnings |
 | Type check | `npm run typecheck` | ✅ 0 errors (app, tooling and test projects) |
-| Unit + component tests | `npm test` | ✅ **76 / 76 passed** in 5 files (run three consecutive times, all green) |
+| Unit + component tests | `npm test` | ✅ **77 / 77 passed** in 5 files (76 at first release, run three consecutive times; +1 theme-toggle test) |
 | Production build | `npm run build` | ✅ built in < 1 s |
 | End-to-end tests | `npm run test:e2e` | ✅ **32 / 32 passed** (16 desktop + 16 mobile), 2 skipped by design (optional screenshot capture) |
 | GitHub Pages sub-path | e2e suite serves `dist/` at `/taiwan-student-compass/` | ✅ all routes, images and refreshes work |
@@ -25,7 +25,7 @@ All results below were produced by actually running the commands listed. Nothing
 | `logic.test.ts` | 13 | Arrival progress (overall, stage, essential), next-task choice, recommended next step, flashcard wrap-around and clamping, shuffle keeps all cards, quiz scoring, dietary card generation (order, allergy sentence, empty selection), toneless Pinyin and Chinese matching, speech unsupported fallback, zh-TW voice preference |
 | `filters-search.test.ts` | 13 | Phrase search (English / Chinese / Pinyin) combined with category and favourites, food avoid/include/dietary filters, destination region × interest × duration and list filters, store service filter, resource category/bookmark filter, global search: empty query, grouped results, no results, every result links to a real route |
 | `data-integrity.test.ts` | 7 | Content counts meet scope, unique ids in every collection, every quiz has a valid recommended answer, service guides reference existing phrases, all links `https://` with ISO dates, every image exists on disk and is credited, phrases contain Chinese and Pinyin |
-| `app.test.tsx` | 35 | Direct rendering of all 14 routes + 404, 8 module cards on Home, responsive mobile menu, checklist check → progress → persistence after remount → reset cancelled → reset confirmed, stage filter, favourite phrase persistence, speech fallback notice, flashcard next/previous, enlarged mode, full Culture Challenge run with exact score (6/12), saved best score and restart, bucket list + visited persistence and progress, map pin selection, dietary card generation + persistence, service finder, transport recommender + comparison, resource bookmark appearing in My Compass with the correct deep link, first-time empty states, invalid import rejected without changing data, valid import after confirmation, reset-all after confirmation, global search navigation and no-results message |
+| `app.test.tsx` | 36 | Direct rendering of all 14 routes + 404, 8 module cards on Home, responsive mobile menu, checklist check → progress → persistence after remount → reset cancelled → reset confirmed, stage filter, favourite phrase persistence, speech fallback notice, flashcard next/previous, enlarged mode, full Culture Challenge run with exact score (6/12), saved best score and restart, bucket list + visited persistence and progress, map pin selection, dietary card generation + persistence, service finder, transport recommender + comparison, resource bookmark appearing in My Compass with the correct deep link, first-time empty states, invalid import rejected without changing data, valid import after confirmation, reset-all after confirmation, global search navigation and no-results message, light/dark theme toggle (state, persistence, independence from progress) |
 
 Edge cases covered: empty search results, missing stored data, invalid/corrupt stored data, unsupported speech synthesis (jsdom has none), invalid imported files, duplicate bookmark attempts (`addToList`, id de-duplication), missing images (the `Photo` component swaps in an illustrated fallback on error; image presence is enforced by the data-integrity test).
 
@@ -56,6 +56,7 @@ Run against the **production build** served under `/taiwan-student-compass/` by 
 | Home LCP 5.3 s on mobile | Lighthouse | 960 px hero (`srcset`) for phones; desktop hero recompressed → 3.6 s |
 | Search button and logo link names did not contain their visible text | Lighthouse (`label-content-name-mismatch`) | Accessible names now come from visible text |
 | “Explore the Student Guide” used `href="#modules"`, which the hash router would treat as a route | code review | Replaced with a scrolling button |
+| Adding the theme button pushed the mobile header 12 px past the screen edge | e2e overflow check (all 11 mobile route tests failed) | Tighter header spacing; title may wrap to two lines on phones; checked at 320, 360, 412 and 640 px with zero overflow |
 | Lint: state reset inside effects (3×) | ESLint (react-hooks) | Switched to the recommended “adjust state during render” pattern |
 
 ## 4. Accessibility observations
@@ -70,6 +71,8 @@ Run against the **production build** served under `/taiwan-student-compass/` by 
 - Touch targets: buttons and chips are at least 44 px or 36 px high with spacing.
 
 **Contrast (`npm run contrast`):** body text 12.41:1, secondary text 5.68–6.20:1, links/Pinyin 5.77–5.87:1, eyebrow labels 4.99:1, accent button 5.44:1. The brief’s original sage (#478571, 3.96:1) and terracotta (#CB714B, 3.21:1) fail AA for normal text on ivory, so darker “ink” shades (#35685A, #A4532F) are used for text and buttons; the originals are used only for accents and large text.
+
+**Dark mode contrast (`npm run contrast`):** body text 13.14–14.65:1, secondary text 5.84–8.66:1, headings 12.25–13.65:1, links/Pinyin 7.91–9.68:1, eyebrow and warning labels 7.32–8.94:1, primary button 9.13:1, accent button 5.44:1. Every checked pair passes AA. Dark mode was reviewed with screenshots of nine pages (desktop and mobile), the map and the MRT diagram. The Lighthouse runs in §5 used light mode.
 
 **Known accessibility limitation:** Lighthouse flags `target-size` on Discover Taiwan because several northern map pins (Taipei area) overlap. WCAG 2.2 SC 2.5.8 allows this when an equivalent control exists: the **List view** on the same page provides every destination with full-size buttons, and keyboard users can tab through the pins. A future improvement would be clustering or a zoomed northern inset.
 

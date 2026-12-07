@@ -51,6 +51,7 @@ export default function About() {
                 Your checklist progress, saved items and quiz score are stored only in this browser’s <em>localStorage</em> on this device. They never leave your device unless you export a
                 file yourself.
               </li>
+              <li>Your light or dark mode choice is also remembered in this browser. It is not part of exported progress and is not affected by a progress reset.</li>
               <li>The site never asks for your name, passport, visa, student ID, financial details, email address or location.</li>
               <li>Clearing your browser data, or using “Reset all progress” in My Compass, deletes everything.</li>
               <li>Pronunciation uses your browser’s built-in speech feature. Depending on your device, the browser or operating system may process the text.</li>

@@ -9,9 +9,9 @@ import { useProgress } from '../hooks/ProgressContext'
 import { useFocusParam } from '../hooks/useFocusParam'
 
 const KINDS = {
-  rule: { label: 'Official rule', icon: Gavel, cls: 'bg-jade text-ivory' },
-  common: { label: 'Common practice', icon: Users, cls: 'bg-lime text-jade' },
-  context: { label: 'Depends on context', icon: Shuffle, cls: 'bg-[#fbeee6] text-terracotta-ink' },
+  rule: { label: 'Official rule', icon: Gavel, cls: 'bg-forest text-ivory' },
+  common: { label: 'Common practice', icon: Users, cls: 'bg-tint text-jade' },
+  context: { label: 'Depends on context', icon: Shuffle, cls: 'bg-blush text-terracotta-ink' },
 } as const
 
 export default function Culture() {
@@ -85,7 +85,7 @@ export default function Culture() {
               <p className="mt-2 max-w-2xl text-muted">Twelve everyday situations. Choose what you would do and get instant feedback with the cultural context.</p>
             </div>
             {state.quizBest && (
-              <p className="rounded-md bg-lime px-3 py-2 text-sm font-semibold text-jade">
+              <p className="rounded-md bg-tint px-3 py-2 text-sm font-semibold text-jade">
                 Best score: {state.quizBest.score}/{state.quizBest.total}
               </p>
             )}

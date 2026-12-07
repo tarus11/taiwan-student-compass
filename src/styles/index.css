@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Dark mode is class-based: <html class="dark"> (set by the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Design tokens. Brand colours come from the project brief; the "-ink"
  * variants are darker shades used wherever sage or terracotta carries text
@@ -20,18 +23,60 @@
   --color-muted: #55635e;
   --color-line: #dcd8cc;
 
+  /* Surface roles. In light mode they equal the brand colours above; in dark
+     mode (see .dark below) they change while brand text colours stay readable. */
+  --color-page: #f7f5ef;
+  --color-tint: #e2eac8;
+  --color-forest: #173b36;
+  --color-forest-700: #1f4a44;
+  --color-accent: #a4532f;
+  --color-accent-700: #8d4527;
+  --color-blush: #fbeee6;
+  --color-clay: #f3dccd;
+  --color-sand: #efe9da;
+
   --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif TC', 'PMingLiU', serif;
   --font-zh: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Heiti TC', sans-serif;
 }
 
+/*
+ * Dark theme. Only on screen, so printing always uses the light palette.
+ * `ivory` and `lime` stay light because they are only used as text on dark
+ * (forest) surfaces; page and tint surfaces use the role tokens instead.
+ * Ratios are checked by scripts/check-contrast.mjs.
+ */
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --color-page: #101816;
+    --color-paper: #172320;
+    --color-lime-50: #1c2b27;
+    --color-tint: #243a33;
+    --color-line: #34463f;
+    --color-charcoal: #e4e9e2;
+    --color-muted: #a9b7b0;
+    --color-jade: #d4e6c2;
+    --color-sage: #6aa892;
+    --color-sage-ink: #8fcab3;
+    --color-terracotta: #e08a63;
+    --color-terracotta-ink: #f0a582;
+    --color-forest: #1d4a42;
+    --color-forest-700: #265a51;
+    --color-blush: #35241d;
+    --color-clay: #3b2a21;
+    --color-sand: #2a2b23;
+  }
+}
+
 @layer base {
   html {
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-ivory text-charcoal font-sans antialiased;
+    @apply bg-page text-charcoal font-sans antialiased;
     line-height: 1.6;
   }
   h1,
@@ -54,7 +99,7 @@
     border-radius: 4px;
   }
   ::selection {
-    background: var(--color-lime);
+    background: var(--color-tint);
     color: var(--color-jade);
   }
 }
@@ -74,10 +119,10 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-jade text-ivory hover:bg-jade-700;
+    @apply bg-forest text-ivory hover:bg-forest-700;
   }
   .btn-accent {
-    @apply bg-terracotta-ink text-white hover:bg-[#8d4527];
+    @apply bg-accent text-white hover:bg-accent-700;
   }
   .btn-secondary {
     @apply border border-jade/30 bg-paper text-jade hover:border-jade hover:bg-lime-50;
@@ -93,7 +138,12 @@
   }
   .chip[aria-pressed='true'],
   .chip[aria-checked='true'] {
-    @apply border-jade bg-jade text-ivory;
+    @apply border-jade bg-forest text-ivory;
+  }
+  /* In dark mode a selected chip is a light pill, so it stands out from unselected ones. */
+  .dark .chip[aria-pressed='true'],
+  .dark .chip[aria-checked='true'] {
+    @apply bg-jade text-page;
   }
   .panel {
     @apply rounded-lg border border-line bg-paper;
@@ -119,7 +169,7 @@
   transform: translate(-50%, calc(100% + 2rem));
   opacity: 0;
   visibility: hidden;
-  background: var(--color-jade);
+  background: var(--color-forest);
   color: var(--color-ivory);
   padding: 0.65rem 1rem;
   border-radius: 0.5rem;

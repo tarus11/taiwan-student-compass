@@ -106,7 +106,7 @@ export default function MyCompass() {
         </Notice>
 
         {/* Recommended next step */}
-        <section className="flex flex-col gap-4 rounded-xl bg-jade p-6 text-lime sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="next-title">
+        <section className="flex flex-col gap-4 rounded-xl bg-forest p-6 text-lime sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="next-title">
           <div>
             <p className="eyebrow !text-lime">Recommended next step</p>
             <h2 id="next-title" className="mt-1 text-2xl !text-ivory sm:text-3xl">
@@ -214,7 +214,7 @@ export default function MyCompass() {
             </button>
           </div>
           {importError && (
-            <p role="alert" className="mt-4 rounded-md bg-[#fbeee6] px-3 py-2 text-sm text-terracotta-ink">
+            <p role="alert" className="mt-4 rounded-md bg-blush px-3 py-2 text-sm text-terracotta-ink">
               Import failed: {importError} Your current progress was not changed.
             </p>
           )}

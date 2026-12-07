@@ -14,10 +14,10 @@ import { copyText } from '../utils/clipboard'
 import { filterFoods } from '../utils/filters'
 
 const TONES: Record<FoodProfile['tone'], string> = {
-  warm: 'bg-[#f3dccd] text-terracotta-ink',
-  green: 'bg-lime text-jade',
-  cream: 'bg-[#efe9da] text-jade',
-  deep: 'bg-jade text-lime',
+  warm: 'bg-clay text-terracotta-ink',
+  green: 'bg-tint text-jade',
+  cream: 'bg-sand text-jade',
+  deep: 'bg-forest text-lime',
 }
 
 const toggleIn = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
@@ -50,7 +50,7 @@ function FoodCard({ food, onShow }: { food: FoodProfile; onShow: () => void }) {
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex-1 rounded-md bg-ivory p-3">
+        <div className="mt-4 flex-1 rounded-md bg-page p-3">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">How to order</p>
           <p lang="zh-Hant" className="zh mt-1 font-semibold text-jade">
             {food.orderPhrase.chinese}

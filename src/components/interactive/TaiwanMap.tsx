@@ -19,24 +19,24 @@ export function TaiwanMap({ visible, selectedId, onSelect, visited }: Props) {
   return (
     <div className="relative mx-auto w-full max-w-md" style={{ aspectRatio: `${MAP_SIZE.width} / ${MAP_SIZE.height}` }}>
       <svg viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
-        <rect width={MAP_SIZE.width} height={MAP_SIZE.height} fill="#E9EFDC" rx="12" />
-        <g stroke="#478571" strokeOpacity="0.12">
+        <rect width={MAP_SIZE.width} height={MAP_SIZE.height} rx="12" className="fill-lime-50 dark:fill-page" />
+        <g className="stroke-sage" strokeOpacity="0.12">
           {Array.from({ length: 12 }, (_, i) => (
             <line key={i} x1="0" x2={MAP_SIZE.width} y1={i * 34} y2={i * 34} />
           ))}
         </g>
-        <path d={toPath(TAIWAN_OUTLINE)} fill="#F7F5EF" stroke="#173B36" strokeWidth="2" strokeLinejoin="round" />
-        <path d={toPath(PENGHU_OUTLINE)} fill="#F7F5EF" stroke="#173B36" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={toPath(TAIWAN_OUTLINE)} className="fill-paper stroke-jade dark:fill-tint" strokeWidth="2" strokeLinejoin="round" />
+        <path d={toPath(PENGHU_OUTLINE)} className="fill-paper stroke-jade dark:fill-tint" strokeWidth="1.5" strokeLinejoin="round" />
         {/* Central Mountain Range, decorative */}
-        <path d="M232 52 C 215 110, 205 170, 190 230 S 170 320, 166 360" fill="none" stroke="#478571" strokeWidth="10" strokeOpacity="0.18" strokeLinecap="round" />
+        <path d="M232 52 C 215 110, 205 170, 190 230 S 170 320, 166 360" fill="none" className="stroke-sage" strokeWidth="10" strokeOpacity="0.18" strokeLinecap="round" />
         {/* Insets for islands outside the frame */}
-        <g fontSize="9" fill="#24312D">
-          <rect x="12" y="14" width="68" height="58" rx="6" fill="#F7F5EF" stroke="#173B36" strokeDasharray="3 3" />
+        <g fontSize="9" className="fill-charcoal">
+          <rect x="12" y="14" width="68" height="58" rx="6" className="fill-paper stroke-jade dark:fill-tint" strokeDasharray="3 3" />
           <text x="46" y="66" textAnchor="middle">Matsu (inset)</text>
-          <rect x="12" y="104" width="68" height="58" rx="6" fill="#F7F5EF" stroke="#173B36" strokeDasharray="3 3" />
+          <rect x="12" y="104" width="68" height="58" rx="6" className="fill-paper stroke-jade dark:fill-tint" strokeDasharray="3 3" />
           <text x="46" y="156" textAnchor="middle">Kinmen (inset)</text>
         </g>
-        <text x="288" y="380" textAnchor="end" fontSize="9" fill="#55635E">
+        <text x="288" y="380" textAnchor="end" fontSize="9" className="fill-muted">
           Schematic map · not to scale
         </text>
       </svg>

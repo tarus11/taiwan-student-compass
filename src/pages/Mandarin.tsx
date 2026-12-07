@@ -64,10 +64,10 @@ export default function Mandarin() {
       <div className="container-page py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div role="group" aria-label="View mode" className="inline-flex rounded-lg border border-line bg-paper p-1">
-            <button type="button" aria-pressed={mode === 'list'} onClick={() => setMode('list')} className={`btn ${mode === 'list' ? 'bg-jade text-ivory' : 'text-jade'}`}>
+            <button type="button" aria-pressed={mode === 'list'} onClick={() => setMode('list')} className={`btn ${mode === 'list' ? 'bg-forest text-ivory' : 'text-jade'}`}>
               <List className="h-4 w-4" aria-hidden="true" /> Phrasebook
             </button>
-            <button type="button" aria-pressed={mode === 'cards'} onClick={() => setMode('cards')} className={`btn ${mode === 'cards' ? 'bg-jade text-ivory' : 'text-jade'}`}>
+            <button type="button" aria-pressed={mode === 'cards'} onClick={() => setMode('cards')} className={`btn ${mode === 'cards' ? 'bg-forest text-ivory' : 'text-jade'}`}>
               <Layers className="h-4 w-4" aria-hidden="true" /> Flashcards
             </button>
           </div>

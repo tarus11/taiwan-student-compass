@@ -39,7 +39,7 @@ function GuideDetail({ guide }: { guide: TransportGuide }) {
   return (
     <article id={`item-${guide.id}`} className="panel p-6" aria-labelledby={`guide-${guide.id}`}>
       <div className="flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-lime text-jade">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-tint text-jade">
           <TransportIcon id={guide.id} className="h-6 w-6" />
         </span>
         <div>
@@ -170,7 +170,7 @@ export default function Transport() {
                 type="button"
                 aria-pressed={selected === g.id}
                 onClick={() => setSelected(g.id)}
-                className={`flex min-h-14 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors ${selected === g.id ? 'border-jade bg-jade text-ivory' : 'border-line bg-paper text-charcoal hover:border-jade'}`}
+                className={`flex min-h-14 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors ${selected === g.id ? 'border-jade bg-forest text-ivory' : 'border-line bg-paper text-charcoal hover:border-jade'}`}
               >
                 <TransportIcon id={g.id} className="h-5 w-5 shrink-0" />
                 {g.name}
@@ -263,7 +263,7 @@ export default function Transport() {
                             <span className="flex items-center gap-2">
                               <span className="flex gap-0.5" aria-hidden="true">
                                 {[1, 2, 3].map((n) => (
-                                  <span key={n} className={`h-2.5 w-5 rounded-sm ${n <= v ? 'bg-sage-ink' : 'bg-lime'}`} />
+                                  <span key={n} className={`h-2.5 w-5 rounded-sm ${n <= v ? 'bg-sage-ink' : 'bg-tint'}`} />
                                 ))}
                               </span>
                               <span>{v === 1 ? c.low : v === 3 ? c.high : 'Medium'}</span>
@@ -303,14 +303,14 @@ export default function Transport() {
                   type="button"
                   aria-pressed={journey === j.id}
                   onClick={() => setJourney(j.id)}
-                  className={`rounded-lg border px-4 py-3 text-left text-sm font-medium ${journey === j.id ? 'border-jade bg-jade text-ivory' : 'border-line bg-paper hover:border-jade'}`}
+                  className={`rounded-lg border px-4 py-3 text-left text-sm font-medium ${journey === j.id ? 'border-jade bg-forest text-ivory' : 'border-line bg-paper hover:border-jade'}`}
                 >
                   {j.title}
                 </button>
               ))}
             </div>
             <div id="journey-panel" className="panel min-w-0 p-6">
-              <span className="tag bg-[#fbeee6] text-terracotta-ink">
+              <span className="tag bg-blush text-terracotta-ink">
                 <Info className="h-3.5 w-3.5" aria-hidden="true" /> Example journey
               </span>
               <h3 className="mt-2 text-2xl">{activeJourney.title}</h3>

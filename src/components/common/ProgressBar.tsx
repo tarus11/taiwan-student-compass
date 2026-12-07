@@ -22,9 +22,9 @@ export function ProgressBar({ value, label, detail, size = 'md', tone = 'jade' }
         aria-valuemax={100}
         aria-valuenow={v}
         aria-valuetext={detail ? `${v}% (${detail})` : `${v}%`}
-        className={`w-full overflow-hidden rounded-full bg-lime ${size === 'sm' ? 'h-1.5' : 'h-2.5'}`}
+        className={`w-full overflow-hidden rounded-full bg-tint ${size === 'sm' ? 'h-1.5' : 'h-2.5'}`}
       >
-        <div className={`h-full rounded-full transition-[width] duration-500 ${tone === 'jade' ? 'bg-sage-ink' : 'bg-terracotta-ink'}`} style={{ width: `${v}%` }} />
+        <div className={`h-full rounded-full transition-[width] duration-500 ${tone === 'jade' ? 'bg-sage-ink' : 'bg-accent'}`} style={{ width: `${v}%` }} />
       </div>
     </div>
   )

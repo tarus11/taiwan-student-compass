@@ -19,10 +19,10 @@ export function CompassMark({ size = 36, className = '' }: { size?: number; clas
 
 export function Wordmark({ light = false }: { light?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <CompassMark size={34} />
-      <span className="leading-tight">
-        <span className={`block whitespace-nowrap font-display text-base font-semibold sm:text-lg ${light ? 'text-ivory' : 'text-jade'}`}>Taiwan Student Compass</span>
+    <span className="flex min-w-0 items-center gap-2.5">
+      <CompassMark size={34} className="shrink-0" />
+      <span className="min-w-0 leading-tight">
+        <span className={`block font-display text-[0.95rem] font-semibold sm:whitespace-nowrap sm:text-lg ${light ? 'text-ivory' : 'text-jade'}`}>Taiwan Student Compass</span>
         <span className={`hidden text-[0.7rem] tracking-wide sm:block ${light ? 'text-lime' : 'text-muted'}`}>Arrive. Adapt. Explore. Thrive.</span>
       </span>
     </span>

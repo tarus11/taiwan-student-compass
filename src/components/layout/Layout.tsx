@@ -15,7 +15,7 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a href="#main" className="sr-only z-50 rounded-md bg-jade px-4 py-2 text-ivory focus:not-sr-only focus:fixed focus:left-4 focus:top-4" onClick={(e) => {
+      <a href="#main" className="sr-only z-50 rounded-md bg-forest px-4 py-2 text-ivory focus:not-sr-only focus:fixed focus:left-4 focus:top-4" onClick={(e) => {
         e.preventDefault()
         document.getElementById('main')?.focus()
       }}>
@@ -23,7 +23,7 @@ export function Layout() {
       </a>
       <Header />
       {!persistent && (
-        <div role="alert" className="bg-[#fbeee6] px-4 py-2 text-center text-sm text-charcoal">
+        <div role="alert" className="bg-blush px-4 py-2 text-center text-sm text-charcoal">
           Your browser is blocking local storage, so progress will be lost when you close this tab. Use “Export progress” in My Compass to keep a copy.
         </div>
       )}

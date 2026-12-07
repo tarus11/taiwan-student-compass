@@ -96,8 +96,8 @@ export default function Resources() {
                           {p === 'Web' ? <Globe className="h-3 w-3" aria-hidden="true" /> : <Smartphone className="h-3 w-3" aria-hidden="true" />} {p}
                         </li>
                       ))}
-                      {r.english === true && <li className="tag bg-lime text-jade">English available</li>}
-                      {r.english === undefined && <li className="tag bg-ivory text-muted">English: not confirmed</li>}
+                      {r.english === true && <li className="tag bg-tint text-jade">English available</li>}
+                      {r.english === undefined && <li className="tag bg-page text-muted">English: not confirmed</li>}
                     </ul>
                     <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm">
                       <ExternalLink href={r.url} className="font-semibold">

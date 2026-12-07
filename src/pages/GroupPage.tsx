@@ -17,7 +17,7 @@ export default function GroupPage({ group }: { group: 'arrive' | 'live' | 'explo
           {modules.map((m) => (
             <li key={m.id}>
               <Link to={m.path} className="group flex h-full flex-col rounded-lg border border-line bg-paper p-6 no-underline hover:border-jade">
-                <span className="flex h-12 w-12 items-center justify-center rounded-md bg-lime text-jade">
+                <span className="flex h-12 w-12 items-center justify-center rounded-md bg-tint text-jade">
                   <ModuleIcon name={m.icon} className="h-6 w-6" />
                 </span>
                 <span className="mt-4 font-display text-2xl text-jade">{m.title}</span>

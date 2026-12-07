@@ -34,6 +34,7 @@ The content is written to apply across Taiwan. University-specific items (curren
 | **Discover Taiwan** | 21 destinations with licensed photos, filters (region, interest, trip length, my lists), favourites, bucket list, visited tracking, an original accessible SVG map (pins are real buttons) with a list-view alternative, full profiles and “open in maps” links. |
 | **Digital Lifelines** | 31 official websites and apps in 12 categories with link-check dates, availability, English-support flags, search, filters and bookmarks. |
 | **My Compass** | Dashboard of real progress (no sample data): checklist, phrases learned/saved, quiz best, saved/bucket-list/visited destinations, bookmarks, a recommended next step, JSON export, validated import and reset-all with confirmation. |
+| **Light and dark mode** | A sun/moon button in the header switches themes. The first visit follows the device setting; a manual choice is remembered in the browser. Both palettes meet WCAG AA contrast. |
 | **Global search** | Client-side search across pages, tasks, phrases, transport, food, stores, culture, destinations and resources; grouped results, keyboard shortcut (`/` or Ctrl/⌘+K), arrow-key navigation and deep links that scroll to and highlight the item. |
 
 ## Technology stack
@@ -64,7 +65,7 @@ npm run dev       # start the dev server at http://localhost:5173
 | `npm test` | Unit and component tests (Vitest + React Testing Library) |
 | `npm run test:e2e` | End-to-end tests in Chromium, desktop + mobile (needs `npx playwright install chromium` once) |
 | `npm run check` | Lint + typecheck + tests |
-| `npm run contrast` | Print WCAG contrast ratios for the colour palette |
+| `npm run contrast` | Print WCAG contrast ratios for the light and dark palettes |
 
 ## Deployment
 
@@ -100,6 +101,7 @@ public/images/   Optimised WebP photographs (see IMAGE_CREDITS.md)
 ## Data storage and privacy
 
 - Everything personal is stored under one `localStorage` key (`tsc-progress-v1`) on the user’s own browser: lists of completed/saved item ids, dietary card choices and the best quiz score.
+- The light/dark choice is stored separately under `tsc-theme`, so exporting, importing or resetting progress never changes it.
 - No names, passport or visa details, student IDs, financial data, email addresses or locations are collected — the app has no forms that ask for them.
 - Data loaded from storage or imported from a file is validated (shape, id format, known ids, size); invalid data is rejected without touching existing progress.
 - If storage is blocked (some private modes), the app keeps working for the session and tells the user to export a backup.

@@ -8,6 +8,7 @@ configure({ asyncUtilTimeout: 5000 })
 beforeEach(() => {
   window.localStorage.clear()
   window.location.hash = ''
+  document.documentElement.classList.remove('dark')
 })
 afterEach(() => cleanup())
 

@@ -30,8 +30,8 @@ function TaskItem({ task, done, expanded, onToggle, onExpand }: { task: ArrivalT
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`font-medium ${done ? 'text-muted line-through decoration-sage' : 'text-charcoal'}`}>{task.title}</span>
-            <span className={`tag ${task.essential ? 'bg-jade text-ivory' : 'bg-lime text-jade'}`}>{task.essential ? 'Essential' : 'Optional'}</span>
-            {task.varies && <span className="tag bg-[#fbeee6] text-terracotta-ink">Varies by person</span>}
+            <span className={`tag ${task.essential ? 'bg-forest text-ivory' : 'bg-tint text-jade'}`}>{task.essential ? 'Essential' : 'Optional'}</span>
+            {task.varies && <span className="tag bg-blush text-terracotta-ink">Varies by person</span>}
           </div>
           <button type="button" className="no-print mt-1 inline-flex min-h-9 items-center gap-1 text-sm font-medium text-sage-ink" aria-expanded={expanded} aria-controls={panelId} onClick={onExpand}>
             {expanded ? 'Hide details' : 'What to do'}
@@ -47,7 +47,7 @@ function TaskItem({ task, done, expanded, onToggle, onExpand }: { task: ArrivalT
               </ol>
             )}
             {task.varies && (
-              <p className="mt-3 rounded-md bg-[#fbeee6] px-3 py-2 text-sm">
+              <p className="mt-3 rounded-md bg-blush px-3 py-2 text-sm">
                 <strong>Check your own situation:</strong> {task.varies}
               </p>
             )}

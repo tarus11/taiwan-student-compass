@@ -267,3 +267,28 @@ describe('global search', () => {
     expect(await screen.findByText(/No results for/)).toBeInTheDocument()
   })
 })
+
+describe('theme toggle', () => {
+  it('starts in light mode, switches to dark, remembers the choice and does not touch progress', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderAt('/')
+    const button = await screen.findByRole('button', { name: 'Dark mode' })
+    expect(button).toHaveAttribute('aria-pressed', 'false')
+    expect(document.documentElement).not.toHaveClass('dark')
+
+    await user.click(button)
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement).toHaveClass('dark')
+    expect(window.localStorage.getItem('tsc-theme')).toBe('dark')
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull()
+    unmount()
+
+    // A new visit (index.html has already applied the class) shows the toggle as on.
+    renderAt('/')
+    const again = await screen.findByRole('button', { name: 'Dark mode' })
+    expect(again).toHaveAttribute('aria-pressed', 'true')
+    await user.click(again)
+    expect(document.documentElement).not.toHaveClass('dark')
+    expect(window.localStorage.getItem('tsc-theme')).toBe('light')
+  })
+})

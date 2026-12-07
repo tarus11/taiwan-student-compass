@@ -58,7 +58,7 @@ export default function Essentials() {
                 type="button"
                 aria-pressed={service?.id === s.id}
                 onClick={() => chooseService(s.id)}
-                className={`min-h-14 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors ${service?.id === s.id ? 'border-jade bg-jade text-ivory' : 'border-line bg-paper hover:border-jade'}`}
+                className={`min-h-14 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors ${service?.id === s.id ? 'border-jade bg-forest text-ivory' : 'border-line bg-paper hover:border-jade'}`}
               >
                 {s.question}
               </button>
@@ -75,7 +75,7 @@ export default function Essentials() {
                   <p className="mt-3 text-sm font-semibold text-jade">Where to go</p>
                   <ul className="mt-1 flex flex-wrap gap-1.5">
                     {service.storeCategories.map((c) => (
-                      <li key={c} className="tag bg-lime text-jade">
+                      <li key={c} className="tag bg-tint text-jade">
                         {STORE_CATEGORIES.find((x) => x.id === c)?.label}
                       </li>
                     ))}

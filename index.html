@@ -7,6 +7,16 @@
     <meta name="description" content="Taiwan Student Compass — an independent, interactive companion for international students arriving in, living in and exploring Taiwan." />
     <meta name="theme-color" content="#173B36" />
     <title>Taiwan Student Compass</title>
+    <script>
+      // Apply the saved (or system) colour theme before the first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('tsc-theme')
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#101816')
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <noscript>Taiwan Student Compass needs JavaScript enabled to run its interactive tools.</noscript>
