@@ -120,17 +120,16 @@ export default function Essentials() {
         </section>
 
         <section aria-labelledby="stores-title">
-          <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
-            <div>
-              <p className="eyebrow">Store guide</p>
-              <h2 id="stores-title" className="mt-1 text-3xl">Where to shop</h2>
-              <div className="mt-4">
-                <Notice title="Services vary by branch">
-                  This guide describes services commonly offered by each chain. It is not a live inventory or branch directory — ask staff or check the store’s own website.
-                </Notice>
-              </div>
+          {/* Each store card has its own photo, so this header has none. */}
+          <div className="max-w-3xl">
+            <p className="eyebrow">Store guide</p>
+            <h2 id="stores-title" className="mt-1 text-3xl">Where to shop</h2>
+            <p className="mt-2 text-muted">Photos show one branch of each chain so you can recognise the sign; branches vary in size and look.</p>
+            <div className="mt-4">
+              <Notice title="Services vary by branch">
+                This guide describes services commonly offered by each chain. It is not a live inventory or branch directory — ask staff or check the store’s own website.
+              </Notice>
             </div>
-            <Photo src="images/convenience-store.webp" alt="A 7-Eleven storefront with its striped sign on a Taiwanese street" className="aspect-[4/3] w-full rounded-lg object-cover" credit />
           </div>
 
           <div className="mt-6 space-y-4">
@@ -167,7 +166,9 @@ export default function Essentials() {
             ) : (
               <ul className="grid gap-4 md:grid-cols-2">
                 {stores.map((s) => (
-                  <li key={s.id} id={`item-${s.id}`} className="panel p-5">
+                  <li key={s.id} id={`item-${s.id}`} className="panel flex flex-col overflow-hidden">
+                    {s.image && <Photo src={s.image} alt={s.imageAlt ?? `${s.name} storefront`} className="aspect-[16/9] w-full object-cover" width={800} height={450} />}
+                    <div className="flex-1 p-5">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted">{STORE_CATEGORIES.find((c) => c.id === s.category)?.label}</p>
                     <h3 className="mt-1 text-xl">
                       {s.name} <span lang="zh-Hant" className="zh text-base text-sage-ink">{s.chinese}</span>
@@ -191,6 +192,7 @@ export default function Essentials() {
                         <VerifiedTag date={s.website.verified} />
                       </p>
                     )}
+                    </div>
                   </li>
                 ))}
               </ul>

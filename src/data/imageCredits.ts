@@ -1,8 +1,9 @@
 import type { ImageCredit } from '../types/content'
 
 /**
- * Photographs downloaded from Wikimedia Commons on 2026-12-07, resized and
- * converted to WebP (no other changes). Licence and author data were read
+ * Photographs downloaded from Wikimedia Commons on 2026-12-07 (store and dish
+ * photos on 2026-12-08), resized (store and dish photos also centre-cropped
+ * to 16:9) and converted to WebP (no other changes). Licence and author data were read
  * from each file's Commons metadata. Images under CC BY-SA remain under that
  * licence; see IMAGE_CREDITS.md.
  */
@@ -267,6 +268,294 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Longshan_Temple,_Taipei_01.jpg"
+  },
+  {
+    "file": "images/stores/familymart.webp",
+    "subject": "familymart",
+    "title": "FamilyMart Airport MRT Store 20240310.jpg",
+    "author": "Ounfs Robmmy 238",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:FamilyMart_Airport_MRT_Store_20240310.jpg"
+  },
+  {
+    "file": "images/stores/hi-life.webp",
+    "subject": "hi-life",
+    "title": "Hi-Life Convenience store in Songshan Airport Station.jpg",
+    "author": "玄史生",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hi-Life_Convenience_store_in_Songshan_Airport_Station.jpg"
+  },
+  {
+    "file": "images/stores/ok-mart.webp",
+    "subject": "ok-mart",
+    "title": "OK Mart Fulin Store 20150102.jpg",
+    "author": "玄史生",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:OK_Mart_Fulin_Store_20150102.jpg"
+  },
+  {
+    "file": "images/stores/px-mart.webp",
+    "subject": "px-mart",
+    "title": "PX Mart Wanhua Changsha Store 20180929.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PX_Mart_Wanhua_Changsha_Store_20180929.jpg"
+  },
+  {
+    "file": "images/stores/simple-mart.webp",
+    "subject": "simple-mart",
+    "title": "Simple Mart Xizhi Ming Feng Store 20160722.jpg",
+    "author": "Padai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Simple_Mart_Xizhi_Ming_Feng_Store_20160722.jpg"
+  },
+  {
+    "file": "images/stores/carrefour.webp",
+    "subject": "carrefour",
+    "title": "Carrefour Tainan Zhonghua 家樂福 中華店 sign.jpg",
+    "author": "Craigbossley",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrefour_Tainan_Zhonghua_%E5%AE%B6%E6%A8%82%E7%A6%8F_%E4%B8%AD%E8%8F%AF%E5%BA%97_sign.jpg"
+  },
+  {
+    "file": "images/stores/costco.webp",
+    "subject": "costco",
+    "title": "Costco Chiayi Store 20130901.jpg",
+    "author": "Mk2010",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Costco_Chiayi_Store_20130901.jpg"
+  },
+  {
+    "file": "images/stores/traditional-market.webp",
+    "subject": "traditional-market",
+    "title": "Shuanglian Morning Market 20100425.jpg",
+    "author": "玄史生",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shuanglian_Morning_Market_20100425.jpg"
+  },
+  {
+    "file": "images/stores/poya.webp",
+    "subject": "poya",
+    "title": "Xizhi Zhongxing Store, Poya Living Mart 20210206.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Xizhi_Zhongxing_Store,_Poya_Living_Mart_20210206.jpg"
+  },
+  {
+    "file": "images/stores/watsons-cosmed.webp",
+    "subject": "watsons-cosmed",
+    "title": "Watsons Baifu Store 20210629.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Watsons_Baifu_Store_20210629.jpg"
+  },
+  {
+    "file": "images/food/dan-bing.webp",
+    "subject": "dan-bing",
+    "title": "Taiwanese egg crêpe danbing with corn.jpg",
+    "author": "Heeheemalu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwanese_egg_cr%C3%AApe_danbing_with_corn.jpg"
+  },
+  {
+    "file": "images/food/soy-milk.webp",
+    "subject": "soy-milk",
+    "title": "TW 台灣 Taiwan 台北 Taipei 遼寧街 Liaoning Street shop 洪記豆漿大王 Hongji Soy Milk King Restaurant Hung Kee morning 早餐店 breakfast March 2024 R12S 02.jpg",
+    "author": "HONMI Kamoonia NLANI WO",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E5%8F%B0%E5%8C%97_Taipei_%E9%81%BC%E5%AF%A7%E8%A1%97_Liaoning_Street_shop_%E6%B4%AA%E8%A8%98%E8%B1%86%E6%BC%BF%E5%A4%A7%E7%8E%8B_Hongji_Soy_Milk_King_Restaurant_Hung_Kee_morning_%E6%97%A9%E9%A4%90%E5%BA%97_breakfast_March_2024_R12S_02.jpg"
+  },
+  {
+    "file": "images/food/you-tiao.webp",
+    "subject": "you-tiao",
+    "title": "Youtiao.jpg",
+    "author": "Popo le Chien",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Youtiao.jpg"
+  },
+  {
+    "file": "images/food/lu-rou-fan.webp",
+    "subject": "lu-rou-fan",
+    "title": "Braised pork rice in Taichung.jpg",
+    "author": "Mori Chan from 台中市 (Taichung)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Braised_pork_rice_in_Taichung.jpg"
+  },
+  {
+    "file": "images/food/chicken-rice.webp",
+    "subject": "chicken-rice",
+    "title": "Chiayi turkey pilaf.jpg",
+    "author": "Neville Wang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chiayi_turkey_pilaf.jpg"
+  },
+  {
+    "file": "images/food/beef-noodles.webp",
+    "subject": "beef-noodles",
+    "title": "Beef noodle soup.JPG",
+    "author": "The original uploader was 未命名 at Chinese Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_noodle_soup.JPG"
+  },
+  {
+    "file": "images/food/dan-dan.webp",
+    "subject": "dan-dan",
+    "title": "Noodles with sesame sauce before stirring (20220726112356).jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Noodles_with_sesame_sauce_before_stirring_(20220726112356).jpg"
+  },
+  {
+    "file": "images/food/wonton.webp",
+    "subject": "wonton",
+    "title": "Food 菜肉餛飩湯, 鮮肉餛飩湯, 鮮肉包, 花素包, 炸排骨, 三味香, 台北, 台灣, Taipei, Taiwan (47066298542).jpg",
+    "author": "bryan... from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E8%8F%9C%E8%82%89%E9%A4%9B%E9%A3%A9%E6%B9%AF,_%E9%AE%AE%E8%82%89%E9%A4%9B%E9%A3%A9%E6%B9%AF,_%E9%AE%AE%E8%82%89%E5%8C%85,_%E8%8A%B1%E7%B4%A0%E5%8C%85,_%E7%82%B8%E6%8E%92%E9%AA%A8,_%E4%B8%89%E5%91%B3%E9%A6%99,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(47066298542).jpg"
+  },
+  {
+    "file": "images/food/dumplings.webp",
+    "subject": "dumplings",
+    "title": "BoiledDumplings20220223.jpg",
+    "author": "OnionBulb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BoiledDumplings20220223.jpg"
+  },
+  {
+    "file": "images/food/xiao-long-bao.webp",
+    "subject": "xiao-long-bao",
+    "title": "Din Tai Fung XiaoLongBao 2019.jpg",
+    "author": "Wpcpey",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Din_Tai_Fung_XiaoLongBao_2019.jpg"
+  },
+  {
+    "file": "images/food/bento.webp",
+    "subject": "bento",
+    "title": "08 Railway Lunch Box 鐵路便當 - famous Taiwanese cuisine food in Fenqihu, Taiwan.jpg",
+    "author": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:08_Railway_Lunch_Box_%E9%90%B5%E8%B7%AF%E4%BE%BF%E7%95%B6_-_famous_Taiwanese_cuisine_food_in_Fenqihu,_Taiwan.jpg"
+  },
+  {
+    "file": "images/food/self-serve-buffet.webp",
+    "subject": "self-serve-buffet",
+    "title": "TW 台灣 Taiwan 台北市 Taipei 萬華區 Wanhua 漢口街二段 HanKou Street section 2 shop 山珍海味台式自助餐 Taiwanese Buffet Restaurant March 2024 R12S 02.jpg",
+    "author": "DONGIE 829 EFUOA",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E5%8F%B0%E5%8C%97%E5%B8%82_Taipei_%E8%90%AC%E8%8F%AF%E5%8D%80_Wanhua_%E6%BC%A2%E5%8F%A3%E8%A1%97%E4%BA%8C%E6%AE%B5_HanKou_Street_section_2_shop_%E5%B1%B1%E7%8F%8D%E6%B5%B7%E5%91%B3%E5%8F%B0%E5%BC%8F%E8%87%AA%E5%8A%A9%E9%A4%90_Taiwanese_Buffet_Restaurant_March_2024_R12S_02.jpg"
+  },
+  {
+    "file": "images/food/scallion-pancake.webp",
+    "subject": "scallion-pancake",
+    "title": "Food 蔥油餅, 福原樓, 福原樓北方小館, 北方福原樓小館, 台北 (14587573442).jpg",
+    "author": "bryan... from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E8%94%A5%E6%B2%B9%E9%A4%85,_%E7%A6%8F%E5%8E%9F%E6%A8%93,_%E7%A6%8F%E5%8E%9F%E6%A8%93%E5%8C%97%E6%96%B9%E5%B0%8F%E9%A4%A8,_%E5%8C%97%E6%96%B9%E7%A6%8F%E5%8E%9F%E6%A8%93%E5%B0%8F%E9%A4%A8,_%E5%8F%B0%E5%8C%97_(14587573442).jpg"
+  },
+  {
+    "file": "images/food/gua-bao.webp",
+    "subject": "gua-bao",
+    "title": "Gua-bao by the Yuan Fang Guabao at Huaxi Street 2023-04-28 01.jpg",
+    "author": "Wang Yu Ching / Office of the President, ROC (Taiwan) (中華民國總統府)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gua-bao_by_the_Yuan_Fang_Guabao_at_Huaxi_Street_2023-04-28_01.jpg"
+  },
+  {
+    "file": "images/food/oyster-omelette.webp",
+    "subject": "oyster-omelette",
+    "title": "Oyster omelette by Adonis Chen in Tainan City.jpg",
+    "author": "Adonis Chen from Tainan, Taiwan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oyster_omelette_by_Adonis_Chen_in_Tainan_City.jpg"
+  },
+  {
+    "file": "images/food/fried-chicken.webp",
+    "subject": "fried-chicken",
+    "title": "Fried chicken steak at Shilin Market 20070729.jpg",
+    "author": "(WT-en) Ash rex at English Wikivoyage",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Fried_chicken_steak_at_Shilin_Market_20070729.jpg"
+  },
+  {
+    "file": "images/food/sweet-potato.webp",
+    "subject": "sweet-potato",
+    "title": "Roast Sweet Potato, Water Caltrop and Peanut Truck in Minsheng Community 20131214.jpg",
+    "author": "玄史生",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roast_Sweet_Potato,_Water_Caltrop_and_Peanut_Truck_in_Minsheng_Community_20131214.jpg"
+  },
+  {
+    "file": "images/food/shaved-ice.webp",
+    "subject": "shaved-ice",
+    "title": "Close-up shot of Taiwanese shaved ice with brown sugar at Foodrepublic Dazhi on 6 January 2018.jpg",
+    "author": "迷惘的人生",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_shot_of_Taiwanese_shaved_ice_with_brown_sugar_at_Foodrepublic_Dazhi_on_6_January_2018.jpg"
+  },
+  {
+    "file": "images/food/bubble-tea.webp",
+    "subject": "bubble-tea",
+    "title": "Pearl Milk Tea in Chun Shui Tang.jpg",
+    "author": "Battlesnake1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg"
+  },
+  {
+    "file": "images/food/veg-buffet.webp",
+    "subject": "veg-buffet",
+    "title": "Country Health Vegetarian Buffet Jinxing Store 20150901.jpg",
+    "author": "玄史生",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Country_Health_Vegetarian_Buffet_Jinxing_Store_20150901.jpg"
+  },
+  {
+    "file": "images/food/stinky-tofu.webp",
+    "subject": "stinky-tofu",
+    "title": "Stinky tofu in Hualien.jpg",
+    "author": "陳虹樺",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stinky_tofu_in_Hualien.jpg"
+  },
+  {
+    "file": "images/food/lu-wei.webp",
+    "subject": "lu-wei",
+    "title": "Lu wei (dou gan and tian bu la) - Tainan, Taiwan (2026).jpg",
+    "author": "Riblet15",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lu_wei_(dou_gan_and_tian_bu_la)_-_Tainan,_Taiwan_(2026).jpg"
   }
 ]
 

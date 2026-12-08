@@ -1,6 +1,7 @@
 import { Copy, Maximize2, UtensilsCrossed } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Notice } from '../components/common/Notice'
+import { Photo } from '../components/common/Photo'
 import { PageHeader } from '../components/common/PageHeader'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../components/common/Toolbar'
 import { DietaryCardBuilder } from '../components/interactive/DietaryCardBuilder'
@@ -26,12 +27,22 @@ function FoodCard({ food, onShow }: { food: FoodProfile; onShow: () => void }) {
   const announce = useAnnounce()
   return (
     <li id={`item-${food.id}`} className="panel flex flex-col overflow-hidden">
-      {/* Typographic illustration: the dish name in characters on a brand-colour tile. */}
-      <div className={`topo flex aspect-[16/9] items-center justify-center ${TONES[food.tone]}`} aria-hidden="true">
-        <span lang="zh-Hant" className="zh text-5xl font-bold tracking-wider">
-          {food.chinese}
-        </span>
-      </div>
+      {food.image ? (
+        // Photo with the dish name in characters, so the card can still be pointed at when ordering.
+        <div className="relative">
+          <Photo src={food.image} alt={food.imageAlt ?? food.english} className="aspect-[16/9] w-full object-cover" width={800} height={450} />
+          <span lang="zh-Hant" aria-hidden="true" className="zh absolute bottom-3 left-3 rounded-md bg-forest/90 px-3 py-1 text-2xl font-bold tracking-wider text-ivory shadow">
+            {food.chinese}
+          </span>
+        </div>
+      ) : (
+        /* Typographic illustration: the dish name in characters on a brand-colour tile. */
+        <div className={`topo flex aspect-[16/9] items-center justify-center ${TONES[food.tone]}`} aria-hidden="true">
+          <span lang="zh-Hant" className="zh text-5xl font-bold tracking-wider">
+            {food.chinese}
+          </span>
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted">{MEAL_TYPES.find((m) => m.id === food.meal)?.label}</p>
         <h3 className="mt-1 text-xl">{food.english}</h3>

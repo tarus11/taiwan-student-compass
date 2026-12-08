@@ -292,3 +292,20 @@ describe('theme toggle', () => {
     expect(window.localStorage.getItem('tsc-theme')).toBe('light')
   })
 })
+
+describe('store and dish photos', () => {
+  it('shows a described photo with the Chinese name on dish cards, and the tile when a dish has no photo', async () => {
+    renderAt('/live/food')
+    const card = (await screen.findByRole('heading', { name: 'Beef noodle soup' })).closest('li')!
+    expect(within(card).getByRole('img', { name: /beef noodle soup/i })).toHaveAttribute('src', expect.stringContaining('images/food/beef-noodles.webp'))
+    expect(within(card).getAllByText('牛肉麵').length).toBeGreaterThan(0)
+    const noPhoto = screen.getByRole('heading', { name: /Rice roll/ }).closest('li')!
+    expect(within(noPhoto).queryByRole('img')).toBeNull()
+  })
+
+  it('shows a storefront photo on store cards', async () => {
+    renderAt('/live/essentials')
+    const card = (await screen.findByRole('heading', { name: /PX Mart/ })).closest('li')!
+    expect(within(card).getByRole('img', { name: /PX Mart supermarket/ })).toHaveAttribute('src', expect.stringContaining('images/stores/px-mart.webp'))
+  })
+})

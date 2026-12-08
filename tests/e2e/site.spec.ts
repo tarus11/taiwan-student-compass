@@ -40,9 +40,7 @@ test('direct links survive a refresh', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Eat Smart Taiwan' })).toBeVisible()
 })
 
-test('local images load under the sub-path', async ({ page }) => {
-  await page.goto('#/explore/discover')
-  await page.getByRole('button', { name: 'List', exact: true }).click()
+async function expectAllImagesLoaded(page: import('@playwright/test').Page, minimum: number) {
   const imgs = page.locator('main li img')
   await expect(imgs.first()).toBeVisible()
   // Scroll so lazy images load, then check every one decoded.
@@ -53,8 +51,25 @@ test('local images load under the sub-path', async ({ page }) => {
     }
   })
   await page.waitForLoadState('networkidle')
+  expect(await imgs.count()).toBeGreaterThanOrEqual(minimum)
   const broken = await imgs.evaluateAll((els) => (els as HTMLImageElement[]).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src))
   expect(broken).toEqual([])
+}
+
+test('destination photos load under the sub-path', async ({ page }) => {
+  await page.goto('#/explore/discover')
+  await page.getByRole('button', { name: 'List', exact: true }).click()
+  await expectAllImagesLoaded(page, 21)
+})
+
+test('dish photos load under the sub-path', async ({ page }) => {
+  await page.goto('#/live/food')
+  await expectAllImagesLoaded(page, 22)
+})
+
+test('store photos load under the sub-path', async ({ page }) => {
+  await page.goto('#/live/essentials')
+  await expectAllImagesLoaded(page, 11)
 })
 
 test('checklist progress persists across reloads', async ({ page }) => {

@@ -58,9 +58,9 @@ describe('content integrity', () => {
 
   it('has every referenced image on disk with a credit', () => {
     const credited = new Set(IMAGE_CREDITS.map((c) => c.file))
-    for (const d of DESTINATIONS) {
-      if (!d.image) continue
-      expect(credited.has(d.image), d.image).toBe(true)
+    for (const item of [...DESTINATIONS, ...STORES, ...FOODS]) {
+      if (!item.image) continue
+      expect(credited.has(item.image), item.image).toBe(true)
     }
     for (const c of IMAGE_CREDITS) {
       expect(existsSync(resolve(process.cwd(), 'public', c.file)), c.file).toBe(true)

@@ -107,6 +107,9 @@ export interface FoodProfile {
   orderPhrase: { chinese: string; pinyin: string; english: string }
   /** Emoji-free illustration theme for the generated food tile. */
   tone: 'warm' | 'green' | 'cream' | 'deep'
+  /** Optional photo of the dish (path under public/, credited in imageCredits.ts). Falls back to the tile. */
+  image?: string
+  imageAlt?: string
 }
 
 export interface DietaryOption {
@@ -140,6 +143,10 @@ export interface StoreProfile {
   services: ServiceId[]
   tips: string[]
   website?: SourceLink
+  /** Optional storefront photo (path under public/, credited in imageCredits.ts). */
+  image?: string
+  /** Describes what the photo shows, e.g. which branch, for screen readers. */
+  imageAlt?: string
 }
 
 export interface ServiceGuide {
