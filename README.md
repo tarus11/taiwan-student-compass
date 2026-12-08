@@ -119,7 +119,7 @@ public/images/   Optimised WebP photographs (see IMAGE_CREDITS.md)
 | Fonts | System font stacks with Traditional Chinese fallbacks |
 | Images | CC0 / CC BY / CC BY-SA photographs stored in the repository |
 
-There is no AI chatbot or LLM at runtime; OpenAI Codex / Claude were used only as development assistants.
+There is no AI chatbot or LLM at runtime.
 
 ## Known limitations
 
