@@ -25,7 +25,7 @@ const PRINCIPLES = [
   { icon: Layers, title: 'Microlearning', text: 'Short, focused units you can finish on an MRT ride.' },
   { icon: UserRound, title: 'Self-directed', text: 'Choose your own path and see your progress grow.' },
   { icon: BookOpenCheck, title: 'Information literacy', text: 'Official sources are linked and dated, and general advice is clearly separated from official rules.' },
-  { icon: Compass, title: 'Experiential', text: 'Every module connects to something you will actually do this week.' },
+  { icon: Compass, title: 'Experiential', text: 'Every guide connects to something you will actually do this week.' },
 ]
 
 const HIGHLIGHT_IDS = ['jiufen', 'sun-moon-lake', 'tainan', 'hualien']
@@ -113,10 +113,10 @@ export default function Home() {
             <div className="max-w-2xl">
               <p className="eyebrow">The student guide</p>
               <h2 id="modules-title" className="mt-2 text-3xl sm:text-4xl">
-                Eight modules, one confident start.
+                Eight guides, one confident start.
               </h2>
             </div>
-            <p className="max-w-sm text-sm text-muted">Start anywhere. Each module works on its own, and your progress is kept on this device.</p>
+            <p className="max-w-sm text-sm text-muted">Start anywhere. Each guide works on its own, and your progress is kept on this device.</p>
           </div>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {MODULES.map((m, i) => (
@@ -131,7 +131,7 @@ export default function Home() {
                   <span className="mt-4 font-display text-xl text-jade">{m.title}</span>
                   <span className="mt-2 flex-1 text-sm text-muted">{m.blurb}</span>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-terracotta-ink">
-                    Open module <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    Open guide <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>
               </li>

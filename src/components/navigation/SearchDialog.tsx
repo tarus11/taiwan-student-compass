@@ -51,7 +51,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
           <div className="mt-8 text-center" role="status">
             <SearchX className="mx-auto h-8 w-8 text-muted" aria-hidden="true" />
             <p className="mt-2 font-semibold">No results for “{trimmed}”</p>
-            <p className="text-sm text-muted">Check the spelling, try a shorter word, or browse the modules from the home page.</p>
+            <p className="text-sm text-muted">Check the spelling, try a shorter word, or browse the guides from the home page.</p>
           </div>
         ) : (
           <div className="mt-5 space-y-6">

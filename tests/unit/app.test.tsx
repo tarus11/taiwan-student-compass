@@ -38,10 +38,10 @@ describe('routing', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /wandered off/ })).toBeInTheDocument()
   })
 
-  it('has eight module entry points on the home page', async () => {
+  it('has eight guide entry points on the home page', async () => {
     renderAt('/')
-    const list = screen.getByRole('heading', { name: /Eight modules/ }).closest('section')!
-    expect(within(list).getAllByRole('link', { name: /Open module/ })).toHaveLength(8)
+    const list = screen.getByRole('heading', { name: /Eight guides/ }).closest('section')!
+    expect(within(list).getAllByRole('link', { name: /Open guide/ })).toHaveLength(8)
   })
 })
 

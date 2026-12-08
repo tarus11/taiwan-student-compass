@@ -13,8 +13,8 @@ export function Footer() {
             requirements with official sources.
           </p>
         </div>
-        <nav aria-label="Modules">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ivory">Modules</p>
+        <nav aria-label="Guides">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ivory">Guides</p>
           <ul className="mt-3 space-y-1.5 text-sm">
             {MODULES.map((m) => (
               <li key={m.id}>
