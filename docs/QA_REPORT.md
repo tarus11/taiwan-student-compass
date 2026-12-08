@@ -10,9 +10,9 @@ All results below were produced by actually running the commands listed. Nothing
 |---|---|---|
 | Lint | `npm run lint` | ✅ 0 errors, 0 warnings |
 | Type check | `npm run typecheck` | ✅ 0 errors (app, tooling and test projects) |
-| Unit + component tests | `npm test` | ✅ **79 / 79 passed** in 5 files (76 at first release, run three consecutive times; +1 theme-toggle test, +2 store/dish photo tests) |
+| Unit + component tests | `npm test` | ✅ **84 / 84 passed** in 5 files (76 at first release, run three consecutive times; +1 theme-toggle test, +2 store/dish photo tests, +1 transport photo test, +1 transport explainer test, +1 explainer data check, +1 payment UI test, +1 payment data check) |
 | Production build | `npm run build` | ✅ built in < 1 s |
-| End-to-end tests | `npm run test:e2e` | ✅ **36 / 36 passed** (18 desktop + 18 mobile), 2 skipped by design (optional screenshot capture) |
+| End-to-end tests | `npm run test:e2e` | ✅ **38 / 38 passed** (19 desktop + 19 mobile), 2 skipped by design (optional screenshot capture) |
 | GitHub Pages sub-path | e2e suite serves `dist/` at `/taiwan-student-compass/` | ✅ all routes, images and refreshes work |
 | Colour contrast | `npm run contrast` | ✅ all text/control pairs ≥ 4.5:1 |
 | Lighthouse | see §5 | Accessibility 96–100, Best Practices 100, SEO 100, CLS 0 on every run |
@@ -25,7 +25,7 @@ All results below were produced by actually running the commands listed. Nothing
 | `logic.test.ts` | 13 | Arrival progress (overall, stage, essential), next-task choice, recommended next step, flashcard wrap-around and clamping, shuffle keeps all cards, quiz scoring, dietary card generation (order, allergy sentence, empty selection), toneless Pinyin and Chinese matching, speech unsupported fallback, zh-TW voice preference |
 | `filters-search.test.ts` | 13 | Phrase search (English / Chinese / Pinyin) combined with category and favourites, food avoid/include/dietary filters, destination region × interest × duration and list filters, store service filter, resource category/bookmark filter, global search: empty query, grouped results, no results, every result links to a real route |
 | `data-integrity.test.ts` | 7 | Content counts meet scope, unique ids in every collection, every quiz has a valid recommended answer, service guides reference existing phrases, all links `https://` with ISO dates, every image exists on disk and is credited, phrases contain Chinese and Pinyin |
-| `app.test.tsx` | 38 | Direct rendering of all 14 routes + 404, 8 module cards on Home, responsive mobile menu, checklist check → progress → persistence after remount → reset cancelled → reset confirmed, stage filter, favourite phrase persistence, speech fallback notice, flashcard next/previous, enlarged mode, full Culture Challenge run with exact score (6/12), saved best score and restart, bucket list + visited persistence and progress, map pin selection, dietary card generation + persistence, service finder, transport recommender + comparison, resource bookmark appearing in My Compass with the correct deep link, first-time empty states, invalid import rejected without changing data, valid import after confirmation, reset-all after confirmation, global search navigation and no-results message, light/dark theme toggle (state, persistence, independence from progress), dish cards show a described photo with the Chinese name (and the tile when there is no photo), store cards show a storefront photo |
+| `app.test.tsx` | 41 | Direct rendering of all 14 routes + 404, 8 module cards on Home, responsive mobile menu, checklist check → progress → persistence after remount → reset cancelled → reset confirmed, stage filter, favourite phrase persistence, speech fallback notice, flashcard next/previous, enlarged mode, full Culture Challenge run with exact score (6/12), saved best score and restart, bucket list + visited persistence and progress, map pin selection, dietary card generation + persistence, service finder, transport recommender + comparison, resource bookmark appearing in My Compass with the correct deep link, first-time empty states, invalid import rejected without changing data, valid import after confirmation, reset-all after confirmation, global search navigation and no-results message, light/dark theme toggle (state, persistence, independence from progress), dish cards show a described photo with the Chinese name (and the tile when there is no photo), store cards show a storefront photo, the selected transport guide shows its photo, the “explained” section follows the selected transport option, each guide shows its ways to pay |
 
 Edge cases covered: empty search results, missing stored data, invalid/corrupt stored data, unsupported speech synthesis (jsdom has none), invalid imported files, duplicate bookmark attempts (`addToList`, id de-duplication), missing images (the `Photo` component swaps in an illustrated fallback on error; image presence is enforced by the data-integrity test).
 
@@ -40,6 +40,7 @@ Run against the **production build** served under `/taiwan-student-compass/` by 
 | 11 routes load with the correct `h1`, **no console errors, no failed requests, no horizontal overflow** | ✅ | ✅ |
 | Direct link survives a page refresh (`#/live/food`) | ✅ | ✅ |
 | Every destination (21), dish (22) and store (11) photo loads under the sub-path (lazy images scrolled in) | ✅ | ✅ |
+| Each of the 8 transport guides shows a photo that loads | ✅ | ✅ |
 | Checklist progress persists after reload; Space key toggles the checkbox | ✅ | ✅ |
 | Navigation: desktop dropdown / mobile menu | ✅ | ✅ |
 | Global search opens with `/`, finds `捷運`, navigates to the phrase | ✅ | ✅ |
@@ -70,7 +71,7 @@ Run against the **production build** served under `/taiwan-student-compass/` by 
 - Traditional Chinese text is marked `lang="zh-Hant"` and uses a Traditional Chinese font stack.
 - Touch targets: buttons and chips are at least 44 px or 36 px high with spacing.
 
-**Contrast (`npm run contrast`):** body text 12.41:1, secondary text 5.68–6.20:1, links/Pinyin 5.77–5.87:1, eyebrow labels 4.99:1, accent button 5.44:1. The brief’s original sage (#478571, 3.96:1) and terracotta (#CB714B, 3.21:1) fail AA for normal text on ivory, so darker “ink” shades (#35685A, #A4532F) are used for text and buttons; the originals are used only for accents and large text.
+**Contrast (`npm run contrast`):** body text 12.41:1, secondary text 5.68–6.20:1, links/Pinyin 5.77–5.87:1, eyebrow labels 4.99:1, accent button 5.44:1. The brief’s original sage (#478571, 3.96:1) and terracotta (#CB714B, 3.21:1) fail AA for normal text on ivory, so darker “ink” shades (#35685A, #A4532F) are used for text and buttons; the originals are used only for accents and large text. Dark theme (raised on 2026-12-09 after feedback that guide text was hard to read): body text 13.49:1 on cards, secondary text 9.14:1, headings 11.55:1, labels 9.17:1; the card surface was also lightened so panels stand out from the page.
 
 **Dark mode contrast (`npm run contrast`):** body text 13.14–14.65:1, secondary text 5.84–8.66:1, headings 12.25–13.65:1, links/Pinyin 7.91–9.68:1, eyebrow and warning labels 7.32–8.94:1, primary button 9.13:1, accent button 5.44:1. Every checked pair passes AA. Dark mode was reviewed with screenshots of nine pages (desktop and mobile), the map and the MRT diagram. The Lighthouse runs in §5 used light mode.
 
@@ -92,7 +93,7 @@ Mobile runs use Lighthouse’s default simulated slow-4G throttling and a mid-ra
 | Discover — mobile | 80 | 96 | 100 | 100 | 3.5 s | 3.9 s | 90 ms | 0 | target-size |
 | My Compass — mobile | 80 | 100 | 100 | 100 | 3.5 s | 3.9 s | 100 ms | 0 | — |
 
-**After adding store and dish photos (2026-12-08):**
+**After adding store, dish and transport photos (2026-12-08):**
 
 | Page | Perf | A11y | Best practices | SEO | FCP | LCP | TBT | CLS | Audits below 0.9 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -100,12 +101,14 @@ Mobile runs use Lighthouse’s default simulated slow-4G throttling and a mid-ra
 | Eat Smart — desktop | 98 | 100 | 100 | 100 | 0.7 s | 1.0 s | 0 ms | 0 | — |
 | Everyday Essentials — mobile | 77 | 100 | 100 | 100 | 3.4 s | 4.4 s | 80 ms | 0 | — |
 | Everyday Essentials — desktop | 98 | 100 | 100 | 100 | 0.7 s | 1.1 s | 0 ms | 0 | — |
+| Getting Around — mobile (with transport photos) | 75 | 100 | 100 | 100 | 3.5 s | 4.9 s | 60 ms | 0 | — |
+| Getting Around — desktop (with transport photos) | 98 | 100 | 100 | 100 | 0.8 s | 1.0 s | 10 ms | 0 | — |
 
-Photos are lazy-loaded with reserved dimensions, so they cause no layout shift. Eat Smart mobile moved from 81 to 79, which is within normal run-to-run variation.
+Photos are lazy-loaded with reserved dimensions, so they cause no layout shift. Eat Smart mobile moved from 81 to 79 and Getting Around mobile from 76 to 75, both within normal run-to-run variation.
 
 Scores were measured on a local server; GitHub Pages adds compression and a CDN, so live numbers may differ. Re-measure on the deployed URL before the presentation.
 
-**Bundle (production build):** main JS 383.9 kB (123.7 kB gzip), CSS 47.6 kB (8.9 kB gzip). Every page is a separate lazily-loaded chunk (largest: Getting Around Taiwan, 18.0 kB / 5.7 kB gzip). Photographs total about 6.1 MB on disk (62 WebP files: 30 place photos averaging ≈ 150 kB, including a phone-sized hero copy, plus 32 store and dish card photos averaging ≈ 50 kB) and are lazy-loaded except the hero.
+**Bundle (production build):** main JS 383.9 kB (123.7 kB gzip), CSS 47.6 kB (8.9 kB gzip). Every page is a separate lazily-loaded chunk (largest: Getting Around Taiwan, 18.0 kB / 5.7 kB gzip). Photographs total about 6.9 MB on disk (68 WebP files: 28 place photos averaging ≈ 150 kB, including a phone-sized hero copy, 32 store and dish card photos averaging ≈ 50 kB, and 8 transport photos averaging ≈ 140 kB) and are lazy-loaded except the hero.
 
 **Mobile performance limitation:** The main bundle contains React, the router, the home page and the content needed to validate saved progress on start-up. Mobile Performance is therefore 75–83 under simulated slow 4G. Possible future optimisations: validate stored ids lazily so content files leave the main chunk, and pre-render the home page.
 

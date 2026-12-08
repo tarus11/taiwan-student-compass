@@ -1,26 +1,30 @@
-import { ChevronDown, Info } from 'lucide-react'
+import { ChevronDown, HeartHandshake, Wallet, ListOrdered, Smartphone, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
-import { Notice } from '../components/common/Notice'
 import { PageHeader } from '../components/common/PageHeader'
 import { Photo } from '../components/common/Photo'
 import { SourceList } from '../components/common/SourceList'
-import { RouteDiagram } from '../components/interactive/RouteDiagram'
-import { StationFlow } from '../components/interactive/StationFlow'
+import { PaymentMethodIcon, PaymentStatusTag } from '../components/interactive/PaymentInfo'
+import { TripFlow } from '../components/interactive/TripFlow'
 import { TransportIcon } from '../components/interactive/TransportIcon'
 import { moduleById } from '../data/modules'
-import { COMPARISON_CRITERIA, EXAMPLE_JOURNEYS, JOURNEY_TYPES, TRANSPORT_GUIDES, guideById } from '../data/transport'
+import { COMPARISON_CRITERIA, JOURNEY_TYPES, PAYMENT_METHODS, TRANSPORT_GUIDES, guideById } from '../data/transport'
 import { useFocusParam } from '../hooks/useFocusParam'
 import type { TransportGuide, TransportId } from '../types/content'
 
-function Section({ title, children, defaultOpen = false }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
+/** Each guide section has its own icon; the heading matches the orange labels above it. */
+const SECTION_ICONS = { steps: ListOrdered, etiquette: HeartHandshake, mistakes: TriangleAlert, apps: Smartphone } as const
+
+function Section({ title, tone, children, defaultOpen = false }: { title: string; tone: keyof typeof SECTION_ICONS; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
+  const Icon = SECTION_ICONS[tone]
   return (
     <div className="border-t border-line">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-12 w-full items-center justify-between py-2 text-left font-semibold text-jade">
-        {title}
-        <ChevronDown className={`h-5 w-5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex min-h-12 w-full items-center gap-2.5 py-2 text-left text-xs font-semibold uppercase tracking-wider text-terracotta-ink">
+        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="flex-1">{title}</span>
+        <ChevronDown className={`h-5 w-5 text-jade transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
-      <div hidden={!open} className="pb-4 text-sm text-charcoal">
+      <div hidden={!open} className="pb-5 leading-relaxed text-charcoal">
         {children}
       </div>
     </div>
@@ -28,7 +32,7 @@ function Section({ title, children, defaultOpen = false }: { title: string; chil
 }
 
 const Bullets = ({ items }: { items: string[] }) => (
-  <ul className="list-disc space-y-1 pl-5">
+  <ul className="list-disc space-y-2 pl-5 marker:text-sage-ink">
     {items.map((i) => (
       <li key={i}>{i}</li>
     ))}
@@ -37,55 +41,82 @@ const Bullets = ({ items }: { items: string[] }) => (
 
 function GuideDetail({ guide }: { guide: TransportGuide }) {
   return (
-    <article id={`item-${guide.id}`} className="panel p-6" aria-labelledby={`guide-${guide.id}`}>
-      <div className="flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-tint text-jade">
-          <TransportIcon id={guide.id} className="h-6 w-6" />
-        </span>
-        <div>
-          <h3 id={`guide-${guide.id}`} className="text-2xl">
-            {guide.name} <span lang="zh-Hant" className="zh text-lg text-sage-ink">{guide.chinese}</span>
-          </h3>
-          <p className="mt-1 text-muted">{guide.summary}</p>
+    <article id={`item-${guide.id}`} className="panel overflow-hidden" aria-labelledby={`guide-${guide.id}`}>
+      {guide.image && (
+        <Photo key={guide.image} src={guide.image} alt={guide.imageAlt ?? guide.name} className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" width={1200} height={514} style={guide.imagePosition ? { objectPosition: guide.imagePosition } : undefined} />
+      )}
+      <div className="p-6">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-tint text-jade">
+            <TransportIcon id={guide.id} className="h-6 w-6" />
+          </span>
+          <div>
+            <h3 id={`guide-${guide.id}`} className="text-2xl">
+              {guide.name} <span lang="zh-Hant" className="zh text-lg text-sage-ink">{guide.chinese}</span>
+            </h3>
+            <p className="mt-1 text-lg text-muted">{guide.summary}</p>
+          </div>
         </div>
+        <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">What it is</dt>
+            <dd className="mt-1.5 leading-relaxed text-charcoal">{guide.whatItIs}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">When it is useful</dt>
+            <dd className="mt-1.5 leading-relaxed text-charcoal">{guide.whenUseful}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">How to access it</dt>
+            <dd className="mt-1.5 leading-relaxed text-charcoal">{guide.access}</dd>
+          </div>
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">Payment & tickets</dt>
+            <dd className="mt-1.5 leading-relaxed text-charcoal">{guide.payment}</dd>
+          </div>
+        </dl>
+        <div className="mt-6 border-t border-line pt-5" aria-labelledby={`pay-${guide.id}`}>
+          <h4 id={`pay-${guide.id}`} className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-terracotta-ink">
+            <Wallet className="h-5 w-5" aria-hidden="true" /> Ways to pay
+          </h4>
+          <p className="mt-1.5 font-medium leading-relaxed text-charcoal">{guide.carry}</p>
+          <ul className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {guide.payments.map((p) => {
+              const method = PAYMENT_METHODS.find((m) => m.id === p.method)!
+              return (
+                <li key={p.method} className="flex gap-3">
+                  <PaymentMethodIcon method={p.method} className="mt-0.5 h-5 w-5 shrink-0 text-sage-ink" />
+                  <div>
+                    <p className="flex flex-wrap items-center gap-2 font-semibold text-jade">
+                      {method.short} <PaymentStatusTag status={p.status} />
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-charcoal">{p.note}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <div className="mt-5">
+          <Section title="Step by step" tone="steps" defaultOpen>
+            <ol className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-sage-ink">
+              {guide.steps.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          </Section>
+          <Section title="Etiquette" tone="etiquette">
+            <Bullets items={guide.etiquette} />
+          </Section>
+          <Section title="Common mistakes" tone="mistakes">
+            <Bullets items={guide.mistakes} />
+          </Section>
+          <Section title="Useful apps" tone="apps">
+            <Bullets items={guide.apps} />
+          </Section>
+        </div>
+        <SourceList sources={[...guide.sources, ...guide.paymentSources.filter((p) => !guide.sources.some((g) => g.url === p.url))]} />
       </div>
-      <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold text-jade">What it is</dt>
-          <dd className="mt-1">{guide.whatItIs}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-jade">When it is useful</dt>
-          <dd className="mt-1">{guide.whenUseful}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-jade">How to access it</dt>
-          <dd className="mt-1">{guide.access}</dd>
-        </div>
-        <div>
-          <dt className="font-semibold text-jade">Payment & tickets</dt>
-          <dd className="mt-1">{guide.payment}</dd>
-        </div>
-      </dl>
-      <div className="mt-5">
-        <Section title="Step by step" defaultOpen>
-          <ol className="list-decimal space-y-1 pl-5">
-            {guide.steps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </Section>
-        <Section title="Etiquette">
-          <Bullets items={guide.etiquette} />
-        </Section>
-        <Section title="Common mistakes">
-          <Bullets items={guide.mistakes} />
-        </Section>
-        <Section title="Useful apps">
-          <Bullets items={guide.apps} />
-        </Section>
-      </div>
-      <SourceList sources={guide.sources} />
     </article>
   )
 }
@@ -95,7 +126,6 @@ export default function Transport() {
   const [selected, setSelected] = useState<TransportId>('easycard')
   const [journeyType, setJourneyType] = useState<string | null>(null)
   const [compare, setCompare] = useState<TransportId[]>(['mrt', 'bus', 'youbike'])
-  const [journey, setJourney] = useState(EXAMPLE_JOURNEYS[0].id)
 
   useFocusParam((id) => {
     if (guideById(id as TransportId)) setSelected(id as TransportId)
@@ -103,7 +133,6 @@ export default function Transport() {
 
   const guide = guideById(selected)!
   const recommendation = JOURNEY_TYPES.find((j) => j.id === journeyType)
-  const activeJourney = EXAMPLE_JOURNEYS.find((j) => j.id === journey)!
   const toggleCompare = (id: TransportId) =>
     setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length >= 4 ? [...c.slice(1), id] : [...c, id]))
 
@@ -182,41 +211,38 @@ export default function Transport() {
           </div>
         </section>
 
-        {/* How the MRT works + difference table */}
-        <section aria-labelledby="rail-title">
-          <p className="eyebrow">Rail explained</p>
-          <h2 id="rail-title" className="mt-1 text-3xl">MRT, Taiwan Railway or High Speed Rail?</h2>
-          <div className="mt-6 grid gap-8 lg:grid-cols-2">
+        {/* Explainer for the option selected above: how it works and how it differs from its alternatives. */}
+        <section aria-labelledby="explain-title">
+          <p className="eyebrow">{guide.name} explained</p>
+          <h2 id="explain-title" className="mt-1 text-3xl">{guide.explainer.question}</h2>
+          <p className="mt-2 max-w-3xl text-lg text-muted">{guide.explainer.intro}</p>
+          <p className="mt-2 text-sm text-muted">This section follows the option chosen in “Choose a way to travel” above.</p>
+          <div className="mt-6 grid gap-8">
             {/* min-w-0 lets wide diagrams and tables scroll inside their own box instead of widening the page. */}
-            <div className="min-w-0">
-              <StationFlow />
-              <div className="mt-6 grid grid-cols-2 gap-4">
-                <Photo src="images/hsr.webp" alt="An orange and white Taiwan High Speed Rail train at a station platform" className="aspect-[4/3] w-full rounded-lg object-cover" credit />
-                <Photo src="images/youbike.webp" alt="A row of orange YouBike bicycles docked on a Taipei sidewalk" className="aspect-[4/3] w-full rounded-lg object-cover" credit />
-              </div>
+            <div className="min-w-0 max-w-4xl">
+              <TripFlow title={`How to use: ${guide.name}`} explainer={guide.explainer} />
             </div>
             <div className="min-w-0 overflow-x-auto">
               <table className="w-full min-w-[480px] border-collapse text-sm">
-                <caption className="sr-only">Differences between the MRT, Taiwan Railway and High Speed Rail</caption>
+                <caption className="sr-only">{guide.explainer.table.caption}</caption>
                 <thead>
                   <tr className="border-b-2 border-jade text-left">
                     <th scope="col" className="py-2 pr-3"></th>
-                    <th scope="col" className="py-2 pr-3 text-jade">MRT 捷運</th>
-                    <th scope="col" className="py-2 pr-3 text-jade">Taiwan Railway 台鐵</th>
-                    <th scope="col" className="py-2 text-jade">High Speed Rail 高鐵</th>
+                    {guide.explainer.table.columns.map((c, i) => (
+                      <th key={c} scope="col" className={`py-2 pr-3 text-jade ${i === 0 ? 'bg-lime-50 px-2' : ''}`}>
+                        {c}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody className="align-top">
-                  {[
-                    ['Best for', 'Trips within a city', 'Town-to-town trips, including the east coast', 'Fast trips between major west-coast cities'],
-                    ['Stations', 'Many, close together', 'Usually in town centres', 'Few; some outside city centres'],
-                    ['Tickets', 'Tap EasyCard; no booking', 'EasyCard on local trains; book express seats', 'Book seats or use non-reserved cars'],
-                    ['Typical cost', 'Lowest', 'Moderate', 'Highest'],
-                  ].map(([k, ...vals]) => (
-                    <tr key={k} className="border-b border-line">
-                      <th scope="row" className="py-3 pr-3 text-left font-semibold text-charcoal">{k}</th>
-                      {vals.map((v) => (
-                        <td key={v} className="py-3 pr-3">{v}</td>
+                  {guide.explainer.table.rows.map((r) => (
+                    <tr key={r.label} className="border-b border-line">
+                      <th scope="row" className="py-3 pr-3 text-left font-semibold text-charcoal">{r.label}</th>
+                      {r.values.map((v, i) => (
+                        <td key={i} className={`py-3 pr-3 ${i === 0 ? 'bg-lime-50 px-2 font-medium' : ''}`}>
+                          {v}
+                        </td>
                       ))}
                     </tr>
                   ))}
@@ -283,46 +309,6 @@ export default function Transport() {
               </table>
             </div>
           )}
-        </section>
-
-        {/* Example journeys */}
-        <section aria-labelledby="journeys-title">
-          <p className="eyebrow">Example journeys</p>
-          <h2 id="journeys-title" className="mt-1 text-3xl">Illustrated example routes</h2>
-          <div className="mt-4">
-            <Notice title="Examples for learning — not live route planning" tone="warning">
-              These routes show how the systems fit together. They are not real-time directions and do not include fares or durations. Check a route planner and the official operators
-              before you travel.
-            </Notice>
-          </div>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[16rem_1fr]">
-            <div className="flex flex-col gap-2" role="group" aria-label="Example journeys">
-              {EXAMPLE_JOURNEYS.map((j) => (
-                <button
-                  key={j.id}
-                  type="button"
-                  aria-pressed={journey === j.id}
-                  onClick={() => setJourney(j.id)}
-                  className={`rounded-lg border px-4 py-3 text-left text-sm font-medium ${journey === j.id ? 'border-jade bg-forest text-ivory' : 'border-line bg-paper hover:border-jade'}`}
-                >
-                  {j.title}
-                </button>
-              ))}
-            </div>
-            <div id="journey-panel" className="panel min-w-0 p-6">
-              <span className="tag bg-blush text-terracotta-ink">
-                <Info className="h-3.5 w-3.5" aria-hidden="true" /> Example journey
-              </span>
-              <h3 className="mt-2 text-2xl">{activeJourney.title}</h3>
-              <p className="mt-1 text-muted">{activeJourney.summary}</p>
-              <div className="mt-6">
-                <RouteDiagram journey={activeJourney} />
-              </div>
-              <h4 className="mt-6 font-semibold text-jade">Tips</h4>
-              <Bullets items={activeJourney.tips} />
-              <SourceList sources={activeJourney.sources} title="Check current schedules and fares" />
-            </div>
-          </div>
         </section>
       </div>
     </>

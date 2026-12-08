@@ -309,3 +309,36 @@ describe('store and dish photos', () => {
     expect(within(card).getByRole('img', { name: /PX Mart supermarket/ })).toHaveAttribute('src', expect.stringContaining('images/stores/px-mart.webp'))
   })
 })
+
+describe('transport guide photos', () => {
+  it('shows the photo of the selected transport guide', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/transport')
+    const modes = await screen.findByRole('group', { name: 'Transport modes' })
+    await user.click(within(modes).getByRole('button', { name: /Taxis/ }))
+    expect(screen.getByRole('img', { name: /yellow taxi/i })).toHaveAttribute('src', expect.stringContaining('images/transport/taxi.webp'))
+  })
+
+  it('each transport guide shows its ways to pay', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/transport')
+    const modes = await screen.findByRole('group', { name: 'Transport modes' })
+    await user.click(within(modes).getByRole('button', { name: /City buses/ }))
+    const pay = screen.getByRole('heading', { level: 4, name: 'Ways to pay' }).parentElement!
+    expect(within(pay).getByText(/bank card will not work on Taipei buses/)).toBeInTheDocument()
+    expect(within(pay).getAllByText('No').length).toBeGreaterThan(0)
+    await user.click(within(modes).getByRole('button', { name: /YouBike/ }))
+    expect(screen.getByText(/visitors without membership need a credit card/)).toBeInTheDocument()
+  })
+
+  it('transport explainer follows the selected option', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/transport')
+    const modes = await screen.findByRole('group', { name: 'Transport modes' })
+    expect(screen.getByRole('heading', { level: 2, name: 'How does an EasyCard work?' })).toBeInTheDocument()
+    await user.click(within(modes).getByRole('button', { name: /YouBike/ }))
+    expect(screen.getByRole('heading', { level: 2, name: 'How does YouBike work?' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /^How to use: YouBike/ })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: /YouBike, city buses and taxis/ })).toBeInTheDocument()
+  })
+})

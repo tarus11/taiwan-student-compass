@@ -77,17 +77,40 @@ export interface TransportGuide {
   ratings: { cost: 1 | 2 | 3; speed: 1 | 2 | 3; range: 1 | 2 | 3; flexibility: 1 | 2 | 3 }
   bestFor: string[]
   sources: SourceLink[]
+  /** Optional photo (path under public/, credited in imageCredits.ts). */
+  image?: string
+  imageAlt?: string
+  /** CSS object-position for the wide desktop crop, e.g. 'center 80%'. Defaults to centre. */
+  imagePosition?: string
+  /** "Explained" section: how this option works and how it differs from its closest alternatives. */
+  explainer: TransportExplainer
+  /** Ways to pay, one entry per PaymentMethodId in PAYMENT_METHODS order. */
+  payments: TransportPayment[]
+  /** One-line advice on what to have with you. */
+  carry: string
+  /** Where the payment details were checked. */
+  paymentSources: SourceLink[]
 }
 
-export interface ExampleJourney {
-  id: string
-  title: string
-  from: string
-  to: string
-  summary: string
-  legs: { mode: TransportId | 'walk'; instruction: string }[]
-  tips: string[]
-  sources: SourceLink[]
+export type PaymentMethodId = 'cash' | 'transit-card' | 'bank-card' | 'mobile-app'
+/** yes = accepted; some = only in some cases (see note); no = not accepted; check = not confirmed, check before you travel. */
+export type PaymentStatus = 'yes' | 'some' | 'no' | 'check'
+export interface TransportPayment {
+  method: PaymentMethodId
+  status: PaymentStatus
+  note: string
+}
+
+export interface TransportExplainer {
+  question: string
+  intro: string
+  /** Four short steps for the diagram (label ≈ 16 characters, sub ≈ 22 characters). */
+  flow: { label: string; sub: string }[]
+  /** Optional tags drawn above the first and last steps, e.g. GATE / EXIT 2. */
+  startTag?: string
+  endTag?: string
+  /** First column is this option; values follow the column order. */
+  table: { caption: string; columns: string[]; rows: { label: string; values: string[] }[] }
 }
 
 export type MealType = 'breakfast' | 'rice' | 'noodles' | 'dumplings' | 'bento' | 'street' | 'drinks' | 'dessert' | 'vegetarian'

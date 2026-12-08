@@ -9,7 +9,7 @@ import { DIETARY_OPTIONS, FOODS } from '../../src/data/food'
 import { IMAGE_CREDITS } from '../../src/data/imageCredits'
 import { PHRASES } from '../../src/data/phrases'
 import { RESOURCES } from '../../src/data/resources'
-import { TRANSPORT_GUIDES } from '../../src/data/transport'
+import { PAYMENT_METHODS, TRANSPORT_GUIDES } from '../../src/data/transport'
 
 const unique = (ids: string[]) => new Set(ids).size === ids.length
 
@@ -22,6 +22,31 @@ describe('content integrity', () => {
     expect(CULTURE_SCENARIOS.length).toBeGreaterThanOrEqual(10)
     expect(DESTINATIONS.length).toBeGreaterThanOrEqual(20)
     expect(RESOURCES.length).toBeGreaterThanOrEqual(25)
+  })
+
+  it('every transport option lists all four ways to pay with a note and a checked source', () => {
+    for (const g of TRANSPORT_GUIDES) {
+      expect(g.payments.map((p) => p.method)).toEqual(PAYMENT_METHODS.map((m) => m.id))
+      for (const p of g.payments) expect(p.note.length).toBeGreaterThan(10)
+      expect(g.carry.length).toBeGreaterThan(20)
+      expect(g.paymentSources.length).toBeGreaterThan(0)
+      for (const src of g.paymentSources) expect(src.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  it('every transport option has its own explainer with a 4-step diagram and a complete table', () => {
+    const questions = new Set(TRANSPORT_GUIDES.map((g) => g.explainer.question))
+    expect(questions.size).toBe(TRANSPORT_GUIDES.length)
+    for (const g of TRANSPORT_GUIDES) {
+      expect(g.explainer.intro.length).toBeGreaterThan(40)
+      expect(g.explainer.flow).toHaveLength(4)
+      for (const step of g.explainer.flow) {
+        expect(step.label.length).toBeLessThanOrEqual(16)
+        expect(step.sub.length).toBeLessThanOrEqual(22)
+      }
+      expect(g.explainer.table.columns.length).toBeGreaterThanOrEqual(2)
+      for (const row of g.explainer.table.rows) expect(row.values).toHaveLength(g.explainer.table.columns.length)
+    }
   })
 
   it('uses stable unique ids in every collection', () => {
@@ -47,7 +72,7 @@ describe('content integrity', () => {
       ...RESOURCES.map((r) => ({ url: r.url, verified: r.verified })),
       ...DESTINATIONS.flatMap((d) => (d.official ? [d.official] : [])),
       ...ARRIVAL_TASKS.flatMap((t) => t.sources ?? []),
-      ...TRANSPORT_GUIDES.flatMap((g) => g.sources),
+      ...TRANSPORT_GUIDES.flatMap((g) => [...g.sources, ...g.paymentSources]),
       ...STORES.flatMap((s) => (s.website ? [s.website] : [])),
     ]
     for (const l of links) {
@@ -58,7 +83,7 @@ describe('content integrity', () => {
 
   it('has every referenced image on disk with a credit', () => {
     const credited = new Set(IMAGE_CREDITS.map((c) => c.file))
-    for (const item of [...DESTINATIONS, ...STORES, ...FOODS]) {
+    for (const item of [...DESTINATIONS, ...STORES, ...FOODS, ...TRANSPORT_GUIDES]) {
       if (!item.image) continue
       expect(credited.has(item.image), item.image).toBe(true)
     }

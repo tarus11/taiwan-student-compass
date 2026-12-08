@@ -49,13 +49,13 @@
 @media screen {
   :root.dark {
     color-scheme: dark;
-    --color-page: #101816;
-    --color-paper: #172320;
+    --color-page: #0e1513;
+    --color-paper: #1b2825;
     --color-lime-50: #1c2b27;
     --color-tint: #243a33;
-    --color-line: #34463f;
-    --color-charcoal: #e4e9e2;
-    --color-muted: #a9b7b0;
+    --color-line: #3d524a;
+    --color-charcoal: #eef2ee;
+    --color-muted: #c0cbc5;
     --color-jade: #d4e6c2;
     --color-sage: #6aa892;
     --color-sage-ink: #8fcab3;

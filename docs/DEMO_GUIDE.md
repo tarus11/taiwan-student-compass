@@ -35,7 +35,6 @@ A presentation script that shows evidence for each assessment criterion. Times a
 
 ### 5:30 – 6:30 · Getting Around + Everyday Essentials
 - Transport finder: *Trip to the east coast* → Taiwan Railway recommended. Compare MRT / YouBike / Taxi.
-- Show an **example journey** (Airport → NTUST) and its “not live route planning” label.
 - Essentials: *Print or photocopy something* → where to go, steps and phrases.
 
 ### 6:30 – 7:45 · Understanding Taiwan — *scenario-based learning, immediate feedback*

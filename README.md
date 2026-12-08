@@ -27,7 +27,7 @@ The content is written to apply across Taiwan. University-specific items (curren
 |---|---|
 | **Arrival Checklist** | 30 tasks across five stages with expandable how-to steps, essential/optional labels, “varies by person” flags, official sources, stage filters, overall/stage/essential progress, print and reset-with-confirmation. |
 | **Mandarin Survival Kit** | 67 phrases (Traditional Chinese, tone-marked Pinyin, usage context) in 8 categories; search in English, Chinese or toneless Pinyin; favourites; copy; full-screen “show to staff” mode; flashcards with flip, previous/next, shuffle and “I know this”; optional pronunciation through the browser’s built-in speech engine with a text fallback. |
-| **Getting Around Taiwan** | Eight transport guides (EasyCard, MRT, buses, YouBike, Taiwan Railway, HSR, Airport MRT, taxis), a trip-type recommender, a side-by-side comparison tool, an MRT vs TRA vs HSR explainer, an original MRT trip diagram and four clearly-labelled example journeys. |
+| **Getting Around Taiwan** | Eight transport guides (EasyCard, MRT, buses, YouBike, Taiwan Railway, HSR, Airport MRT, taxis), each with a photo of what to look for (top-up machines, fare gates, bus stops, trains, taxis) and a “Ways to pay” block (cash, EasyCard/iPASS, bank card or phone wallet, payment apps), a trip-type recommender, a side-by-side comparison tool, and an “explained” section that follows the chosen option, with an original step-by-step trip diagram and a table comparing it with its closest alternatives (for example MRT vs Taiwan Railway vs HSR, or EasyCard vs iPASS vs single tickets). |
 | **Eat Smart Taiwan** | 23 dish profiles with licensed photos (22) labelled with the dish name in Chinese so students can point at them when ordering, plus ordering phrases and dietary notes; filters by meal, ingredient, avoided ingredient and dietary note; a personal dietary card generator (vegetarian, vegan, halal, no pork/beef/seafood/spice/alcohol, 7 allergies) with copy and full-screen display; prominent safety limitations. |
 | **Everyday Essentials** | “What do you need to do today?” service finder (10 services: where to go, providers, steps, phrases, considerations) and 13 searchable store profiles, 11 with a storefront photo so students can recognise the sign. |
 | **Understanding Taiwan** | 10 culture guides whose points are labelled *official rule*, *common practice* or *depends on context*, plus the 12-scenario **Taiwan Culture Challenge** with immediate explanatory feedback, progress, final score, review list, replay and saved best score. |
@@ -86,12 +86,12 @@ src/
                  + toast), useFocusParam (deep-link scrolling)
   components/    layout/ (Header, Footer, Layout), navigation/ (Breadcrumbs, SearchDialog),
                  common/ (Modal, ProgressBar, Photo, Notice, filters…), interactive/ (Flashcards,
-                 CultureChallenge, TaiwanMap, DietaryCardBuilder, RouteDiagram…)
+                 CultureChallenge, TaiwanMap, DietaryCardBuilder, TripFlow…)
   pages/         One lazily-loaded page per route
 tests/unit/      Vitest unit, data-integrity and component tests
 tests/e2e/       Playwright tests against the built site served from the Pages sub-path
 scripts/         serve-subpath.mjs (Pages-like local server), check-contrast.mjs
-public/images/   Optimised WebP photographs; stores/ and food/ hold card photos (see IMAGE_CREDITS.md)
+public/images/   Optimised WebP photographs; stores/, food/ and transport/ hold card and guide photos (see IMAGE_CREDITS.md)
 ```
 
 **Routing and assets.** `HashRouter` keeps every route under `index.html` (e.g. `…/taiwan-student-compass/#/live/food`), so direct links and refreshes never hit a GitHub Pages 404. Vite’s `base: './'` makes all asset URLs relative, so the same build works on localhost and under any repository sub-path without hard-coding a username or repository name. Files in `public/` are referenced through `asset()` in `src/utils/assets.ts`.
@@ -141,6 +141,6 @@ There is no AI chatbot or LLM at runtime.
 
 ## Author and licence
 
-Created by **t4ruz**, Master’s student in Digital Learning and Education, National Taiwan University of Science and Technology, as a final academic project.
+Created by **t4ru5**, Master’s student in Digital Learning and Education, National Taiwan University of Science and Technology, as a final academic project.
 
 Source code is released under the [MIT Licence](LICENSE). Photographs remain under their own Creative Commons or public-domain terms listed in [IMAGE_CREDITS.md](IMAGE_CREDITS.md).

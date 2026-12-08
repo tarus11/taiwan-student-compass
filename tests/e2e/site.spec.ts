@@ -72,6 +72,19 @@ test('store photos load under the sub-path', async ({ page }) => {
   await expectAllImagesLoaded(page, 11)
 })
 
+test('transport guide photos load for every mode', async ({ page }) => {
+  await page.goto('#/live/transport')
+  const modes = page.getByRole('group', { name: 'Transport modes' }).getByRole('button')
+  await expect(modes).toHaveCount(8)
+  const count = await modes.count()
+  for (let i = 0; i < count; i++) {
+    await modes.nth(i).click()
+    const img = page.locator('#guide-panel article img').first()
+    await img.scrollIntoViewIfNeeded()
+    await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBe(true)
+  }
+})
+
 test('checklist progress persists across reloads', async ({ page }) => {
   await page.goto('#/arrive/checklist')
   // Users tap the visible circle (the checkbox's label); the native input is visually hidden.

@@ -24,7 +24,7 @@ export default function About() {
           <section aria-labelledby="purpose">
             <h2 id="purpose" className="text-3xl">Purpose</h2>
             <p className="mt-3">
-              Taiwan Student Compass was created by <strong>t4ruz</strong> as a final project for the Master’s programme in Digital Learning and Education at the National Taiwan University of Science and
+              Taiwan Student Compass was created by <strong>t4ru5</strong> as a final project for the Master’s programme in Digital Learning and Education at the National Taiwan University of Science and
               Technology (NTUST, Taiwan Tech). It applies microlearning, scenario-based learning, immediate feedback and information literacy to the practical experience of arriving and
               living in Taiwan.
             </p>

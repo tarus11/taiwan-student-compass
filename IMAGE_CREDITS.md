@@ -1,11 +1,11 @@
 # Image credits and licensing register
 
-All photographs on the site come from **Wikimedia Commons**. Place photos were downloaded on **2026-12-07**; store and dish photos on **2026-12-08**.
+All photographs on the site come from **Wikimedia Commons**. Place photos were downloaded on **2026-12-07**; store, dish and transport photos on **2026-12-08**.
 Licence and author information was read automatically from each file's Commons metadata (`extmetadata`) and every image was visually reviewed to confirm it shows the stated place in Taiwan.
 
 ## Changes made
 
-Each place photo was **resized** (max 1200 px wide; the hero image max 1920 px, plus a 960 px copy `hero-960.webp` for phones) and **converted to WebP** at quality 72. Store and dish photos (`images/stores/`, `images/food/`) were **centre-cropped to 16:9 and resized to 800 × 450** at quality 70. No other edits (no colour changes or compositing) were made. These resized copies remain under the same licence as the original.
+Each place photo was **resized** (max 1200 px wide; the hero image max 1920 px, plus a 960 px copy `hero-960.webp` for phones) and **converted to WebP** at quality 72. Store and dish photos (`images/stores/`, `images/food/`) were **centre-cropped to 16:9 and resized to 800 × 450** at quality 70; transport photos (`images/transport/`) to **1200 × 675** at quality 68. On wide screens the site shows a wider slice of the transport photos using CSS only; the files are not further cropped. No other edits (no colour changes or compositing) were made. These resized copies remain under the same licence as the original.
 
 ## Attribution requirements
 
@@ -19,7 +19,7 @@ Each place photo was **resized** (max 1200 px wide; the hero image max 1920 px, 
 |---|---|---|
 | `public/favicon.svg`, `public/icons/compass-mark.svg`, `CompassMark` component | Original SVG | Compass logo created for this project. |
 | Taiwan map (`src/components/interactive/TaiwanMap.tsx`) | Original SVG | Hand-simplified schematic outline; labelled “not to scale”. |
-| MRT trip diagram (`StationFlow.tsx`) and route diagrams (`RouteDiagram.tsx`) | Original SVG/HTML | Educational illustrations. |
+| Transport trip diagrams (`TripFlow.tsx`) | Original SVG | Educational illustrations. |
 | Food tile for rice roll (飯糰) on Eat Smart Taiwan | Typographic illustration | Used where no suitable licensed photo was found: the dish name in Chinese on brand colours. |
 | Icons | Lucide (ISC licence) | https://lucide.dev |
 
@@ -55,8 +55,6 @@ No AI-generated images are used on the site.
 | `public/images/convenience-store.webp` | convenience store | Fumin Ecology Park and 7-Eleven Zhengtang Store 20150531.jpg | 玄史生 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Fumin_Ecology_Park_and_7-Eleven_Zhengtang_Store_20150531.jpg) |
 | `public/images/night-market.webp` | night market | East Entrance of Raohe Street Night Market 20060118 night.jpg | Fauzty | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:East_Entrance_of_Raohe_Street_Night_Market_20060118_night.jpg) |
 | `public/images/campus.webp` | campus | National Taiwan University of Science and Technology 20160604.jpg | Chi-Hung Lin | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:National_Taiwan_University_of_Science_and_Technology_20160604.jpg) |
-| `public/images/youbike.webp` | youbike | Jing-Jan Building & YouBike Taipei Bus Station 20190814.jpg | Diamo Laung Bobpuao | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Jing-Jan_Building_%26_YouBike_Taipei_Bus_Station_20190814.jpg) |
-| `public/images/hsr.webp` | hsr | Taiwan High Speed Rail train 679 at Taichung HSR station March 2026 2.jpg | 4300streetcar | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Taiwan_High_Speed_Rail_train_679_at_Taichung_HSR_station_March_2026_2.jpg) |
 | `public/images/temple.webp` | temple | Longshan Temple, Taipei 01.jpg | Bernard Gagnon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Longshan_Temple,_Taipei_01.jpg) |
 | `public/images/stores/familymart.webp` | familymart | FamilyMart Airport MRT Store 20240310.jpg | Ounfs Robmmy 238 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:FamilyMart_Airport_MRT_Store_20240310.jpg) |
 | `public/images/stores/hi-life.webp` | hi life | Hi-Life Convenience store in Songshan Airport Station.jpg | 玄史生 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Hi-Life_Convenience_store_in_Songshan_Airport_Station.jpg) |
@@ -90,6 +88,14 @@ No AI-generated images are used on the site.
 | `public/images/food/veg-buffet.webp` | veg buffet | Country Health Vegetarian Buffet Jinxing Store 20150901.jpg | 玄史生 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Country_Health_Vegetarian_Buffet_Jinxing_Store_20150901.jpg) |
 | `public/images/food/stinky-tofu.webp` | stinky tofu | Stinky tofu in Hualien.jpg | 陳虹樺 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Stinky_tofu_in_Hualien.jpg) |
 | `public/images/food/lu-wei.webp` | lu wei | Lu wei (dou gan and tian bu la) - Tainan, Taiwan (2026).jpg | Riblet15 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Lu_wei_(dou_gan_and_tian_bu_la)_-_Tainan,_Taiwan_(2026).jpg) |
+| `public/images/transport/easycard.webp` | easycard | EasyCard add-value machines at MRT Taipei Station 20100908.jpg | Solomon203 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:EasyCard_add-value_machines_at_MRT_Taipei_Station_20100908.jpg) |
+| `public/images/transport/mrt.webp` | mrt | Taipei Metro fare gates, June 2019.jpg | NevinThompson | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Taipei_Metro_fare_gates,_June_2019.jpg) |
+| `public/images/transport/bus.webp` | bus | Taipei Bus 563-U5 & Taipei Main Sta. (Zhongxiao) stop boards 20201024.jpg | T Gordon Cheng | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Taipei_Bus_563-U5_%26_Taipei_Main_Sta._(Zhongxiao)_stop_boards_20201024.jpg) |
+| `public/images/transport/youbike.webp` | youbike | YouBike 2.0.jpg | Andy Sou | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:YouBike_2.0.jpg) |
+| `public/images/transport/tra.webp` | tra | TRA EMU3000 at Qidu Station 20220618.jpg | 鐵路1 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:TRA_EMU3000_at_Qidu_Station_20220618.jpg) |
+| `public/images/transport/hsr.webp` | hsr | Taiwan High Speed Rail train 679 at Taichung HSR station March 2026 3.jpg | 4300streetcar | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Taiwan_High_Speed_Rail_train_679_at_Taichung_HSR_station_March_2026_3.jpg) |
+| `public/images/transport/airport-mrt.webp` | airport mrt | Taoyuan Airport MRT Train at Guishan, Taoyuan 20171220.jpg | 玄史生 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Taoyuan_Airport_MRT_Train_at_Guishan,_Taoyuan_20171220.jpg) |
+| `public/images/transport/taxi.webp` | taxi | TW 台灣 Taiwan 台北 Taipei 松山 SongShan 八德路 Bade Road yellow body taxi 黃昏天氣 evening March 2024 R12S 22.jpg | Ounfs Robmmy 238 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E5%8F%B0%E5%8C%97_Taipei_%E6%9D%BE%E5%B1%B1_SongShan_%E5%85%AB%E5%BE%B7%E8%B7%AF_Bade_Road_yellow_body_taxi_%E9%BB%83%E6%98%8F%E5%A4%A9%E6%B0%A3_evening_March_2024_R12S_22.jpg) |
 
 ## Adding a new image
 

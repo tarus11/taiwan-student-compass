@@ -1,5 +1,5 @@
 import { ImageOff } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { creditFor } from '../../data/imageCredits'
 import { asset } from '../../utils/assets'
 
@@ -11,13 +11,14 @@ interface Props {
   credit?: boolean
   width?: number
   height?: number
+  style?: CSSProperties
 }
 
 /**
  * Local photograph with reserved dimensions, lazy loading and a graceful
  * illustrated fallback if the file is missing. Optionally shows a credit line.
  */
-export function Photo({ src, alt, className = '', eager = false, credit = false, width = 1200, height = 800 }: Props) {
+export function Photo({ src, alt, className = '', eager = false, credit = false, width = 1200, height = 800, style }: Props) {
   const [failed, setFailed] = useState(false)
   const info = creditFor(src)
   if (failed) {
@@ -37,6 +38,7 @@ export function Photo({ src, alt, className = '', eager = false, credit = false,
       decoding="async"
       onError={() => setFailed(true)}
       className={className}
+      style={style}
     />
   )
   if (!credit || !info) return img

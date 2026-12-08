@@ -1,9 +1,9 @@
 import type { ImageCredit } from '../types/content'
 
 /**
- * Photographs downloaded from Wikimedia Commons on 2026-12-07 (store and dish
- * photos on 2026-12-08), resized (store and dish photos also centre-cropped
- * to 16:9) and converted to WebP (no other changes). Licence and author data were read
+ * Photographs downloaded from Wikimedia Commons on 2026-12-07 (store, dish and
+ * transport photos on 2026-12-08), resized (store, dish and transport photos
+ * also centre-cropped to 16:9) and converted to WebP (no other changes). Licence and author data were read
  * from each file's Commons metadata. Images under CC BY-SA remain under that
  * licence; see IMAGE_CREDITS.md.
  */
@@ -241,24 +241,6 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:National_Taiwan_University_of_Science_and_Technology_20160604.jpg"
-  },
-  {
-    "file": "images/youbike.webp",
-    "subject": "youbike",
-    "title": "Jing-Jan Building & YouBike Taipei Bus Station 20190814.jpg",
-    "author": "Diamo Laung Bobpuao",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jing-Jan_Building_%26_YouBike_Taipei_Bus_Station_20190814.jpg"
-  },
-  {
-    "file": "images/hsr.webp",
-    "subject": "hsr",
-    "title": "Taiwan High Speed Rail train 679 at Taichung HSR station March 2026 2.jpg",
-    "author": "4300streetcar",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Taiwan_High_Speed_Rail_train_679_at_Taichung_HSR_station_March_2026_2.jpg"
   },
   {
     "file": "images/temple.webp",
@@ -556,6 +538,78 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Lu_wei_(dou_gan_and_tian_bu_la)_-_Tainan,_Taiwan_(2026).jpg"
+  },
+  {
+    "file": "images/transport/easycard.webp",
+    "subject": "easycard",
+    "title": "EasyCard add-value machines at MRT Taipei Station 20100908.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:EasyCard_add-value_machines_at_MRT_Taipei_Station_20100908.jpg"
+  },
+  {
+    "file": "images/transport/mrt.webp",
+    "subject": "mrt",
+    "title": "Taipei Metro fare gates, June 2019.jpg",
+    "author": "NevinThompson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Metro_fare_gates,_June_2019.jpg"
+  },
+  {
+    "file": "images/transport/bus.webp",
+    "subject": "bus",
+    "title": "Taipei Bus 563-U5 & Taipei Main Sta. (Zhongxiao) stop boards 20201024.jpg",
+    "author": "T Gordon Cheng",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Bus_563-U5_%26_Taipei_Main_Sta._(Zhongxiao)_stop_boards_20201024.jpg"
+  },
+  {
+    "file": "images/transport/youbike.webp",
+    "subject": "youbike",
+    "title": "YouBike 2.0.jpg",
+    "author": "Andy Sou",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:YouBike_2.0.jpg"
+  },
+  {
+    "file": "images/transport/tra.webp",
+    "subject": "tra",
+    "title": "TRA EMU3000 at Qidu Station 20220618.jpg",
+    "author": "鐵路1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TRA_EMU3000_at_Qidu_Station_20220618.jpg"
+  },
+  {
+    "file": "images/transport/hsr.webp",
+    "subject": "hsr",
+    "title": "Taiwan High Speed Rail train 679 at Taichung HSR station March 2026 3.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwan_High_Speed_Rail_train_679_at_Taichung_HSR_station_March_2026_3.jpg"
+  },
+  {
+    "file": "images/transport/airport-mrt.webp",
+    "subject": "airport-mrt",
+    "title": "Taoyuan Airport MRT Train at Guishan, Taoyuan 20171220.jpg",
+    "author": "玄史生",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Taoyuan_Airport_MRT_Train_at_Guishan,_Taoyuan_20171220.jpg"
+  },
+  {
+    "file": "images/transport/taxi.webp",
+    "subject": "taxi",
+    "title": "TW 台灣 Taiwan 台北 Taipei 松山 SongShan 八德路 Bade Road yellow body taxi 黃昏天氣 evening March 2024 R12S 22.jpg",
+    "author": "Ounfs Robmmy 238",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E5%8F%B0%E5%8C%97_Taipei_%E6%9D%BE%E5%B1%B1_SongShan_%E5%85%AB%E5%BE%B7%E8%B7%AF_Bade_Road_yellow_body_taxi_%E9%BB%83%E6%98%8F%E5%A4%A9%E6%B0%A3_evening_March_2024_R12S_22.jpg"
   }
 ]
 

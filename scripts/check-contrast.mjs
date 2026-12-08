@@ -9,7 +9,7 @@ const ratio = (a, b) => {
   const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m)
   return (x + 0.05) / (y + 0.05)
 }
-const C = { jade: '#173B36', sage: '#478571', sageInk: '#35685A', lime: '#E2EAC8', lime50: '#F1F5E4', ivory: '#F7F5EF', paper: '#FFFDF8', terracotta: '#CB714B', terracottaInk: '#A4532F', charcoal: '#24312D', muted: '#55635E', white: '#FFFFFF', blush: '#FBEEE6' }
+const C = { jade: '#173B36', sage: '#478571', sageInk: '#35685A', lime: '#E2EAC8', lime50: '#F1F5E4', ivory: '#F7F5EF', paper: '#FFFDF8', terracotta: '#CB714B', terracottaInk: '#A4532F', charcoal: '#24312D', muted: '#55635E', white: '#FFFFFF', blush: '#FBEEE6', sand: '#EFE9DA' }
 const pairs = [
   ['charcoal', 'ivory', 'Body text'],
   ['muted', 'ivory', 'Secondary text'],
@@ -21,6 +21,8 @@ const pairs = [
   ['sageInk', 'lime50', 'Pinyin on tinted panels'],
   ['terracottaInk', 'ivory', 'Eyebrow labels'],
   ['terracottaInk', 'blush', 'Warning tags'],
+  ['muted', 'sand', 'Payment “No” tag'],
+  ['sageInk', 'lime50', 'Payment “Yes” tag'],
   ['ivory', 'jade', 'Primary button / footer'],
   ['lime', 'jade', 'Footer text'],
   ['white', 'terracottaInk', 'Accent button'],
@@ -28,7 +30,7 @@ const pairs = [
   ['terracotta', 'ivory', 'Original terracotta as text (reference only)'],
   ['white', 'terracotta', 'White on original terracotta (reference only)'],
 ]
-const D = { page: '#101816', paper: '#172320', lime50: '#1C2B27', tint: '#243A33', charcoal: '#E4E9E2', muted: '#A9B7B0', jade: '#D4E6C2', sageInk: '#8FCAB3', terracottaInk: '#F0A582', forest: '#1D4A42', forest700: '#265A51', blush: '#35241D', clay: '#3B2A21', sand: '#2A2B23', ivory: '#F7F5EF', lime: '#E2EAC8', white: '#FFFFFF', accent: '#A4532F' }
+const D = { page: '#0E1513', paper: '#1B2825', lime50: '#1C2B27', tint: '#243A33', charcoal: '#EEF2EE', muted: '#C0CBC5', jade: '#D4E6C2', sageInk: '#8FCAB3', terracottaInk: '#F0A582', forest: '#1D4A42', forest700: '#265A51', blush: '#35241D', clay: '#3B2A21', sand: '#2A2B23', ivory: '#F7F5EF', lime: '#E2EAC8', white: '#FFFFFF', accent: '#A4532F' }
 const darkPairs = [
   ['charcoal', 'page', 'Body text'],
   ['charcoal', 'paper', 'Body text on cards'],
@@ -44,6 +46,7 @@ const darkPairs = [
   ['terracottaInk', 'page', 'Eyebrow labels'],
   ['terracottaInk', 'blush', 'Warning tags'],
   ['terracottaInk', 'clay', 'Food tile text'],
+  ['muted', 'sand', 'Payment “No” tag'],
   ['jade', 'sand', 'Food tile text'],
   ['ivory', 'forest', 'Primary button / footer'],
   ['ivory', 'forest700', 'Primary button hover'],
