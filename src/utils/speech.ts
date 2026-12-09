@@ -21,14 +21,15 @@ export function pickMandarinVoice(voices: SpeechSynthesisVoice[]): SpeechSynthes
 
 export type SpeakResult = 'spoken' | 'unsupported' | 'no-voice'
 
-export function speakMandarin(text: string): SpeakResult {
+/** Speak Chinese text; `rate` 0.85 is the normal learner speed, lower is slower. */
+export function speakMandarin(text: string, rate = 0.85): SpeakResult {
   if (!isSpeechSupported()) return 'unsupported'
   const synth = window.speechSynthesis
   const voice = pickMandarinVoice(synth.getVoices())
   const utterance = new window.SpeechSynthesisUtterance(text)
   utterance.lang = voice?.lang ?? 'zh-TW'
   if (voice) utterance.voice = voice
-  utterance.rate = 0.85
+  utterance.rate = rate
   synth.cancel()
   synth.speak(utterance)
   // Voices load asynchronously in some browsers; when none is listed yet we

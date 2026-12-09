@@ -2,8 +2,9 @@ import type { ImageCredit } from '../types/content'
 
 /**
  * Photographs downloaded from Wikimedia Commons on 2026-12-07 (store, dish and
- * transport photos on 2026-12-08), resized (store, dish and transport photos
- * also centre-cropped to 16:9) and converted to WebP (no other changes). Licence and author data were read
+ * transport photos on 2026-12-08; drink, store and night-market photos on 2026-12-09),
+ * resized (store, dish, drink and transport photos also centre-cropped or
+ * cropped around the subject to 16:9) and converted to WebP (no other changes). Licence and author data were read
  * from each file's Commons metadata. Images under CC BY-SA remain under that
  * licence; see IMAGE_CREDITS.md.
  */
@@ -610,7 +611,115 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E5%8F%B0%E5%8C%97_Taipei_%E6%9D%BE%E5%B1%B1_SongShan_%E5%85%AB%E5%BE%B7%E8%B7%AF_Bade_Road_yellow_body_taxi_%E9%BB%83%E6%98%8F%E5%A4%A9%E6%B0%A3_evening_March_2024_R12S_22.jpg"
-  }
+  },
+  {
+    "file": "images/food/winter-melon-tea.webp",
+    "subject": "winter-melon-tea",
+    "title": "Winter Melon Tea (Taiwan).jpg",
+    "author": "Ralff Nestor Nacor (Ralffralff)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Winter_Melon_Tea_%28Taiwan%29.jpg"
+  },
+  {
+    "file": "images/food/papaya-milk.webp",
+    "subject": "papaya-milk",
+    "title": "202001 A cup of papaya milk bought at Liouho Night Market, Kaohsiung.jpg",
+    "author": "Jonashtand",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:202001_A_cup_of_papaya_milk_bought_at_Liouho_Night_Market%2C_Kaohsiung.jpg"
+  },
+  {
+    "file": "images/food/sugarcane-juice.webp",
+    "subject": "sugarcane-juice",
+    "title": "六合夜市 2.jpg",
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%85%AD%E5%90%88%E5%A4%9C%E5%B8%82_2.jpg"
+  },
+  {
+    "file": "images/food/lemon-aiyu.webp",
+    "subject": "lemon-aiyu",
+    "title": "Food AiyuLemonJelly.JPG",
+    "author": "Jpatokal (Wikivoyage shared)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_AiyuLemonJelly.JPG"
+  },
+  {
+    "file": "images/food/oolong-tea.webp",
+    "subject": "oolong-tea",
+    "title": "Oolong tea shop, Shilin, Taipei, March 2026.jpg",
+    "author": "NevinThompson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oolong_tea_shop%2C_Shilin%2C_Taipei%2C_March_2026.jpg"
+  },
+  {
+    "file": "images/stores/international-grocery.webp",
+    "subject": "international-grocery",
+    "title": "Jasons Market Place Pingtung Store.jpg",
+    "author": "Lumery",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jasons_Market_Place_Pingtung_Store.jpg"
+  },
+  {
+    "file": "images/stores/household-shops.webp",
+    "subject": "household-shops",
+    "title": "2009-11-01 錦聯建材五金行.jpg",
+    "author": "Tianmu peter",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2009-11-01_%E9%8C%A6%E8%81%AF%E5%BB%BA%E6%9D%90%E4%BA%94%E9%87%91%E8%A1%8C.jpg"
+  },
+  {
+    "file": "images/markets/miaokou.webp",
+    "subject": "miaokou-night-market",
+    "title": "Keelung Miaokou Night Market Entrance 20240215.jpg",
+    "author": "Bigmorr",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Keelung_Miaokou_Night_Market_Entrance_20240215.jpg"
+  },
+  {
+    "file": "images/markets/fengjia.webp",
+    "subject": "fengjia-night-market",
+    "title": "Feng Chia Night Market entrance 20130417.jpg",
+    "author": "dabing626 (Flickr)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Feng_Chia_Night_Market_entrance_20130417.jpg"
+  },
+  {
+    "file": "images/markets/shilin.webp",
+    "subject": "shilin-night-market",
+    "title": "Shilin Night Market Dadong Road.jpg",
+    "author": "Ganmatthew",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shilin_Night_Market_Dadong_Road.jpg"
+  },
+  {
+    "file": "images/markets/liuhe.webp",
+    "subject": "liuhe-night-market",
+    "title": "Kaohsiung- Liuhe Night Market - 六合夜市 (2026) - img 01.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaohsiung-_Liuhe_Night_Market_-_%E5%85%AD%E5%90%88%E5%A4%9C%E5%B8%82_%282026%29_-_img_01.jpg"
+  },
+  {
+    "file": "images/markets/garden.webp",
+    "subject": "garden-night-market",
+    "title": "The Garden Night Market in Tainan 2014-05-29.jpg",
+    "author": "褒忠國中 雲端網 (Flickr)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Garden_Night_Market_in_Tainan_2014-05-29.jpg"
+  },
 ]
 
 export function creditFor(file: string): ImageCredit | undefined {

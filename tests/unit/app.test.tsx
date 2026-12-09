@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from '../../src/App'
 import { ARRIVAL_TASKS } from '../../src/data/arrival'
 import { CULTURE_SCENARIOS } from '../../src/data/culture'
@@ -20,7 +20,7 @@ describe('routing', () => {
     ['/arrive/mandarin', /Mandarin Survival Kit/],
     ['/live', /^Live$/],
     ['/live/transport', /Getting Around Taiwan/],
-    ['/live/food', /Eat Smart Taiwan/],
+    ['/live/food', /Taiwanese Food/],
     ['/live/essentials', /Everyday Essentials/],
     ['/explore', /^Explore$/],
     ['/explore/culture', /Understanding Taiwan/],
@@ -53,9 +53,9 @@ describe('responsive navigation', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await user.click(toggle)
     const mobileNav = document.getElementById('mobile-nav')!
-    expect(within(mobileNav).getByRole('link', { name: 'Eat Smart Taiwan' })).toBeInTheDocument()
-    await user.click(within(mobileNav).getByRole('link', { name: 'Eat Smart Taiwan' }))
-    expect(await screen.findByRole('heading', { level: 1, name: /Eat Smart Taiwan/ })).toBeInTheDocument()
+    expect(within(mobileNav).getByRole('link', { name: 'Taiwanese Food' })).toBeInTheDocument()
+    await user.click(within(mobileNav).getByRole('link', { name: 'Taiwanese Food' }))
+    expect(await screen.findByRole('heading', { level: 1, name: /Taiwanese Food/ })).toBeInTheDocument()
     expect(document.getElementById('mobile-nav')).toBeNull()
   })
 })
@@ -117,6 +117,34 @@ describe('Mandarin Survival Kit', () => {
     expect(screen.getByText(/Card \d+ of/).textContent).toMatch(/Card (\d+) of \1/)
   })
 
+  it('plays flashcards in Mandarin at normal and slow speed', async () => {
+    const speak = vi.fn()
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak, cancel: vi.fn(), getVoices: () => [{ lang: 'zh-TW', name: 'Test voice' }] } })
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      configurable: true,
+      value: class {
+        lang = ''
+        voice: unknown = null
+        rate = 1
+        constructor(public text: string) {}
+      },
+    })
+    try {
+      const user = userEvent.setup()
+      renderAt('/arrive/mandarin?mode=cards')
+      await user.click(await screen.findByRole('button', { name: 'Reveal' }))
+      await user.click(screen.getByRole('button', { name: /^Listen in Mandarin:/ }))
+      expect(speak).toHaveBeenCalledTimes(1)
+      expect(speak.mock.calls[0][0].rate).toBe(0.85)
+      await user.click(screen.getByRole('button', { name: /^Listen slowly in Mandarin:/ }))
+      expect(speak.mock.calls[1][0].rate).toBe(0.6)
+      expect(speak.mock.calls[1][0].text).toBe(speak.mock.calls[0][0].text)
+    } finally {
+      delete (window as unknown as Record<string, unknown>).speechSynthesis
+      delete (window as unknown as Record<string, unknown>).SpeechSynthesisUtterance
+    }
+  })
+
   it('opens the enlarged show-to-staff mode', async () => {
     const user = userEvent.setup()
     renderAt('/arrive/mandarin')
@@ -167,7 +195,23 @@ describe('Discover Taiwan', () => {
   })
 })
 
-describe('Eat Smart dietary card', () => {
+describe('Taiwanese Food guides', () => {
+  it('shows ordering basics and night markets, and filters to street food', async () => {
+    const user = userEvent.setup()
+    renderAt('/live/food')
+    expect(await screen.findByRole('heading', { level: 2, name: 'A few words that work everywhere' })).toBeInTheDocument()
+    expect(screen.getByText('我要這個')).toBeInTheDocument()
+    expect(screen.getByText('半糖')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 4, name: 'Raohe Street Night Market' })).toBeInTheDocument()
+    expect(screen.queryByText('How to order')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Show street food in the food guide/ }))
+    expect(screen.getByRole('button', { name: 'Street & night-market food' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { level: 3, name: 'Oyster omelette' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 3, name: 'Bubble tea' })).not.toBeInTheDocument()
+  })
+})
+
+describe('Taiwanese Food dietary card', () => {
   it('generates a card from selections and persists them', async () => {
     const user = userEvent.setup()
     renderAt('/live/food')
@@ -256,7 +300,7 @@ describe('global search', () => {
     await user.click(screen.getByRole('button', { name: 'Search' }))
     await user.type(await screen.findByRole('searchbox', { name: 'Search all content' }), 'stinky')
     await user.click(await screen.findByRole('button', { name: /Stinky tofu/ }))
-    expect(await screen.findByRole('heading', { level: 1, name: /Eat Smart Taiwan/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: /Taiwanese Food/ })).toBeInTheDocument()
   })
 
   it('shows a clear no-results message', async () => {

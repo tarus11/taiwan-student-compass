@@ -5,6 +5,7 @@ import { Photo } from '../components/common/Photo'
 import { PageHeader } from '../components/common/PageHeader'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../components/common/Toolbar'
 import { DietaryCardBuilder } from '../components/interactive/DietaryCardBuilder'
+import { NightMarketsSection, OrderingBasics } from '../components/interactive/FoodGuides'
 import { ShowCard } from '../components/interactive/ShowCard'
 import { DIETARY_NOTES, FOODS, INGREDIENTS, MEAL_TYPES } from '../data/food'
 import { moduleById } from '../data/modules'
@@ -13,6 +14,14 @@ import { useFocusParam } from '../hooks/useFocusParam'
 import type { DietaryNote, FoodProfile, Ingredient, MealType } from '../types/content'
 import { copyText } from '../utils/clipboard'
 import { filterFoods } from '../utils/filters'
+import { isSpeechSupported } from '../utils/speech'
+
+const JUMPS = [
+  { id: 'foods', label: 'Food guide' },
+  { id: 'night-markets', label: 'Night markets & street food' },
+  { id: 'ordering', label: 'Ordering basics' },
+  { id: 'diet', label: 'Dietary card' },
+]
 
 const TONES: Record<FoodProfile['tone'], string> = {
   warm: 'bg-clay text-terracotta-ink',
@@ -44,38 +53,30 @@ function FoodCard({ food, onShow }: { food: FoodProfile; onShow: () => void }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted">{MEAL_TYPES.find((m) => m.id === food.meal)?.label}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-terracotta-ink">{MEAL_TYPES.find((m) => m.id === food.meal)?.label}</p>
         <h3 className="mt-1 text-xl">{food.english}</h3>
-        <p className="text-sm text-sage-ink">
+        <p className="mt-0.5 text-sage-ink">
           <span lang="zh-Hant">{food.chinese}</span> · {food.pinyin}
         </p>
-        <p className="mt-2 text-sm text-charcoal">{food.description}</p>
-        <p className="mt-2 text-sm">
+        <p className="mt-3 leading-relaxed text-charcoal">{food.description}</p>
+        <p className="mt-3 leading-relaxed text-charcoal">
           <span className="font-semibold text-jade">Typical ingredients: </span>
           {food.ingredientText}
         </p>
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Dietary notes">
+        <ul className="mt-3 mb-4 flex flex-wrap gap-1.5" aria-label="Dietary notes">
           {food.dietary.map((d) => (
             <li key={d} className="tag bg-lime-50 text-sage-ink">
               {DIETARY_NOTES.find((n) => n.id === d)?.label}
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex-1 rounded-md bg-page p-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted">How to order</p>
-          <p lang="zh-Hant" className="zh mt-1 font-semibold text-jade">
-            {food.orderPhrase.chinese}
-          </p>
-          <p className="text-sm text-sage-ink">{food.orderPhrase.pinyin}</p>
-          <p className="text-sm text-muted">{food.orderPhrase.english}</p>
-          <div className="mt-2 flex gap-1">
-            <button type="button" className="icon-btn" aria-label={`Copy order phrase for ${food.english}`} onClick={async () => announce((await copyText(food.orderPhrase.chinese)) ? 'Order phrase copied' : 'Could not copy')}>
-              <Copy className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button type="button" className="icon-btn" aria-label={`Show order phrase for ${food.english} full screen`} onClick={onShow}>
-              <Maximize2 className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+        <div className="mt-auto flex flex-wrap items-center gap-1 border-t border-line pt-3">
+          <button type="button" className="btn-ghost" onClick={onShow}>
+            <Maximize2 className="h-4 w-4" aria-hidden="true" /> Show name to staff
+          </button>
+          <button type="button" className="icon-btn" aria-label={`Copy the Chinese name of ${food.english}`} onClick={async () => announce((await copyText(food.chinese)) ? `Copied “${food.chinese}”` : 'Could not copy')}>
+            <Copy className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </li>
@@ -90,6 +91,7 @@ export default function Food() {
   const [avoid, setAvoid] = useState<Ingredient[]>([])
   const [dietary, setDietary] = useState<DietaryNote[]>([])
   const [shown, setShown] = useState<FoodProfile | null>(null)
+  const [speechOk] = useState(isSpeechSupported)
 
   const clear = () => {
     setQuery('')
@@ -100,6 +102,12 @@ export default function Food() {
   }
   useFocusParam(clear)
 
+  const showStreetFood = () => {
+    clear()
+    setMeals(['street'])
+    document.getElementById('foods')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const filtered = useMemo(() => filterFoods(FOODS, { query, meals, include, avoid, dietary }), [query, meals, include, avoid, dietary])
 
   return (
@@ -107,24 +115,18 @@ export default function Food() {
       <PageHeader eyebrow="Live" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Live', path: '/live' }, { label: info.title }]} image="images/night-market.webp" imageAlt="Crowds and food stalls at the entrance of Raohe Street Night Market, Taipei" />
 
       <div className="container-page space-y-16 py-10">
-        <section aria-labelledby="diet-title">
-          <p className="eyebrow">Dietary communication card</p>
-          <h2 id="diet-title" className="mt-1 text-3xl">Explain your dietary needs in Chinese</h2>
-          <p className="mt-2 max-w-2xl text-muted">Select what applies to you. Your choices are saved on this device so the card is ready next time.</p>
-          <div className="mt-4">
-            <Notice tone="warning" title="A card helps you ask — it cannot guarantee food is safe">
-              Typical ingredients are not verified ingredients. Recipes vary between vendors, sauces and broths often contain meat, seafood or alcohol, and cross-contact is common in small
-              kitchens. If you have a serious allergy, confirm ingredients with staff every time, carry your medication, and look for certified halal or vegan labels where that matters to you.
-            </Notice>
-          </div>
-          <div className="mt-6">
-            <DietaryCardBuilder />
-          </div>
-        </section>
+        <nav aria-label="On this page" className="flex flex-wrap gap-2">
+          {JUMPS.map((j) => (
+            <button key={j.id} type="button" className="chip" onClick={() => document.getElementById(j.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+              {j.label}
+            </button>
+          ))}
+        </nav>
 
-        <section aria-labelledby="foods-title">
+        <section id="foods" aria-labelledby="foods-title" className="scroll-mt-24">
           <p className="eyebrow">Food guide</p>
           <h2 id="foods-title" className="mt-1 text-3xl">Taiwanese food to know</h2>
+          <p className="mt-2 max-w-2xl leading-relaxed text-charcoal">What each dish is, what is usually in it and its name in Chinese. Tap “Show name to staff” to point at a dish when there is no English menu.</p>
           <div className="mt-5 space-y-4">
             <SearchField value={query} onChange={setQuery} label="Search food" placeholder="Search dishes, e.g. “noodles” or “豆漿”" />
             <ChipGroup label="Meal type" options={MEAL_TYPES} selected={meals} onToggle={(id) => setMeals((m) => toggleIn(m, id))} allLabel="All" onAll={() => setMeals([])} />
@@ -152,9 +154,29 @@ export default function Food() {
             )}
           </div>
         </section>
+
+        <NightMarketsSection onStreetFood={showStreetFood} />
+
+        <OrderingBasics speechOk={speechOk} />
+
+        <section id="diet" aria-labelledby="diet-title" className="scroll-mt-24">
+          <p className="eyebrow">Dietary communication card</p>
+          <h2 id="diet-title" className="mt-1 text-3xl">Explain your dietary needs in Chinese</h2>
+          <p className="mt-2 max-w-2xl leading-relaxed text-charcoal">Select what applies to you. Your choices are saved on this device so the card is ready next time.</p>
+          <div className="mt-4">
+            <Notice tone="warning" title="A card helps you ask — it cannot guarantee food is safe">
+              Typical ingredients are not verified ingredients. Recipes vary between vendors, sauces and broths often contain meat, seafood or alcohol, and cross-contact is common in small
+              kitchens. If you have a serious allergy, confirm ingredients with staff every time, carry your medication, and look for certified halal or vegan labels where that matters to you.
+            </Notice>
+          </div>
+          <div className="mt-6">
+            <DietaryCardBuilder />
+          </div>
+        </section>
+
       </div>
 
-      <ShowCard open={!!shown} onClose={() => setShown(null)} title={shown?.english ?? ''} chinese={shown?.orderPhrase.chinese ?? ''} pinyin={shown?.orderPhrase.pinyin ?? ''} english={shown?.orderPhrase.english ?? ''} />
+      <ShowCard open={!!shown} onClose={() => setShown(null)} title={shown?.english ?? ''} chinese={shown?.chinese ?? ''} pinyin={shown?.pinyin ?? ''} english={shown?.english ?? ''} />
     </>
   )
 }

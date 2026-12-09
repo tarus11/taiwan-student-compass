@@ -23,7 +23,7 @@ export function DietaryCardBuilder() {
       <div className="space-y-5">
         {GROUPS.map((g) => (
           <fieldset key={g.id}>
-            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{g.label}</legend>
+            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-terracotta-ink">{g.label}</legend>
             <div className="flex flex-wrap gap-2">
               {DIETARY_OPTIONS.filter((o) => o.group === g.id).map((o) => (
                 <button key={o.id} type="button" className="chip" aria-pressed={state.dietary.includes(o.id)} onClick={() => toggle('dietary', o.id)}>
@@ -47,10 +47,10 @@ export function DietaryCardBuilder() {
             <p lang="zh-Hant" className="zh mt-3 whitespace-pre-line text-xl font-semibold leading-relaxed text-jade">
               {card.chinese}
             </p>
-            <details className="mt-4 text-sm">
+            <details className="mt-4">
               <summary className="cursor-pointer font-medium text-sage-ink">Show Pinyin and English</summary>
               <p className="mt-2 whitespace-pre-line text-sage-ink">{card.pinyin}</p>
-              <p className="mt-2 whitespace-pre-line text-muted">{card.english}</p>
+              <p className="mt-2 whitespace-pre-line text-charcoal">{card.english}</p>
             </details>
             <div className="mt-5 flex flex-wrap gap-2">
               <button type="button" className="btn-primary" onClick={() => setShowLarge(true)}>

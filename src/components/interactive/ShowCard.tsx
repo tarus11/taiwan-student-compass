@@ -8,8 +8,8 @@ export function ShowCard({ open, onClose, title, chinese, pinyin, english }: { o
         <p lang="zh-Hant" className="zh whitespace-pre-line text-5xl font-bold leading-tight text-jade sm:text-6xl">
           {chinese}
         </p>
-        <p className="whitespace-pre-line text-xl text-sage-ink">{pinyin}</p>
-        <p className="whitespace-pre-line text-base text-muted">{english}</p>
+        <p className="whitespace-pre-line text-xl font-medium text-terracotta-ink">{pinyin}</p>
+        <p className="whitespace-pre-line text-lg text-charcoal">{english}</p>
         <p className="mt-4 text-xs text-muted">Turn your screen towards the person you are talking to.</p>
       </div>
     </Modal>

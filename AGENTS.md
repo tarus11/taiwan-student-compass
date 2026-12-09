@@ -4,7 +4,7 @@ Read this file before changing anything in the repository.
 
 ## Project scope
 
-Taiwan Student Compass is a **static, frontend-only** educational web app for international students in Taiwan. It has eight modules (Arrival Checklist, Mandarin Survival Kit, Getting Around Taiwan, Eat Smart Taiwan, Everyday Essentials, Understanding Taiwan, Discover Taiwan, Digital Lifelines), a My Compass dashboard and global search.
+Taiwan Student Compass is a **static, frontend-only** educational web app for international students in Taiwan. It has eight modules (Arrival Checklist, Mandarin Survival Kit, Getting Around Taiwan, Taiwanese Food, Everyday Essentials, Understanding Taiwan, Discover Taiwan, Digital Lifelines), a My Compass dashboard and global search.
 
 - It is an independent academic project. Never present it as an official NTUST, Ministry of Education or government service.
 - Do not add features outside this scope unless they are essential for the existing ones to work.

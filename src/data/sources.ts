@@ -39,4 +39,13 @@ export const SOURCES = {
   tourism: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/', description: 'Official tourism information for destinations and festivals.', verified: v },
   travelTaipei: { organisation: 'Taipei City Government — Travel Taipei', url: 'https://www.travel.taipei/', description: 'Official Taipei travel information.', verified: v },
   moe: { organisation: 'Ministry of Education', url: 'https://www.moe.gov.tw/', description: 'Education policy and international student regulations.', verified: v },
+  // Night markets (links confirmed to respond on 2026-12-09).
+  tourismSnacks: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0024013', description: 'Taiwan snacks and the night markets where they are sold.', verified: '2026-12-09' },
+  shilinNightMarket: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=154', description: 'Shilin Night Market: location and nearest MRT station.', verified: '2026-12-09' },
+  raoheNightMarket: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=R177', description: 'Raohe Street Tourist Night Market: location and nearest stations.', verified: '2026-12-09' },
+  miaokouTourism: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=298', description: 'Keelung Miaokou snacks: location and well-known dishes.', verified: '2026-12-09' },
+  miaokouKeelung: { organisation: 'Keelung City Government — Travel Keelung', url: 'https://travel.klcg.gov.tw/en/TourContent.aspx?n=8519&s=786', description: 'Keelung Miaokou Night Market: walking route from Keelung Station.', verified: '2026-12-09' },
+  fengjiaNightMarket: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=5424', description: 'Fengjia Night Market: location and what it is known for.', verified: '2026-12-09' },
+  tainanNightMarkets: { organisation: 'Tainan City Government — Travel Tainan', url: 'https://www.twtainan.net/en/statics/night-market/', description: 'Tainan night markets, including Garden Night Market, and the days each one opens.', verified: '2026-12-09' },
+  liuheNightMarket: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=2245', description: 'Liuhe Tourist Night Market: location, stalls and nearest stations.', verified: '2026-12-09' },
 } satisfies Record<string, SourceLink>

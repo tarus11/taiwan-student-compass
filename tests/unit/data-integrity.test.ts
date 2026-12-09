@@ -7,6 +7,7 @@ import { DESTINATIONS } from '../../src/data/destinations'
 import { SERVICE_GUIDES, STORES } from '../../src/data/essentials'
 import { DIETARY_OPTIONS, FOODS } from '../../src/data/food'
 import { IMAGE_CREDITS } from '../../src/data/imageCredits'
+import { ICE_LEVELS, NIGHT_MARKET_TIPS, NIGHT_MARKETS, ORDERING_PHRASES, SUGAR_LEVELS } from '../../src/data/nightMarkets'
 import { PHRASES } from '../../src/data/phrases'
 import { RESOURCES } from '../../src/data/resources'
 import { PAYMENT_METHODS, TRANSPORT_GUIDES } from '../../src/data/transport'
@@ -50,7 +51,7 @@ describe('content integrity', () => {
   })
 
   it('uses stable unique ids in every collection', () => {
-    for (const list of [ARRIVAL_TASKS, PHRASES, TRANSPORT_GUIDES, FOODS, STORES, SERVICE_GUIDES, CULTURE_SCENARIOS, DESTINATIONS, RESOURCES, DIETARY_OPTIONS]) {
+    for (const list of [ARRIVAL_TASKS, PHRASES, TRANSPORT_GUIDES, FOODS, STORES, SERVICE_GUIDES, CULTURE_SCENARIOS, DESTINATIONS, RESOURCES, DIETARY_OPTIONS, NIGHT_MARKETS, NIGHT_MARKET_TIPS]) {
       expect(unique(list.map((x) => x.id))).toBe(true)
     }
   })
@@ -74,6 +75,7 @@ describe('content integrity', () => {
       ...ARRIVAL_TASKS.flatMap((t) => t.sources ?? []),
       ...TRANSPORT_GUIDES.flatMap((g) => [...g.sources, ...g.paymentSources]),
       ...STORES.flatMap((s) => (s.website ? [s.website] : [])),
+      ...NIGHT_MARKETS.flatMap((m) => m.sources),
     ]
     for (const l of links) {
       expect(l.url, l.url).toMatch(/^https:\/\//)
@@ -83,7 +85,7 @@ describe('content integrity', () => {
 
   it('has every referenced image on disk with a credit', () => {
     const credited = new Set(IMAGE_CREDITS.map((c) => c.file))
-    for (const item of [...DESTINATIONS, ...STORES, ...FOODS, ...TRANSPORT_GUIDES]) {
+    for (const item of [...DESTINATIONS, ...STORES, ...FOODS, ...TRANSPORT_GUIDES, ...NIGHT_MARKETS]) {
       if (!item.image) continue
       expect(credited.has(item.image), item.image).toBe(true)
     }
@@ -98,6 +100,19 @@ describe('content integrity', () => {
     for (const p of PHRASES) {
       expect(p.chinese, p.id).toMatch(/[一-鿿]/)
       expect(p.pinyin.length, p.id).toBeGreaterThan(0)
+    }
+    for (const l of [...ORDERING_PHRASES, ...SUGAR_LEVELS, ...ICE_LEVELS, ...NIGHT_MARKETS]) {
+      expect(l.chinese).toMatch(/[一-鿿]/)
+      expect(l.pinyin.length, l.chinese).toBeGreaterThan(0)
+    }
+  })
+
+  it('backs every night market with a verified official source and a photo', () => {
+    expect(NIGHT_MARKETS.length).toBeGreaterThanOrEqual(6)
+    for (const m of NIGHT_MARKETS) {
+      expect(m.sources.length, m.id).toBeGreaterThan(0)
+      for (const src of m.sources) expect(src.verified, src.url).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(m.image, m.id).toMatch(/\.webp$/)
     }
   })
 })

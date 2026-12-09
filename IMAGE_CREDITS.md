@@ -1,6 +1,6 @@
 # Image credits and licensing register
 
-All photographs on the site come from **Wikimedia Commons**. Place photos were downloaded on **2026-12-07**; store, dish and transport photos on **2026-12-08**.
+All photographs on the site come from **Wikimedia Commons**. Place photos were downloaded on **2026-12-07**; store, dish and transport photos on **2026-12-08**; drink photos, the international grocery and hardware store photos and night-market photos on **2026-12-09**.
 Licence and author information was read automatically from each file's Commons metadata (`extmetadata`) and every image was visually reviewed to confirm it shows the stated place in Taiwan.
 
 ## Changes made
@@ -20,7 +20,7 @@ Each place photo was **resized** (max 1200 px wide; the hero image max 1920 px, 
 | `public/favicon.svg`, `public/icons/compass-mark.svg`, `CompassMark` component | Original SVG | Compass logo created for this project. |
 | Taiwan map (`src/components/interactive/TaiwanMap.tsx`) | Original SVG | Hand-simplified schematic outline; labelled “not to scale”. |
 | Transport trip diagrams (`TripFlow.tsx`) | Original SVG | Educational illustrations. |
-| Food tile for rice roll (飯糰) on Eat Smart Taiwan | Typographic illustration | Used where no suitable licensed photo was found: the dish name in Chinese on brand colours. |
+| Food tile for rice roll (飯糰) on Taiwanese Food | Typographic illustration | Used where no suitable licensed photo was found: the dish name in Chinese on brand colours. |
 | Icons | Lucide (ISC licence) | https://lucide.dev |
 
 No AI-generated images are used on the site.
@@ -85,6 +85,18 @@ No AI-generated images are used on the site.
 | `public/images/food/sweet-potato.webp` | sweet potato | Roast Sweet Potato, Water Caltrop and Peanut Truck in Minsheng Community 20131214.jpg | 玄史生 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Roast_Sweet_Potato,_Water_Caltrop_and_Peanut_Truck_in_Minsheng_Community_20131214.jpg) |
 | `public/images/food/shaved-ice.webp` | shaved ice | Close-up shot of Taiwanese shaved ice with brown sugar at Foodrepublic Dazhi on 6 January 2018.jpg | 迷惘的人生 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Close-up_shot_of_Taiwanese_shaved_ice_with_brown_sugar_at_Foodrepublic_Dazhi_on_6_January_2018.jpg) |
 | `public/images/food/bubble-tea.webp` | bubble tea | Pearl Milk Tea in Chun Shui Tang.jpg | Battlesnake1 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg) |
+| `public/images/food/winter-melon-tea.webp` | winter melon tea | Winter Melon Tea (Taiwan).jpg | Ralff Nestor Nacor (Ralffralff) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Winter_Melon_Tea_%28Taiwan%29.jpg) |
+| `public/images/food/papaya-milk.webp` | papaya milk | 202001 A cup of papaya milk bought at Liouho Night Market, Kaohsiung.jpg | Jonashtand | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:202001_A_cup_of_papaya_milk_bought_at_Liouho_Night_Market%2C_Kaohsiung.jpg) |
+| `public/images/food/sugarcane-juice.webp` | sugarcane juice | 六合夜市 2.jpg | Mx. Granger | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:%E5%85%AD%E5%90%88%E5%A4%9C%E5%B8%82_2.jpg) |
+| `public/images/food/lemon-aiyu.webp` | lemon aiyu | Food AiyuLemonJelly.JPG | Jpatokal (Wikivoyage shared) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Food_AiyuLemonJelly.JPG) |
+| `public/images/food/oolong-tea.webp` | oolong tea | Oolong tea shop, Shilin, Taipei, March 2026.jpg | NevinThompson | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Oolong_tea_shop%2C_Shilin%2C_Taipei%2C_March_2026.jpg) |
+| `public/images/stores/international-grocery.webp` | international grocery | Jasons Market Place Pingtung Store.jpg | Lumery | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Jasons_Market_Place_Pingtung_Store.jpg) |
+| `public/images/stores/household-shops.webp` | household shops | 2009-11-01 錦聯建材五金行.jpg | Tianmu peter | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:2009-11-01_%E9%8C%A6%E8%81%AF%E5%BB%BA%E6%9D%90%E4%BA%94%E9%87%91%E8%A1%8C.jpg) |
+| `public/images/markets/miaokou.webp` | miaokou night market | Keelung Miaokou Night Market Entrance 20240215.jpg | Bigmorr | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Keelung_Miaokou_Night_Market_Entrance_20240215.jpg) |
+| `public/images/markets/fengjia.webp` | fengjia night market | Feng Chia Night Market entrance 20130417.jpg | dabing626 (Flickr) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Feng_Chia_Night_Market_entrance_20130417.jpg) |
+| `public/images/markets/shilin.webp` | shilin night market | Shilin Night Market Dadong Road.jpg | Ganmatthew | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Shilin_Night_Market_Dadong_Road.jpg) |
+| `public/images/markets/liuhe.webp` | liuhe night market | Kaohsiung- Liuhe Night Market - 六合夜市 (2026) - img 01.jpg | Chainwit. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Kaohsiung-_Liuhe_Night_Market_-_%E5%85%AD%E5%90%88%E5%A4%9C%E5%B8%82_%282026%29_-_img_01.jpg) |
+| `public/images/markets/garden.webp` | garden night market | The Garden Night Market in Tainan 2014-05-29.jpg | 褒忠國中 雲端網 (Flickr) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:The_Garden_Night_Market_in_Tainan_2014-05-29.jpg) |
 | `public/images/food/veg-buffet.webp` | veg buffet | Country Health Vegetarian Buffet Jinxing Store 20150901.jpg | 玄史生 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Country_Health_Vegetarian_Buffet_Jinxing_Store_20150901.jpg) |
 | `public/images/food/stinky-tofu.webp` | stinky tofu | Stinky tofu in Hualien.jpg | 陳虹樺 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Stinky_tofu_in_Hualien.jpg) |
 | `public/images/food/lu-wei.webp` | lu wei | Lu wei (dou gan and tian bu la) - Tainan, Taiwan (2026).jpg | Riblet15 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Lu_wei_(dou_gan_and_tian_bu_la)_-_Tainan,_Taiwan_(2026).jpg) |

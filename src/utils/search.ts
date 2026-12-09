@@ -3,6 +3,7 @@ import { CULTURE_SCENARIOS, CULTURE_TOPICS } from '../data/culture'
 import { DESTINATIONS } from '../data/destinations'
 import { SERVICE_GUIDES, STORES } from '../data/essentials'
 import { FOODS } from '../data/food'
+import { NIGHT_MARKETS } from '../data/nightMarkets'
 import { MODULES } from '../data/modules'
 import { PHRASES } from '../data/phrases'
 import { RESOURCES } from '../data/resources'
@@ -42,6 +43,7 @@ export function buildIndex(): SearchEntry[] {
     ...PHRASES.map((p) => ({ id: p.id, category: 'Mandarin phrases' as const, title: p.english, subtitle: `${p.chinese} · ${p.pinyin}`, path: focus('/arrive/mandarin', p.id), text: [p.chinese, p.pinyin, p.context] })),
     ...TRANSPORT_GUIDES.map((g) => ({ id: g.id, category: 'Transport' as const, title: g.name, subtitle: g.summary, path: focus('/live/transport', g.id), text: [g.chinese, g.whatItIs, g.whenUseful] })),
     ...FOODS.map((f) => ({ id: f.id, category: 'Food' as const, title: f.english, subtitle: `${f.chinese} · ${f.pinyin}`, path: focus('/live/food', f.id), text: [f.description, f.ingredientText] })),
+    ...NIGHT_MARKETS.map((m) => ({ id: m.id, category: 'Food' as const, title: m.name, subtitle: `${m.chinese} · ${m.city}`, path: focus('/live/food', m.id), text: [m.knownFor, m.area, 'night market street food'] })),
     ...STORES.map((s) => ({ id: s.id, category: 'Stores & services' as const, title: s.name, subtitle: s.description, path: focus('/live/essentials', s.id), text: [s.chinese, ...s.tips] })),
     ...SERVICE_GUIDES.map((s) => ({ id: `service-${s.id}`, category: 'Stores & services' as const, title: s.title, subtitle: s.question, path: `/live/essentials?service=${s.id}`, text: s.steps })),
     ...CULTURE_TOPICS.map((t) => ({ id: t.id, category: 'Culture' as const, title: t.title, subtitle: t.summary, path: focus('/explore/culture', t.id), text: t.points.map((p) => p.text) })),

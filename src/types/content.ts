@@ -127,12 +127,43 @@ export interface FoodProfile {
   ingredients: Ingredient[]
   ingredientText: string
   dietary: DietaryNote[]
-  orderPhrase: { chinese: string; pinyin: string; english: string }
   /** Emoji-free illustration theme for the generated food tile. */
   tone: 'warm' | 'green' | 'cream' | 'deep'
   /** Optional photo of the dish (path under public/, credited in imageCredits.ts). Falls back to the tile. */
   image?: string
   imageAlt?: string
+}
+
+/** A short Mandarin line with Pinyin and an English meaning (ordering basics, sugar and ice levels). */
+export interface MandarinLine {
+  chinese: string
+  pinyin: string
+  english: string
+}
+
+export interface NightMarket {
+  id: string
+  name: string
+  chinese: string
+  pinyin: string
+  city: string
+  /** District and the streets or landmark it is around, from the official page. */
+  area: string
+  /** What the official page says it is known for. */
+  knownFor: string
+  /** Nearest MRT or railway station as stated on the official page. */
+  gettingThere: string
+  image: string
+  imageAlt: string
+  sources: SourceLink[]
+}
+
+/** A practical night-market tip, labelled like culture points. */
+export interface NightMarketTip {
+  id: string
+  kind: 'common' | 'context'
+  title: string
+  text: string
 }
 
 export interface DietaryOption {

@@ -113,12 +113,12 @@ export default function Mandarin() {
           <ul className="grid gap-4 md:grid-cols-2">
             {filtered.map((p) => (
               <li key={p.id} id={`item-${p.id}`} className="panel flex flex-col p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted">{PHRASE_CATEGORIES.find((c) => c.id === p.category)?.label}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-sage-ink">{PHRASE_CATEGORIES.find((c) => c.id === p.category)?.label}</p>
                 <p className="mt-1 font-medium text-charcoal">{p.english}</p>
                 <p lang="zh-Hant" className="zh mt-2 text-3xl font-semibold text-jade">
                   {p.chinese}
                 </p>
-                <p className="mt-1 text-sage-ink">{p.pinyin}</p>
+                <p className="mt-1 font-medium text-terracotta-ink">{p.pinyin}</p>
                 <p className="mt-2 flex-1 text-sm text-muted">{p.context}</p>
                 <div className="mt-3 border-t border-line pt-2">
                   <PhraseActions phrase={p} speechOk={speechOk} onEnlarge={() => setEnlarged(p)} />

@@ -5,7 +5,7 @@ const ROUTES = [
   ['#/arrive/checklist', 'Arrival Checklist'],
   ['#/arrive/mandarin', 'Mandarin Survival Kit'],
   ['#/live/transport', 'Getting Around Taiwan'],
-  ['#/live/food', 'Eat Smart Taiwan'],
+  ['#/live/food', 'Taiwanese Food'],
   ['#/live/essentials', 'Everyday Essentials'],
   ['#/explore/culture', 'Understanding Taiwan'],
   ['#/explore/discover', 'Discover Taiwan'],
@@ -37,7 +37,7 @@ for (const [hash, heading] of ROUTES) {
 test('direct links survive a refresh', async ({ page }) => {
   await page.goto('#/live/food')
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1, name: 'Eat Smart Taiwan' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Taiwanese Food' })).toBeVisible()
 })
 
 async function expectAllImagesLoaded(page: import('@playwright/test').Page, minimum: number) {
@@ -64,12 +64,12 @@ test('destination photos load under the sub-path', async ({ page }) => {
 
 test('dish photos load under the sub-path', async ({ page }) => {
   await page.goto('#/live/food')
-  await expectAllImagesLoaded(page, 22)
+  await expectAllImagesLoaded(page, 27)
 })
 
 test('store photos load under the sub-path', async ({ page }) => {
   await page.goto('#/live/essentials')
-  await expectAllImagesLoaded(page, 11)
+  await expectAllImagesLoaded(page, 13)
 })
 
 test('transport guide photos load for every mode', async ({ page }) => {

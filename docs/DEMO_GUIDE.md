@@ -29,9 +29,11 @@ A presentation script that shows evidence for each assessment criterion. Times a
 - Press **Enlarge**: the full-screen “show to staff” mode for use at a counter.
 - Switch to **Flashcards**: flip, *I know this one*, shuffle. Learned count updates.
 
-### 4:30 – 5:30 · Eat Smart Taiwan — *Practicality, responsible design*
+### 4:30 – 5:30 · Taiwanese Food — *Practicality, responsible design*
 - Build a dietary card: *I am vegetarian* + *Peanut allergy* → Chinese card with an allergy cross-contact sentence. Show full screen.
 - Point to the warning: typical ingredients ≠ verified ingredients.
+- Click **Night markets & street food** → *Show street food in the food guide* to filter the dishes; show a market card with its official source.
+- In **Ordering basics**, play 半糖 / 少冰 to show how to order a drink.
 
 ### 5:30 – 6:30 · Getting Around + Everyday Essentials
 - Transport finder: *Trip to the east coast* → Taiwan Railway recommended. Compare MRT / YouBike / Taxi.
