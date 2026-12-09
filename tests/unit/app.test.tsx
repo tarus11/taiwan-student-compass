@@ -195,6 +195,20 @@ describe('Discover Taiwan', () => {
   })
 })
 
+describe('Understanding Taiwan', () => {
+  it('shows culture photos and filters festivals to public days off', async () => {
+    const user = userEvent.setup()
+    renderAt('/explore/culture')
+    expect(await screen.findByRole('img', { name: /Priority Seat/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /LINE app logo/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Festivals and holidays through the year' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Lantern Festival' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Public days off only/ }))
+    expect(screen.queryByRole('heading', { level: 3, name: 'Lantern Festival' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Dragon Boat Festival' })).toBeInTheDocument()
+  })
+})
+
 describe('Taiwanese Food guides', () => {
   it('shows ordering basics and night markets, and filters to street food', async () => {
     const user = userEvent.setup()

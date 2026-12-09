@@ -1,5 +1,5 @@
 import { ARRIVAL_TASKS } from '../data/arrival'
-import { CULTURE_SCENARIOS, CULTURE_TOPICS } from '../data/culture'
+import { CULTURE_SCENARIOS, CULTURE_TOPICS, HOLIDAYS } from '../data/culture'
 import { DESTINATIONS } from '../data/destinations'
 import { SERVICE_GUIDES, STORES } from '../data/essentials'
 import { FOODS } from '../data/food'
@@ -47,6 +47,7 @@ export function buildIndex(): SearchEntry[] {
     ...STORES.map((s) => ({ id: s.id, category: 'Stores & services' as const, title: s.name, subtitle: s.description, path: focus('/live/essentials', s.id), text: [s.chinese, ...s.tips] })),
     ...SERVICE_GUIDES.map((s) => ({ id: `service-${s.id}`, category: 'Stores & services' as const, title: s.title, subtitle: s.question, path: `/live/essentials?service=${s.id}`, text: s.steps })),
     ...CULTURE_TOPICS.map((t) => ({ id: t.id, category: 'Culture' as const, title: t.title, subtitle: t.summary, path: focus('/explore/culture', t.id), text: t.points.map((p) => p.text) })),
+    ...HOLIDAYS.map((h) => ({ id: `holiday-${h.id}`, category: 'Culture' as const, title: h.name, subtitle: `${h.chinese} · ${h.when}`, path: focus('/explore/culture', h.id), text: [h.customs, h.tip ?? '', 'festival holiday'] })),
     ...CULTURE_SCENARIOS.map((s) => ({ id: `scenario-${s.id}`, category: 'Culture' as const, title: `Challenge: ${s.topic}`, subtitle: s.situation, path: '/explore/culture?challenge=1', text: [s.context] })),
     ...DESTINATIONS.map((d) => ({ id: d.id, category: 'Destinations' as const, title: d.name, subtitle: `${d.chinese} · ${d.area}`, path: focus('/explore/discover', d.id), text: [d.description, ...d.experiences] })),
     ...RESOURCES.map((r) => ({ id: r.id, category: 'Digital resources' as const, title: r.name, subtitle: r.description, path: focus('/digital-lifelines', r.id), text: [r.whyUseful, r.category] })),

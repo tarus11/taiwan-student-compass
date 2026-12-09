@@ -1,4 +1,5 @@
-import type { CultureScenario, CultureTopic } from '../types/content'
+import type { CultureScenario, CultureTopic, Holiday } from '../types/content'
+import { SOURCES } from './sources'
 
 /**
  * Point kinds:
@@ -7,52 +8,52 @@ import type { CultureScenario, CultureTopic } from '../types/content'
  *  - context: depends on the setting, region, generation or individual
  */
 export const CULTURE_TOPICS: CultureTopic[] = [
-  { id: 'etiquette', title: 'Social etiquette', summary: 'Politeness, modesty and consideration for others shape many everyday interactions.', points: [
+  { id: 'etiquette', title: 'Social etiquette', summary: 'Politeness, modesty and consideration for others shape many everyday interactions.', image: 'images/culture/etiquette.webp', imageAlt: 'A wooden tea house room with a low table and stools in Jiufen, New Taipei', imageCaption: 'Tea houses are a common place to host guests; being a considerate guest matters.', points: [
     { kind: 'common', text: 'Giving and receiving items — especially business cards or gifts — with both hands is a polite gesture.' },
     { kind: 'common', text: 'Removing shoes before entering someone’s home is usual; look for shoes at the door.' },
     { kind: 'context', text: 'People may decline a compliment or gift at first out of modesty. Gently offering again is normal.' },
   ] },
-  { id: 'communication', title: 'Greetings & communication', summary: 'Communication is often friendly and indirect, especially with people you have just met.', points: [
+  { id: 'communication', title: 'Greetings & communication', summary: 'Communication is often friendly and indirect, especially with people you have just met.', image: 'images/culture/communication.webp', imageAlt: 'The LINE app logo: a white speech bubble with the word LINE on a green square', imageCaption: 'LINE is the messaging app most people in Taiwan use.', points: [
     { kind: 'common', text: 'A smile and a nod or a simple 你好 is a usual greeting; hugs and kisses on the cheek are uncommon with new acquaintances.' },
     { kind: 'context', text: 'Saying “no” directly can feel impolite to some people, so you may hear “maybe” or “I’ll think about it” instead.' },
     { kind: 'common', text: 'LINE is the main messaging app for friends, classmates, landlords and many offices.' },
   ] },
-  { id: 'queuing', title: 'Queuing & public spaces', summary: 'Orderly queues and quiet public spaces are widely valued.', points: [
+  { id: 'queuing', title: 'Queuing & public spaces', summary: 'Orderly queues and quiet public spaces are widely valued.', image: 'images/culture/queuing.webp', imageAlt: 'People standing in an orderly line along a covered walkway in Taipei', imageCaption: 'Queues form along walls and markings, even without staff.', points: [
     { kind: 'common', text: 'People queue at bus stops, MRT platform markings, shops and food stalls. A long queue at a food stall is often seen as a recommendation.' },
     { kind: 'common', text: 'Speaking quietly on public transport and in libraries is expected.' },
   ] },
-  { id: 'transport-etiquette', title: 'Public transport etiquette', summary: 'Transport rules are clear and widely followed.', points: [
+  { id: 'transport-etiquette', title: 'Public transport etiquette', summary: 'Transport rules are clear and widely followed.', image: 'images/culture/transport-etiquette.webp', imageAlt: 'A blue Priority Seat (優先席) sign on a Taipei MRT train showing who the seats are for', imageCaption: 'Priority seats are marked with a sign showing who they are for.', points: [
     { kind: 'rule', text: 'Eating, drinking and chewing gum are prohibited in the paid area of Taipei MRT stations and on trains; fines can apply.' },
     { kind: 'common', text: 'Priority seats (博愛座) are often left empty for those who need them, even when the train is busy.' },
     { kind: 'common', text: 'Let passengers off first, and queue at the markings on the platform.' },
   ] },
-  { id: 'waste', title: 'Waste collection & recycling', summary: 'Taiwan is known for its detailed waste sorting — and its musical garbage trucks.', points: [
+  { id: 'waste', title: 'Waste collection & recycling', summary: 'Taiwan is known for its detailed waste sorting — and its musical garbage trucks.', image: 'images/culture/waste.webp', imageAlt: 'A yellow Taipei City garbage truck parked at the roadside in Songshan District', imageCaption: 'Garbage trucks stop at set times; people bring their bags out to meet them.', points: [
     { kind: 'rule', text: 'Households must sort general waste, recyclables and food waste. In Taipei, general waste must go in official city garbage bags.' },
     { kind: 'context', text: 'Collection systems differ: many neighbourhoods meet garbage trucks at set times (they often play music), while some buildings have their own collection rooms.' },
     { kind: 'common', text: 'There are few public bins on streets — many people carry rubbish home or use convenience-store bins for items bought there.' },
   ] },
-  { id: 'classroom', title: 'University & classroom culture', summary: 'Expectations vary by department, professor and programme.', points: [
+  { id: 'classroom', title: 'University & classroom culture', summary: 'Expectations vary by department, professor and programme.', image: 'images/culture/classroom.webp', imageAlt: 'An aerial view of the hillside campus of National Chengchi University, Taipei', imageCaption: 'Campuses vary: many are large, with teaching buildings spread across them.', points: [
     { kind: 'common', text: 'Students usually address teachers as 老師 (lǎoshī) or by title and surname.' },
     { kind: 'context', text: 'Some classes are lecture-based with fewer open discussions; others are highly interactive. Ask professors about their expectations.' },
     { kind: 'common', text: 'Group work is common, and groups often coordinate in LINE chats.' },
     { kind: 'rule', text: 'Academic integrity rules apply — learn your university’s rules on citation and AI use.' },
   ] },
-  { id: 'dining', title: 'Dining customs', summary: 'Meals are often shared, and food is a key part of friendship.', points: [
+  { id: 'dining', title: 'Dining customs', summary: 'Meals are often shared, and food is a key part of friendship.', image: 'images/culture/dining.webp', imageAlt: 'Tables and diners in a busy restaurant in Taipei', imageCaption: 'Meals are often shared; it is normal to order several dishes for the table.', points: [
     { kind: 'common', text: 'Dishes are often shared at the table. Use serving chopsticks or a spoon if they are provided.' },
     { kind: 'common', text: 'Avoid sticking chopsticks upright in a bowl of rice; it resembles incense offerings for the dead.' },
     { kind: 'context', text: 'Tipping is not generally expected in everyday restaurants; some restaurants add a service charge.' },
   ] },
-  { id: 'temples', title: 'Religion & temple etiquette', summary: 'Taiwan has a rich mix of Buddhist, Taoist and folk religious practices, plus Christianity, Islam and other faiths.', points: [
+  { id: 'temples', title: 'Religion & temple etiquette', summary: 'Taiwan has a rich mix of Buddhist, Taoist and folk religious practices, plus Christianity, Islam and other faiths.', image: 'images/culture/temples.webp', imageAlt: 'A large brass incense burner decorated with orchids at Longshan Temple, Taipei', imageCaption: 'The incense burner stands at the front of the main hall; worshippers place incense here.', points: [
     { kind: 'common', text: 'Visitors are welcome in most temples. Dress modestly, speak quietly and avoid stepping on raised door thresholds.' },
     { kind: 'context', text: 'Ask before photographing people praying or ceremonies.' },
     { kind: 'common', text: 'Many temples have customs for entering through the right door and leaving through the left; follow signs or others.' },
   ] },
-  { id: 'festivals', title: 'Festivals & traditions', summary: 'Major festivals follow the lunar calendar, so dates change every year.', points: [
+  { id: 'festivals', title: 'Festivals & traditions', summary: 'Major festivals follow the lunar calendar, so dates change every year.', image: 'images/culture/festivals.webp', imageAlt: 'Lantern displays and searchlights at night at the 2025 Taiwan Lantern Festival in Taoyuan', imageCaption: 'The 2025 Taiwan Lantern Festival in Taoyuan.', points: [
     { kind: 'common', text: 'Lunar New Year is the biggest holiday; many shops close and transport is very busy.' },
     { kind: 'common', text: 'Other key festivals include the Lantern Festival, Tomb Sweeping Day, Dragon Boat Festival and Mid-Autumn Festival.' },
     { kind: 'context', text: 'Ghost Month (the seventh lunar month) comes with traditions some people follow, such as avoiding certain activities at night.' },
   ] },
-  { id: 'belonging', title: 'Community, friendship & belonging', summary: 'Building a support network makes adjusting easier.', points: [
+  { id: 'belonging', title: 'Community, friendship & belonging', summary: 'Building a support network makes adjusting easier.', image: 'images/culture/belonging.webp', imageAlt: 'Hikers on a grassy trail above the hillside town of Jiufen', imageCaption: 'Hiking with classmates or clubs is a popular way to make friends.', points: [
     { kind: 'common', text: 'Student clubs, language exchanges and volunteer groups are great ways to meet local and international students.' },
     { kind: 'context', text: 'Friendships may start more slowly but are often very loyal. Shared meals and small favours matter.' },
     { kind: 'common', text: 'Feeling homesick or tired in the first months is normal. University counselling services are there to help.' },
@@ -120,4 +121,26 @@ export const CULTURE_SCENARIOS: CultureScenario[] = [
     { id: 'b', text: 'The stall is slow, so avoid it.', feedback: 'Possibly slow, but queues usually signal popularity.' },
     { id: 'c', text: 'It is fine to stand near the front and order.', feedback: 'Skipping the queue is considered rude. Join at the back.' },
   ], recommended: 'a', context: 'Queuing at food stalls is common in Taiwan — and everyone is expected to wait their turn.' },
+]
+
+/**
+ * Festivals and public holidays, in calendar order. Day-off rules come from the
+ * Act on Commemorative Days and Festivals (promulgated 28 May 2025) as quoted
+ * by the DGPA; customs come from the Taiwan Tourism Administration. Exact dates
+ * are not listed: lunar dates move every year, so link to the DGPA calendar.
+ */
+export const HOLIDAYS: Holiday[] = [
+  { id: 'new-year', name: 'New Year’s Day (Founding of the Republic of China)', chinese: '開國紀念日', calendar: 'solar', when: '1 January', dayOff: 'yes', customs: 'A national commemorative day at the start of the calendar year.', image: 'images/holidays/new-year.webp', imageAlt: 'Fireworks above the New Year’s Eve stage in Taipei with a Happy New Year 2025 screen', sources: [SOURCES.dgpaHolidays] },
+  { id: 'lunar-new-year', name: 'Lunar New Year (Spring Festival)', chinese: '除夕及春節', calendar: 'lunar', when: 'From the day before Lunar New Year’s Eve to the 3rd day of the 1st lunar month (usually late January or February)', dayOff: 'yes', customs: 'Taiwan’s most important holiday. Families post characters on their doors, prepare rice cakes and gather for a big dinner on New Year’s Eve; firecrackers go off at midnight.', tip: 'This is five days off in a row. Many small shops and restaurants close for a few days and trains and buses are very busy, so plan travel and food ahead.', image: 'images/holidays/lunar-new-year.webp', imageAlt: 'A large red Lunar New Year lantern with the character 氣, Taichung, 2025', sources: [SOURCES.dgpaHolidays, SOURCES.tourismFestivals] },
+  { id: 'lantern-festival', name: 'Lantern Festival', chinese: '元宵節', calendar: 'lunar', when: '15th day of the 1st lunar month', dayOff: 'no', customs: 'Known as the “little New Year”. People guess lantern riddles, eat rice-flour dumplings and release sky lanterns in Pingxi, New Taipei City.', image: 'images/holidays/lantern-festival.webp', imageAlt: 'The infinity-shaped main lantern of the 2025 Taiwan Lantern Festival in Taoyuan', sources: [SOURCES.tourismFestivals] },
+  { id: 'peace-memorial-day', name: 'Peace Memorial Day', chinese: '和平紀念日', calendar: 'solar', when: '28 February', dayOff: 'yes', customs: 'A national commemorative day remembering the 228 Incident of 1947.', image: 'images/holidays/peace-memorial-day.webp', imageAlt: 'Visitors at 228 Peace Memorial Park in Taipei on 28 February 2025', sources: [SOURCES.dgpaHolidays] },
+  { id: 'childrens-day-tomb-sweeping', name: 'Children’s Day and Tomb Sweeping Day', chinese: '兒童節・清明節', calendar: 'solar', when: 'Children’s Day is 4 April; Tomb Sweeping Day is on the Qingming solar term, in early April', dayOff: 'yes', customs: 'One day off for each. Tomb Sweeping Day is when many families visit and tidy their ancestors’ graves.', tip: 'When both fall on the same day, the extra day off is moved next to it, which often makes a long weekend.', image: 'images/holidays/childrens-day-tomb-sweeping.webp', imageAlt: 'Graves on a hillside cemetery at Yangmingshan, Taipei', sources: [SOURCES.dgpaHolidays] },
+  { id: 'labour-day', name: 'Labour Day', chinese: '勞動節', calendar: 'solar', when: '1 May', dayOff: 'varies', customs: 'A day off under the Act. Government offices close; for private employers it is arranged under labour law.', tip: 'If you have a part-time job, check with your employer.', image: 'images/holidays/labour-day.webp', imageAlt: 'Marchers holding signs at a Labour Day march in Taipei', sources: [SOURCES.dgpaHolidays] },
+  { id: 'dragon-boat', name: 'Dragon Boat Festival', chinese: '端午節', calendar: 'lunar', when: '5th day of the 5th lunar month (between late May and late June)', dayOff: 'yes', customs: 'One of Taiwan’s three major traditional festivals, with dragon boat races and rice dumplings (粽子, zòngzi).', image: 'images/holidays/dragon-boat.webp', imageAlt: 'Dragon boats racing on the river at Dajia Riverside Park, Taipei', sources: [SOURCES.dgpaHolidays, SOURCES.tourismFestivals] },
+  { id: 'ghost-month', name: 'Ghost Month (Zhongyuan Festival)', chinese: '中元節', calendar: 'lunar', when: 'The 7th lunar month, peaking on the 15th day', dayOff: 'no', customs: 'People make offerings to “hungry ghosts”, and some places float water lanterns.', tip: 'You may see tables of food offerings outside shops, homes and offices. Do not take food from them.', image: 'images/holidays/ghost-month.webp', imageAlt: 'A night procession at the Keelung Ghost Festival, 2025', sources: [SOURCES.tourismFestivals] },
+  { id: 'mid-autumn', name: 'Mid-Autumn Festival (Moon Festival)', chinese: '中秋節', calendar: 'lunar', when: '15th day of the 8th lunar month (usually September or early October)', dayOff: 'yes', customs: 'People eat mooncakes, which symbolise togetherness, and pomelos. Outdoor barbecues have become a popular recent custom.', image: 'images/holidays/mid-autumn.webp', imageAlt: 'A mooncake in its individual wrapper', sources: [SOURCES.dgpaHolidays, SOURCES.tourismFestivals] },
+  { id: 'teachers-day', name: 'Teachers’ Day and Confucius’ Birthday', chinese: '教師節・孔子誕辰紀念日', calendar: 'solar', when: '28 September', dayOff: 'yes', customs: 'Honours teachers and Confucius. It became a day off under the 2025 Act.', image: 'images/holidays/teachers-day.webp', imageAlt: 'Dacheng Hall of the Taipei Confucius Temple', sources: [SOURCES.dgpaHolidays] },
+  { id: 'national-day', name: 'National Day (Double Tenth Day)', chinese: '國慶日', calendar: 'solar', when: '10 October', dayOff: 'yes', customs: 'Taiwan’s national day, marked with official celebrations and fireworks.', image: 'images/holidays/national-day.webp', imageAlt: 'Taipei 101 lit up during the National Day fireworks, 2025', sources: [SOURCES.dgpaHolidays] },
+  { id: 'retrocession-day', name: 'Taiwan Retrocession Day', chinese: '臺灣光復暨金門古寧頭大捷紀念日', calendar: 'solar', when: '25 October', dayOff: 'yes', customs: 'A national commemorative day. It became a day off under the 2025 Act.', image: 'images/holidays/retrocession-day.webp', imageAlt: 'An entrance with stone columns at Zhongshan Hall, Taipei', sources: [SOURCES.dgpaHolidays] },
+  { id: 'constitution-day', name: 'Constitution Day', chinese: '行憲紀念日', calendar: 'solar', when: '25 December', dayOff: 'yes', customs: 'A national commemorative day. It became a day off under the 2025 Act. Christmas itself is not a public holiday.', image: 'images/holidays/constitution-day.webp', imageAlt: 'The Judicial Yuan Building in Taipei, home of the Constitutional Court', sources: [SOURCES.dgpaHolidays] },
 ]

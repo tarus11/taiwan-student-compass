@@ -219,6 +219,30 @@ export interface CultureTopic {
   title: string
   summary: string
   points: { kind: 'rule' | 'common' | 'context'; text: string }[]
+  /** Optional photo of something to recognise (credited in imageCredits.ts). Only for topics with a concrete thing or place. */
+  image?: string
+  imageAlt?: string
+  /** One line telling the reader what to notice in the photo. */
+  imageCaption?: string
+}
+
+/** A festival or public holiday. Dates are rules, not fixed dates: lunar festivals move every year. */
+export interface Holiday {
+  id: string
+  name: string
+  chinese: string
+  calendar: 'lunar' | 'solar'
+  /** The date rule, e.g. "15th day of the 8th lunar month". */
+  when: string
+  /** yes = public day off by law; no = not a day off; varies = depends on the employer or institution. */
+  dayOff: 'yes' | 'no' | 'varies'
+  /** Customs, from official tourism pages where available. */
+  customs: string
+  /** Optional practical note for students. */
+  tip?: string
+  image: string
+  imageAlt: string
+  sources: SourceLink[]
 }
 
 export interface CultureScenario {

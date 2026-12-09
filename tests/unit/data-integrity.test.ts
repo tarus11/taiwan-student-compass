@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ARRIVAL_TASKS } from '../../src/data/arrival'
-import { CULTURE_SCENARIOS } from '../../src/data/culture'
+import { CULTURE_SCENARIOS, CULTURE_TOPICS, HOLIDAYS } from '../../src/data/culture'
 import { DESTINATIONS } from '../../src/data/destinations'
 import { SERVICE_GUIDES, STORES } from '../../src/data/essentials'
 import { DIETARY_OPTIONS, FOODS } from '../../src/data/food'
@@ -51,7 +51,7 @@ describe('content integrity', () => {
   })
 
   it('uses stable unique ids in every collection', () => {
-    for (const list of [ARRIVAL_TASKS, PHRASES, TRANSPORT_GUIDES, FOODS, STORES, SERVICE_GUIDES, CULTURE_SCENARIOS, DESTINATIONS, RESOURCES, DIETARY_OPTIONS, NIGHT_MARKETS, NIGHT_MARKET_TIPS]) {
+    for (const list of [ARRIVAL_TASKS, PHRASES, TRANSPORT_GUIDES, FOODS, STORES, SERVICE_GUIDES, CULTURE_SCENARIOS, DESTINATIONS, RESOURCES, DIETARY_OPTIONS, NIGHT_MARKETS, NIGHT_MARKET_TIPS, HOLIDAYS, CULTURE_TOPICS]) {
       expect(unique(list.map((x) => x.id))).toBe(true)
     }
   })
@@ -76,6 +76,7 @@ describe('content integrity', () => {
       ...TRANSPORT_GUIDES.flatMap((g) => [...g.sources, ...g.paymentSources]),
       ...STORES.flatMap((s) => (s.website ? [s.website] : [])),
       ...NIGHT_MARKETS.flatMap((m) => m.sources),
+      ...HOLIDAYS.flatMap((h) => h.sources),
     ]
     for (const l of links) {
       expect(l.url, l.url).toMatch(/^https:\/\//)
@@ -85,7 +86,7 @@ describe('content integrity', () => {
 
   it('has every referenced image on disk with a credit', () => {
     const credited = new Set(IMAGE_CREDITS.map((c) => c.file))
-    for (const item of [...DESTINATIONS, ...STORES, ...FOODS, ...TRANSPORT_GUIDES, ...NIGHT_MARKETS]) {
+    for (const item of [...DESTINATIONS, ...STORES, ...FOODS, ...TRANSPORT_GUIDES, ...NIGHT_MARKETS, ...CULTURE_TOPICS, ...HOLIDAYS]) {
       if (!item.image) continue
       expect(credited.has(item.image), item.image).toBe(true)
     }
@@ -105,6 +106,25 @@ describe('content integrity', () => {
       expect(l.chinese).toMatch(/[一-鿿]/)
       expect(l.pinyin.length, l.chinese).toBeGreaterThan(0)
     }
+  })
+
+  it('gives every culture guide a photo with a caption', () => {
+    for (const t of CULTURE_TOPICS) {
+      expect(t.image, t.id).toMatch(/^images\/culture\/.+\.webp$/)
+      expect(t.imageCaption, t.id).toBeTruthy()
+    }
+  })
+
+  it('lists festivals and public holidays with sources and Chinese names', () => {
+    expect(HOLIDAYS.length).toBeGreaterThanOrEqual(10)
+    for (const h of HOLIDAYS) {
+      expect(h.chinese, h.id).toMatch(/[一-鿿]/)
+      expect(h.sources.length, h.id).toBeGreaterThan(0)
+      expect(h.when.length, h.id).toBeGreaterThan(0)
+      expect(h.image, h.id).toMatch(/^images\/holidays\/.+\.webp$/)
+    }
+    // The key lunar festivals that are days off by law.
+    for (const id of ['lunar-new-year', 'dragon-boat', 'mid-autumn']) expect(HOLIDAYS.find((h) => h.id === id)?.dayOff, id).toBe('yes')
   })
 
   it('backs every night market with a verified official source and a photo', () => {

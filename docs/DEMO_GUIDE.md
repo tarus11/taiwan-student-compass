@@ -41,6 +41,7 @@ A presentation script that shows evidence for each assessment criterion. Times a
 
 ### 6:30 – 7:45 · Understanding Taiwan — *scenario-based learning, immediate feedback*
 - Show the labels *Official rule / Common practice / Depends on context* (avoiding stereotypes).
+- Scroll to **Festivals & public holidays** and click *Public days off only*: lunar festivals are marked as changing yearly, with a link to the official calendar.
 - Play two Culture Challenge scenarios, one wrong on purpose, to show the explanatory feedback and cultural context. Mention best-score saving.
 
 ### 7:45 – 8:45 · Discover Taiwan and My Compass — *self-directed learning, personalisation*

@@ -2,7 +2,7 @@ import type { ImageCredit } from '../types/content'
 
 /**
  * Photographs downloaded from Wikimedia Commons on 2026-12-07 (store, dish and
- * transport photos on 2026-12-08; drink, store and night-market photos on 2026-12-09),
+ * transport photos on 2026-12-08; drink, store, night-market and culture photos on 2026-12-09),
  * resized (store, dish, drink and transport photos also centre-cropped or
  * cropped around the subject to 16:9) and converted to WebP (no other changes). Licence and author data were read
  * from each file's Commons metadata. Images under CC BY-SA remain under that
@@ -719,6 +719,213 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:The_Garden_Night_Market_in_Tainan_2014-05-29.jpg"
+  },
+  {
+    "file": "images/culture/etiquette.webp",
+    "subject": "culture-etiquette",
+    "title": "Interior of Shan Hai Guan Tea House 06 20251008.jpg",
+    "author": "阿道",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Shan_Hai_Guan_Tea_House_06_20251008.jpg"
+  },
+  {
+    "file": "images/culture/communication.webp",
+    "subject": "culture-communication",
+    "title": "LINE logo.svg",
+    "author": "LINE Corporation (logo placed on a plain background)",
+    "license": "Public domain (text logo; trademarked)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+    "source": "https://commons.wikimedia.org/wiki/File:LINE_logo.svg"
+  },
+  {
+    "file": "images/culture/queuing.webp",
+    "subject": "culture-queuing",
+    "title": "TW TP Taiwan Taipei morning 0902am March 2024 R12S 108 忠考中路 visitors queue.jpg",
+    "author": "Hauskyg YWICAORP",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:TW_TP_Taiwan_Taipei_morning_0902am_March_2024_R12S_108_%E5%BF%A0%E8%80%83%E4%B8%AD%E8%B7%AF_visitors_queue.jpg"
+  },
+  {
+    "file": "images/culture/transport-etiquette.webp",
+    "subject": "culture-transport-etiquette",
+    "title": "New priority seat sign of Taipei Metro (3466).jpg",
+    "author": "Sinsyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New_priority_seat_sign_of_Taipei_Metro_%283466%29.jpg"
+  },
+  {
+    "file": "images/culture/waste.webp",
+    "subject": "culture-waste",
+    "title": "DEPTC BKR-1202 KEU-5759, Kinpo Building and Shin Kong Songshan Financial Building (54430463955).jpg",
+    "author": "玄史生",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:DEPTC_BKR-1202_KEU-5759%2C_Kinpo_Building_and_Shin_Kong_Songshan_Financial_Building_%2854430463955%29.jpg"
+  },
+  {
+    "file": "images/culture/classroom.webp",
+    "subject": "culture-classroom",
+    "title": "NCCU uphill campus aerialphoto 20250208.jpg",
+    "author": "Yu tptw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NCCU_uphill_campus_aerialphoto_20250208.jpg"
+  },
+  {
+    "file": "images/culture/dining.webp",
+    "subject": "culture-dining",
+    "title": "HU's Restaurant 互餐廳 01 20250307.jpg",
+    "author": "阿道",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HU%27s_Restaurant_%E4%BA%92%E9%A4%90%E5%BB%B3_01_20250307.jpg"
+  },
+  {
+    "file": "images/culture/temples.webp",
+    "subject": "culture-temples",
+    "title": "Incense burner with orchids, Longshan Temple, Taipei, March 2026.jpg",
+    "author": "NevinThompson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Incense_burner_with_orchids%2C_Longshan_Temple%2C_Taipei%2C_March_2026.jpg"
+  },
+  {
+    "file": "images/culture/festivals.webp",
+    "subject": "culture-festivals",
+    "title": "202502 Night view of 2025 Taiwan Lantern Festival.jpg",
+    "author": "Junyu-K",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:202502_Night_view_of_2025_Taiwan_Lantern_Festival.jpg"
+  },
+  {
+    "file": "images/culture/belonging.webp",
+    "subject": "culture-belonging",
+    "title": "202503 由上方處俯瞰雞籠山步道與九份地區的風景(含爬山人群).jpg",
+    "author": "Junyu-K",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:202503_%E7%94%B1%E4%B8%8A%E6%96%B9%E8%99%95%E4%BF%AF%E7%9E%B0%E9%9B%9E%E7%B1%A0%E5%B1%B1%E6%AD%A5%E9%81%93%E8%88%87%E4%B9%9D%E4%BB%BD%E5%9C%B0%E5%8D%80%E7%9A%84%E9%A2%A8%E6%99%AF%28%E5%90%AB%E7%88%AC%E5%B1%B1%E4%BA%BA%E7%BE%A4%29.jpg"
+  },
+  {
+    "file": "images/holidays/new-year.webp",
+    "subject": "holidays-new-year",
+    "title": "101煙火2025(gov).jpg",
+    "author": "Taipei City Government, Department of Information and Tourism (台北市政府觀光傳播局)",
+    "license": "Taipei City Government open information licence (attribution)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:GWOIA",
+    "source": "https://commons.wikimedia.org/wiki/File:101%E7%85%99%E7%81%AB2025%28gov%29.jpg"
+  },
+  {
+    "file": "images/holidays/lunar-new-year.webp",
+    "subject": "holidays-lunar-new-year",
+    "title": "Spring Festival 2025 Lantern, Taichung (5).jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spring_Festival_2025_Lantern%2C_Taichung_%285%29.jpg"
+  },
+  {
+    "file": "images/holidays/lantern-festival.webp",
+    "subject": "holidays-lantern-festival",
+    "title": "2025台灣燈會主燈-無限樂園.jpg",
+    "author": "ㄚ文",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2025%E5%8F%B0%E7%81%A3%E7%87%88%E6%9C%83%E4%B8%BB%E7%87%88-%E7%84%A1%E9%99%90%E6%A8%82%E5%9C%92.jpg"
+  },
+  {
+    "file": "images/holidays/peace-memorial-day.webp",
+    "subject": "holidays-peace-memorial-day",
+    "title": "228 Peace Memorial Park-20250228.jpg",
+    "author": "Allervous",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:228_Peace_Memorial_Park-20250228.jpg"
+  },
+  {
+    "file": "images/holidays/childrens-day-tomb-sweeping.webp",
+    "subject": "holidays-childrens-day-tomb-sweeping",
+    "title": "陽明山第一公墓墓區 20250326.jpg",
+    "author": "阿道",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%99%BD%E6%98%8E%E5%B1%B1%E7%AC%AC%E4%B8%80%E5%85%AC%E5%A2%93%E5%A2%93%E5%8D%80_20250326.jpg"
+  },
+  {
+    "file": "images/holidays/labour-day.webp",
+    "subject": "holidays-labour-day",
+    "title": "2017年勞工「要保障、反剝削」大遊行 P1240593.jpg",
+    "author": "KOKUYO",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017%E5%B9%B4%E5%8B%9E%E5%B7%A5%E3%80%8C%E8%A6%81%E4%BF%9D%E9%9A%9C%E3%80%81%E5%8F%8D%E5%89%9D%E5%89%8A%E3%80%8D%E5%A4%A7%E9%81%8A%E8%A1%8C_P1240593.jpg"
+  },
+  {
+    "file": "images/holidays/dragon-boat.webp",
+    "subject": "holidays-dragon-boat",
+    "title": "Small Dragon Boat Racing in afternoon 20170530a.jpg",
+    "author": "玄史生",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Dragon_Boat_Racing_in_afternoon_20170530a.jpg"
+  },
+  {
+    "file": "images/holidays/ghost-month.webp",
+    "subject": "holidays-ghost-month",
+    "title": "2025.09.05 2025乙巳鷄籠中元祭活動 12.jpg",
+    "author": "KOKUYO",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2025.09.05_2025%E4%B9%99%E5%B7%B3%E9%B7%84%E7%B1%A0%E4%B8%AD%E5%85%83%E7%A5%AD%E6%B4%BB%E5%8B%95_12.jpg"
+  },
+  {
+    "file": "images/holidays/mid-autumn.webp",
+    "subject": "holidays-mid-autumn",
+    "title": "Packaged Mooncake from Taiwan, Aug 2024.jpg",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Packaged_Mooncake_from_Taiwan%2C_Aug_2024.jpg"
+  },
+  {
+    "file": "images/holidays/teachers-day.webp",
+    "subject": "holidays-teachers-day",
+    "title": "台北孔子廟大成殿 20250911.jpg",
+    "author": "阿道",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%AD%94%E5%AD%90%E5%BB%9F%E5%A4%A7%E6%88%90%E6%AE%BF_20250911.jpg"
+  },
+  {
+    "file": "images/holidays/national-day.webp",
+    "subject": "holidays-national-day",
+    "title": "台北101國慶煙火2025「雙十圖樣」.jpg",
+    "author": "Sinsyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97101%E5%9C%8B%E6%85%B6%E7%85%99%E7%81%AB2025%E3%80%8C%E9%9B%99%E5%8D%81%E5%9C%96%E6%A8%A3%E3%80%8D.jpg"
+  },
+  {
+    "file": "images/holidays/retrocession-day.webp",
+    "subject": "holidays-retrocession-day",
+    "title": "Taipei Zhongshan Hall Management Office 20251005.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Zhongshan_Hall_Management_Office_20251005.jpg"
+  },
+  {
+    "file": "images/holidays/constitution-day.webp",
+    "subject": "holidays-constitution-day",
+    "title": "Judicial Yuan Building central 20230503.jpg",
+    "author": "Yu tptw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Judicial_Yuan_Building_central_20230503.jpg"
   },
 ]
 

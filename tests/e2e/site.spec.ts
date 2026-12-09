@@ -67,6 +67,11 @@ test('dish photos load under the sub-path', async ({ page }) => {
   await expectAllImagesLoaded(page, 27)
 })
 
+test('culture and holiday photos load under the sub-path', async ({ page }) => {
+  await page.goto('#/explore/culture')
+  await expectAllImagesLoaded(page, 23)
+})
+
 test('store photos load under the sub-path', async ({ page }) => {
   await page.goto('#/live/essentials')
   await expectAllImagesLoaded(page, 13)

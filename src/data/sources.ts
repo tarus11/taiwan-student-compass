@@ -48,4 +48,7 @@ export const SOURCES = {
   fengjiaNightMarket: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=5424', description: 'Fengjia Night Market: location and what it is known for.', verified: '2026-12-09' },
   tainanNightMarkets: { organisation: 'Tainan City Government — Travel Tainan', url: 'https://www.twtainan.net/en/statics/night-market/', description: 'Tainan night markets, including Garden Night Market, and the days each one opens.', verified: '2026-12-09' },
   liuheNightMarket: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002016&id=2245', description: 'Liuhe Tourist Night Market: location, stalls and nearest stations.', verified: '2026-12-09' },
+  // Festivals and public holidays (links confirmed to respond on 2026-12-09).
+  dgpaHolidays: { organisation: 'Directorate-General of Personnel Administration', url: 'https://www.dgpa.gov.tw/information?uid=30&pid=12982', description: 'Official government office calendar notice, quoting the holiday rules of the Act on Commemorative Days and Festivals (in Chinese).', verified: '2026-12-09' },
+  tourismFestivals: { organisation: 'Taiwan Tourism Administration', url: 'https://eng.taiwan.net.tw/m1.aspx?sNo=0002020', description: 'Traditional festivals in Taiwan and their customs.', verified: '2026-12-09' },
 } satisfies Record<string, SourceLink>
