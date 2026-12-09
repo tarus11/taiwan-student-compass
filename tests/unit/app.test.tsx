@@ -18,7 +18,7 @@ describe('routing', () => {
     ['/arrive', /^Arrive$/],
     ['/arrive/checklist', /Arrival Checklist/],
     ['/arrive/mandarin', /Mandarin Survival Kit/],
-    ['/live', /^Live$/],
+    ['/live', /^Living$/],
     ['/live/transport', /Getting Around Taiwan/],
     ['/live/food', /Taiwanese Food/],
     ['/live/essentials', /Everyday Essentials/],

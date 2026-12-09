@@ -9,7 +9,7 @@ import { asset } from '../utils/assets'
 
 const JOURNEY = [
   { step: '01', title: 'Arrive', text: 'A checklist for every stage from packing to your first month, plus the Mandarin you need on day one.', to: '/arrive' },
-  { step: '02', title: 'Live', text: 'Transport, food and the convenience-store services that make daily life in Taiwan easy.', to: '/live' },
+  { step: '02', title: 'Living', text: 'Transport, food and the convenience-store services that make daily life in Taiwan easy.', to: '/live' },
   { step: '03', title: 'Explore', text: 'Understand local customs and discover the island beyond campus.', to: '/explore' },
   { step: '04', title: 'Thrive', text: 'Track your progress, save what matters and pick up where you left off in My Compass.', to: '/my-compass' },
 ]

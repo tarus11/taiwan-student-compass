@@ -138,7 +138,7 @@ export default function Transport() {
 
   return (
     <>
-      <PageHeader eyebrow="Live" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Live', path: '/live' }, { label: info.title }]} image="images/mrt.webp" imageAlt="Passengers waiting on a Taipei Metro platform as a train arrives" />
+      <PageHeader eyebrow="Living" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Living', path: '/live' }, { label: info.title }]} image="images/mrt.webp" imageAlt="Passengers waiting on a Taipei Metro platform as a train arrives" />
 
       <div className="container-page space-y-16 py-10">
         {/* Journey recommender */}

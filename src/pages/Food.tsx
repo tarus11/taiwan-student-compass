@@ -112,7 +112,7 @@ export default function Food() {
 
   return (
     <>
-      <PageHeader eyebrow="Live" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Live', path: '/live' }, { label: info.title }]} image="images/night-market.webp" imageAlt="Crowds and food stalls at the entrance of Raohe Street Night Market, Taipei" />
+      <PageHeader eyebrow="Living" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Living', path: '/live' }, { label: info.title }]} image="images/night-market.webp" imageAlt="Crowds and food stalls at the entrance of Raohe Street Night Market, Taipei" />
 
       <div className="container-page space-y-16 py-10">
         <nav aria-label="On this page" className="flex flex-wrap gap-2">

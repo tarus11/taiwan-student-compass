@@ -16,7 +16,7 @@ A presentation script that shows evidence for each assessment criterion. Times a
 - Point out: independent student project, zero running cost, no accounts, no tracking.
 
 ### 1:00 – 2:00 · Information architecture — *Ease of Use, Interface & Visual Design*
-- Scroll the home page: journey (Arrive → Live → Explore → Thrive), eight module cards, featured tools, destinations.
+- Scroll the home page: journey (Arrive → Living → Explore → Thrive), eight module cards, featured tools, destinations.
 - Open the **Arrive** menu to show grouping; press **/** to open global search, type `easycard` and show grouped results (tasks, phrases, transport). Click a result — it scrolls to and highlights the item.
 
 ### 2:00 – 3:15 · Arrival Checklist — *Functional Completeness, Practicality*

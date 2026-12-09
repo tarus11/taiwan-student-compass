@@ -41,7 +41,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { label: 'Home', path: '/' },
   { label: 'Arrive', path: '/arrive', children: MODULES.filter((m) => m.group === 'arrive').map((m) => ({ label: m.title, path: m.path })) },
-  { label: 'Live', path: '/live', children: MODULES.filter((m) => m.group === 'live').map((m) => ({ label: m.title, path: m.path })) },
+  { label: 'Living', path: '/live', children: MODULES.filter((m) => m.group === 'live').map((m) => ({ label: m.title, path: m.path })) },
   { label: 'Explore', path: '/explore', children: MODULES.filter((m) => m.group === 'explore').map((m) => ({ label: m.title, path: m.path })) },
   { label: 'Digital Lifelines', path: '/digital-lifelines' },
   { label: 'My Compass', path: '/my-compass' },
@@ -49,7 +49,7 @@ export const NAV: NavItem[] = [
 
 export const GROUPS = {
   arrive: { title: 'Arrive', intro: 'Prepare, land and settle in with confidence.' },
-  live: { title: 'Live', intro: 'Get around, eat well and handle everyday errands.' },
+  live: { title: 'Living', intro: 'Get around, eat well and handle everyday errands.' },
   explore: { title: 'Explore', intro: 'Understand local culture and discover the island.' },
   digital: { title: 'Digital Lifelines', intro: 'The websites and apps that keep student life running.' },
 } as const

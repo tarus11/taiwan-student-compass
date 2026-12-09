@@ -45,7 +45,7 @@ export default function Essentials() {
 
   return (
     <>
-      <PageHeader eyebrow="Live" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Live', path: '/live' }, { label: info.title }]} image="images/convenience-store.webp" imageAlt="A neighbourhood 7-Eleven convenience store on a Taiwanese street" />
+      <PageHeader eyebrow="Living" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Living', path: '/live' }, { label: info.title }]} image="images/convenience-store.webp" imageAlt="A neighbourhood 7-Eleven convenience store on a Taiwanese street" />
 
       <div className="container-page space-y-16 py-10">
         <section aria-labelledby="finder-title">

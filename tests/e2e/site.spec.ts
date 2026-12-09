@@ -104,7 +104,7 @@ test('navigation works on this viewport', async ({ page, isMobile }) => {
     await page.getByRole('button', { name: 'Open menu' }).click()
     await page.locator('#mobile-nav').getByRole('link', { name: 'Digital Lifelines' }).click()
   } else {
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Live' }).click()
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Living' }).click()
     await page.getByRole('link', { name: 'Getting Around Taiwan' }).first().click()
     await expect(page.getByRole('heading', { level: 1, name: 'Getting Around Taiwan' })).toBeVisible()
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Digital Lifelines' }).click()
