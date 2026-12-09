@@ -21,18 +21,43 @@ export function pickMandarinVoice(voices: SpeechSynthesisVoice[]): SpeechSynthes
 
 export type SpeakResult = 'spoken' | 'unsupported' | 'no-voice'
 
-/** Speak Chinese text; `rate` 0.85 is the normal learner speed, lower is slower. */
-export function speakMandarin(text: string, rate = 0.85): SpeakResult {
-  if (!isSpeechSupported()) return 'unsupported'
+function speakWith(voices: SpeechSynthesisVoice[], text: string, rate: number): boolean {
   const synth = window.speechSynthesis
-  const voice = pickMandarinVoice(synth.getVoices())
+  const voice = pickMandarinVoice(voices)
   const utterance = new window.SpeechSynthesisUtterance(text)
   utterance.lang = voice?.lang ?? 'zh-TW'
   if (voice) utterance.voice = voice
   utterance.rate = rate
   synth.cancel()
   synth.speak(utterance)
-  // Voices load asynchronously in some browsers; when none is listed yet we
-  // still try with lang=zh-TW but report that a Mandarin voice was not found.
-  return voice ? 'spoken' : 'no-voice'
+  return !!voice
 }
+
+/**
+ * Speak Chinese text; `rate` 0.85 is the normal learner speed, lower is slower.
+ * Some browsers (Chrome, Edge) load their voice list a moment after the page
+ * opens. If it is still empty, wait briefly for it so the first tap uses a
+ * Mandarin voice instead of the default (often English) one.
+ */
+export function speakMandarin(text: string, rate = 0.85): SpeakResult {
+  if (!isSpeechSupported()) return 'unsupported'
+  const synth = window.speechSynthesis
+  const voices = synth.getVoices()
+  if (voices.length === 0 && typeof synth.addEventListener === 'function') {
+    let done = false
+    const go = () => {
+      if (done) return
+      done = true
+      synth.removeEventListener('voiceschanged', go)
+      speakWith(synth.getVoices(), text, rate)
+    }
+    synth.addEventListener('voiceschanged', go)
+    window.setTimeout(go, 800)
+    return 'spoken'
+  }
+  // When no Mandarin voice is listed we still try with lang=zh-TW but report it.
+  return speakWith(voices, text, rate) ? 'spoken' : 'no-voice'
+}
+
+/** Ask the browser to start loading its voices early, so the first tap is ready. */
+if (isSpeechSupported()) window.speechSynthesis.getVoices()

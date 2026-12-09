@@ -18,6 +18,7 @@
     "contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
+    "hanzi-writer": "^3.7.3",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

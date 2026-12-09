@@ -45,8 +45,8 @@ export function Footer() {
         </nav>
       </div>
       <div className="border-t border-white/10">
-        <p className="container-page py-4 text-xs text-lime/80">
-          Taiwan Student Compass · Final project, MA Digital Learning and Education, National Taiwan University of Science and Technology. Photographs from Wikimedia Commons under their stated licences.
+        <p className="container-page py-4 text-center text-xs text-lime/80">
+          © 2026 t4ru5 · Taiwan Student Compass. Code released under the MIT Licence. Photos from Wikimedia Commons are used under their respective licences.
         </p>
       </div>
     </footer>

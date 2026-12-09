@@ -2,14 +2,17 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ARRIVAL_TASKS } from '../../src/data/arrival'
+import { CHARACTER_GROUPS, CHARACTERS } from '../../src/data/characters'
 import { CULTURE_SCENARIOS, CULTURE_TOPICS, HOLIDAYS } from '../../src/data/culture'
 import { DESTINATIONS } from '../../src/data/destinations'
 import { SERVICE_GUIDES, STORES } from '../../src/data/essentials'
 import { DIETARY_OPTIONS, FOODS } from '../../src/data/food'
 import { IMAGE_CREDITS } from '../../src/data/imageCredits'
+import { DATE_TIME_LINES, DATE_TIPS, NUMBER_TIPS, NUMBER_WORDS, WEEKDAYS } from '../../src/data/numbers'
 import { ICE_LEVELS, NIGHT_MARKET_TIPS, NIGHT_MARKETS, ORDERING_PHRASES, SUGAR_LEVELS } from '../../src/data/nightMarkets'
 import { PHRASES } from '../../src/data/phrases'
 import { RESOURCES } from '../../src/data/resources'
+import { CHARACTER_RULES, PINYIN_RULES, STROKE_RULES, TONE_CHANGES, TONES } from '../../src/data/rules'
 import { PAYMENT_METHODS, TRANSPORT_GUIDES } from '../../src/data/transport'
 
 const unique = (ids: string[]) => new Set(ids).size === ids.length
@@ -134,5 +137,59 @@ describe('content integrity', () => {
       for (const src of m.sources) expect(src.verified, src.url).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(m.image, m.id).toMatch(/\.webp$/)
     }
+  })
+})
+
+describe('character index and numbers', () => {
+  const kebab = /^[a-z0-9]+(-[a-z0-9]+)*$/
+  const toneMark = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/
+
+  it('has unique single characters with complete, consistent entries', () => {
+    expect(CHARACTERS.length).toBeGreaterThanOrEqual(60)
+    expect(new Set(CHARACTERS.map((c) => c.id)).size).toBe(CHARACTERS.length)
+    expect(new Set(CHARACTERS.map((c) => c.char)).size).toBe(CHARACTERS.length)
+    const groups = CHARACTER_GROUPS.map((g) => g.id)
+    for (const c of CHARACTERS) {
+      expect(c.id).toMatch(kebab)
+      expect([...c.char]).toHaveLength(1)
+      expect(c.pinyin).toMatch(toneMark)
+      expect(c.where.length).toBeGreaterThan(0)
+      expect(c.where.length).toBeLessThanOrEqual(20)
+      expect(groups).toContain(c.group)
+      expect(c.word).toContain(c.char)
+      expect(c.meaning && c.wordPinyin && c.wordEnglish).toBeTruthy()
+    }
+  })
+
+  it('has local stroke-order data for every character', () => {
+    for (const c of CHARACTERS) {
+      expect(existsSync(resolve('public/strokes', `${c.char.codePointAt(0)!.toString(16)}.json`)), c.char).toBe(true)
+    }
+    expect(existsSync(resolve('public/strokes/ARPHICPL.TXT'))).toBe(true)
+  })
+
+  it('has complete number content', () => {
+    expect(NUMBER_WORDS.map((n) => n.chinese).join('')).toBe('零一二三四五六七八九十百千萬')
+    for (const l of [...NUMBER_WORDS, ...NUMBER_TIPS.map((t) => t.example), ...DATE_TIME_LINES]) {
+      expect(l.chinese && l.pinyin && l.english).toBeTruthy()
+    }
+    expect(WEEKDAYS.map((w) => w.chinese)).toEqual(['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期天'])
+    for (const w of WEEKDAYS) expect(w.alt && w.altPinyin).toBeTruthy()
+    expect(DATE_TIPS.length).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('Mandarin rules', () => {
+  it('covers the four tones plus the neutral tone, each with an example', () => {
+    expect(TONES.map((t) => t.example.pinyin)).toEqual(['mā', 'má', 'mǎ', 'mà', 'ma'])
+  })
+  it('has unique ids and complete examples', () => {
+    const all = [...TONE_CHANGES, ...PINYIN_RULES, ...CHARACTER_RULES, ...STROKE_RULES]
+    expect(new Set(all.map((r) => r.id)).size).toBe(all.length)
+    for (const r of all) {
+      expect(r.title && r.text).toBeTruthy()
+      for (const e of r.examples ?? []) expect(e.chinese && e.pinyin && e.english).toBeTruthy()
+    }
+    for (const r of TONE_CHANGES) for (const e of r.examples ?? []) expect(e.pinyin).toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔù]|e$/)
   })
 })

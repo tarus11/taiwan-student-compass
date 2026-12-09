@@ -58,6 +58,22 @@ export interface Phrase {
   context: string
 }
 
+export type CharacterGroup = 'greetings' | 'signs' | 'places' | 'directions' | 'food' | 'money' | 'convenience' | 'everyday'
+
+/** One entry in the character index: a single character and an everyday word that uses it. */
+export interface HanziEntry {
+  id: string
+  char: string
+  pinyin: string
+  meaning: string
+  /** Short label: where the character is usually seen, e.g. “Doors” or “Price tags”. */
+  where: string
+  group: CharacterGroup
+  word: string
+  wordPinyin: string
+  wordEnglish: string
+}
+
 export type TransportId = 'easycard' | 'mrt' | 'bus' | 'youbike' | 'tra' | 'hsr' | 'airport-mrt' | 'taxi'
 
 export interface TransportGuide {

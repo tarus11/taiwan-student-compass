@@ -1,8 +1,10 @@
 import type {
+  CharacterGroup,
   Destination,
   DietaryNote,
   DigitalResource,
   FoodProfile,
+  HanziEntry,
   Ingredient,
   Interest,
   MealType,
@@ -76,4 +78,8 @@ export function filterResources(resources: DigitalResource[], query: string, cat
     (r) =>
       anyOf(categories, r.category) && (!bookmarkedOnly || bookmarks.includes(r.id)) && matchesQuery(query, [r.name, r.description, r.whyUseful, r.category]),
   )
+}
+
+export function filterCharacters(entries: HanziEntry[], query: string, groups: CharacterGroup[]): HanziEntry[] {
+  return entries.filter((e) => anyOf(groups, e.group) && matchesQuery(query, [e.char, e.pinyin, e.meaning, e.where, e.word, e.wordPinyin, e.wordEnglish]))
 }

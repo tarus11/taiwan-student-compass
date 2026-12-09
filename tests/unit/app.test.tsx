@@ -400,3 +400,58 @@ describe('transport guide photos', () => {
     expect(screen.getByRole('table', { name: /YouBike, city buses and taxis/ })).toBeInTheDocument()
   })
 })
+
+describe('Mandarin characters and numbers', () => {
+  it('shows the character index with context labels and the stroke-order dialog', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin')
+    await user.click(await screen.findByRole('button', { name: /Characters/ }))
+    const list = screen.getByRole('list', { name: 'Character index' })
+    expect(within(list).getAllByRole('listitem').length).toBeGreaterThanOrEqual(60)
+    await user.type(screen.getByRole('searchbox', { name: 'Search characters' }), 'exit')
+    const card = document.getElementById('item-char-exit')!
+    expect(within(card).getByText('Exits')).toBeInTheDocument()
+    await user.click(within(card).getByRole('button', { name: /Strokes: how to write 出/ }))
+    expect(await screen.findByRole('dialog', { name: /Stroke order: 出/ })).toBeInTheDocument()
+  })
+
+  it('converts numbers and checks practice answers', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin?mode=numbers')
+    const input = await screen.findByLabelText(/Type a number from 0 to 99,999/)
+    await user.clear(input)
+    await user.type(input, '15000')
+    const converter = input.closest('.panel') as HTMLElement
+    expect(within(converter).getByText('一萬五千')).toBeInTheDocument()
+    expect(within(converter).getByText('yīwàn wǔqiān')).toBeInTheDocument()
+
+    const shown = screen.getByTestId('practice-number').textContent!
+    await user.type(screen.getByLabelText('The number in digits'), '0')
+    await user.click(screen.getByRole('button', { name: 'Check' }))
+    expect(screen.getByText(/Not quite: it was/)).toBeInTheDocument()
+    expect(screen.getAllByText(shown).length).toBeGreaterThan(0)
+    expect(screen.getByText('Score this session: 0 of 1')).toBeInTheDocument()
+
+    expect(within(screen.getByRole('list', { name: 'Months' })).getAllByRole('listitem')).toHaveLength(12)
+    expect(within(screen.getByRole('list', { name: 'Days of the week' })).getAllByRole('listitem')).toHaveLength(7)
+    await user.selectOptions(screen.getByLabelText('Year'), String(new Date().getFullYear()))
+    await user.selectOptions(screen.getByLabelText('Month', { exact: true }), '2')
+    const feb = new Date(new Date().getFullYear(), 2, 0).getDate()
+    expect(screen.getAllByRole('button', { name: /^\d+: .+號, / })).toHaveLength(feb)
+    await user.click(screen.getByRole('button', { name: /^9: 九號, / }))
+    expect(screen.getByText(/2月9日（星期/)).toBeInTheDocument()
+  })
+})
+
+describe('Mandarin rules tab', () => {
+  it('explains tones, tone changes, Pinyin and characters', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin')
+    await user.click(await screen.findByRole('button', { name: /Rules/ }))
+    expect(within(screen.getByRole('list', { name: 'Tones' })).getAllByRole('listitem')).toHaveLength(5)
+    for (const name of ['Tones that change in speech', 'Reading Pinyin', 'How Chinese characters work', 'Stroke order basics']) {
+      expect(screen.getByRole('heading', { level: 2, name: new RegExp(name) })).toBeInTheDocument()
+    }
+    expect(screen.getByText('ní hǎo')).toBeInTheDocument()
+  })
+})

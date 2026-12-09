@@ -1,11 +1,14 @@
-import { Heart, Layers, List, VolumeX } from 'lucide-react'
+import { Hash, Heart, Layers, List, Scale, Type, VolumeX } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Notice } from '../components/common/Notice'
 import { PageHeader } from '../components/common/PageHeader'
 import { ProgressBar } from '../components/common/ProgressBar'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../components/common/Toolbar'
+import { CharacterIndex } from '../components/interactive/CharacterIndex'
 import { Flashcards } from '../components/interactive/Flashcards'
+import { NumbersGuide } from '../components/interactive/NumbersGuide'
+import { RulesGuide } from '../components/interactive/RulesGuide'
 import { PhraseActions } from '../components/interactive/PhraseActions'
 import { ShowCard } from '../components/interactive/ShowCard'
 import { moduleById } from '../data/modules'
@@ -17,11 +20,22 @@ import { percent } from '../utils/progress'
 import { isSpeechSupported } from '../utils/speech'
 import { filterPhrases } from '../utils/filters'
 
+type Mode = 'list' | 'cards' | 'chars' | 'numbers' | 'rules'
+
+const MODES: { id: Mode; label: string; icon: typeof List }[] = [
+  { id: 'list', label: 'Phrasebook', icon: List },
+  { id: 'cards', label: 'Flashcards', icon: Layers },
+  { id: 'chars', label: 'Characters', icon: Type },
+  { id: 'numbers', label: 'Numbers', icon: Hash },
+  { id: 'rules', label: 'Rules', icon: Scale },
+]
+
 export default function Mandarin() {
   const info = moduleById('mandarin')
   const { state } = useProgress()
   const [params, setParams] = useSearchParams()
-  const mode = params.get('mode') === 'cards' ? 'cards' : 'list'
+  const modeParam = params.get('mode')
+  const mode: Mode = MODES.some((m) => m.id === modeParam) ? (modeParam as Mode) : 'list'
   const [query, setQuery] = useState('')
   const [categories, setCategories] = useState<PhraseCategory[]>([])
   const [favouritesOnly, setFavouritesOnly] = useState(params.get('saved') === '1')
@@ -34,15 +48,12 @@ export default function Mandarin() {
     setFavouritesOnly(false)
   })
 
-  const filtered = useMemo(
-    () => filterPhrases(PHRASES, query, categories, favouritesOnly, state.phraseFavourites),
-    [query, categories, favouritesOnly, state.phraseFavourites],
-  )
+  const filtered = useMemo(() => filterPhrases(PHRASES, query, categories, favouritesOnly, state.phraseFavourites), [query, categories, favouritesOnly, state.phraseFavourites])
   const learned = state.phraseLearned.length
 
-  const setMode = (m: 'list' | 'cards') => {
+  const setMode = (m: Mode) => {
     const next = new URLSearchParams(params)
-    if (m === 'cards') next.set('mode', 'cards')
+    if (m !== 'list') next.set('mode', m)
     else next.delete('mode')
     next.delete('focus')
     setParams(next, { replace: true })
@@ -55,7 +66,14 @@ export default function Mandarin() {
 
   return (
     <>
-      <PageHeader eyebrow="Arrive" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Arrive', path: '/arrive' }, { label: info.title }]} image="images/night-market.webp" imageAlt="The illuminated entrance gate of Raohe Street Night Market in Taipei">
+      <PageHeader
+        eyebrow="Arrive"
+        title={info.title}
+        subtitle={info.subtitle}
+        crumbs={[{ label: 'Home', path: '/' }, { label: 'Arrive', path: '/arrive' }, { label: info.title }]}
+        image="images/night-market.webp"
+        imageAlt="The illuminated entrance gate of Raohe Street Night Market in Taipei"
+      >
         <div className="max-w-md">
           <ProgressBar value={percent(learned, PHRASES.length)} label="Phrases learned" detail={`${learned} of ${PHRASES.length}`} />
         </div>
@@ -63,13 +81,12 @@ export default function Mandarin() {
 
       <div className="container-page py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label="View mode" className="inline-flex rounded-lg border border-line bg-paper p-1">
-            <button type="button" aria-pressed={mode === 'list'} onClick={() => setMode('list')} className={`btn ${mode === 'list' ? 'bg-forest text-ivory' : 'text-jade'}`}>
-              <List className="h-4 w-4" aria-hidden="true" /> Phrasebook
-            </button>
-            <button type="button" aria-pressed={mode === 'cards'} onClick={() => setMode('cards')} className={`btn ${mode === 'cards' ? 'bg-forest text-ivory' : 'text-jade'}`}>
-              <Layers className="h-4 w-4" aria-hidden="true" /> Flashcards
-            </button>
+          <div role="group" aria-label="View mode" className="inline-flex flex-wrap rounded-lg border border-line bg-paper p-1">
+            {MODES.map((m) => (
+              <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => setMode(m.id)} className={`btn ${mode === m.id ? 'bg-forest text-ivory' : 'text-jade'}`}>
+                <m.icon className="h-4 w-4" aria-hidden="true" /> {m.label}
+              </button>
+            ))}
           </div>
           <p className="text-sm text-muted">
             <Heart className="mr-1 inline h-4 w-4 text-terracotta-ink" aria-hidden="true" />
@@ -87,54 +104,71 @@ export default function Mandarin() {
           </div>
         )}
 
-        <div className="mb-6 space-y-4">
-          <SearchField value={query} onChange={setQuery} label="Search phrases" placeholder="Search in English, 中文 or Pinyin (tone marks optional)" />
-          <ChipGroup
-            label="Category"
-            options={PHRASE_CATEGORIES}
-            selected={categories}
-            onToggle={(id) => setCategories((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))}
-            allLabel="All"
-            onAll={() => setCategories([])}
-          />
-          <button type="button" className="chip" aria-pressed={favouritesOnly} onClick={() => setFavouritesOnly((f) => !f)}>
-            <Heart className="h-4 w-4" aria-hidden="true" /> Saved phrases only
-          </button>
-          <ResultCount shown={filtered.length} total={PHRASES.length} noun="phrases" onClear={clear} />
-        </div>
-
-        {mode === 'cards' ? (
-          <Flashcards phrases={filtered} speechOk={speechOk} onEnlarge={setEnlarged} />
-        ) : filtered.length === 0 ? (
-          <EmptyState icon={<Heart className="h-6 w-6" aria-hidden="true" />} title={favouritesOnly && state.phraseFavourites.length === 0 ? 'No saved phrases yet' : 'No phrases found'}>
-            {favouritesOnly && state.phraseFavourites.length === 0 ? 'Tap the heart on any phrase to save it here.' : 'Try another word, or clear the filters.'}
-          </EmptyState>
+        {mode === 'chars' ? (
+          <CharacterIndex speechOk={speechOk} />
+        ) : mode === 'numbers' ? (
+          <NumbersGuide speechOk={speechOk} />
+        ) : mode === 'rules' ? (
+          <RulesGuide speechOk={speechOk} />
         ) : (
-          <ul className="grid gap-4 md:grid-cols-2">
-            {filtered.map((p) => (
-              <li key={p.id} id={`item-${p.id}`} className="panel flex flex-col p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sage-ink">{PHRASE_CATEGORIES.find((c) => c.id === p.category)?.label}</p>
-                <p className="mt-1 font-medium text-charcoal">{p.english}</p>
-                <p lang="zh-Hant" className="zh mt-2 text-3xl font-semibold text-jade">
-                  {p.chinese}
-                </p>
-                <p className="mt-1 font-medium text-terracotta-ink">{p.pinyin}</p>
-                <p className="mt-2 flex-1 text-sm text-muted">{p.context}</p>
-                <div className="mt-3 border-t border-line pt-2">
-                  <PhraseActions phrase={p} speechOk={speechOk} onEnlarge={() => setEnlarged(p)} />
-                </div>
-              </li>
-            ))}
-          </ul>
+          <>
+            <div className="mb-6 space-y-4">
+              <SearchField value={query} onChange={setQuery} label="Search phrases" placeholder="Search in English, 中文 or Pinyin (tone marks optional)" />
+              <ChipGroup
+                label="Category"
+                options={PHRASE_CATEGORIES}
+                selected={categories}
+                onToggle={(id) => setCategories((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))}
+                allLabel="All"
+                onAll={() => setCategories([])}
+              />
+              <button type="button" className="chip" aria-pressed={favouritesOnly} onClick={() => setFavouritesOnly((f) => !f)}>
+                <Heart className="h-4 w-4" aria-hidden="true" /> Saved phrases only
+              </button>
+              <ResultCount shown={filtered.length} total={PHRASES.length} noun="phrases" onClear={clear} />
+            </div>
+
+            {mode === 'cards' ? (
+              <Flashcards phrases={filtered} speechOk={speechOk} onEnlarge={setEnlarged} />
+            ) : filtered.length === 0 ? (
+              <EmptyState icon={<Heart className="h-6 w-6" aria-hidden="true" />} title={favouritesOnly && state.phraseFavourites.length === 0 ? 'No saved phrases yet' : 'No phrases found'}>
+                {favouritesOnly && state.phraseFavourites.length === 0 ? 'Tap the heart on any phrase to save it here.' : 'Try another word, or clear the filters.'}
+              </EmptyState>
+            ) : (
+              <ul className="grid gap-4 md:grid-cols-2">
+                {filtered.map((p) => (
+                  <li key={p.id} id={`item-${p.id}`} className="panel flex flex-col p-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-sage-ink">{PHRASE_CATEGORIES.find((c) => c.id === p.category)?.label}</p>
+                    <p className="mt-1 font-medium text-charcoal">{p.english}</p>
+                    <p lang="zh-Hant" className="zh mt-2 text-3xl font-semibold text-jade">
+                      {p.chinese}
+                    </p>
+                    <p className="mt-1 font-medium text-terracotta-ink">{p.pinyin}</p>
+                    <p className="mt-2 flex-1 text-sm text-muted">{p.context}</p>
+                    <div className="mt-3 border-t border-line pt-2">
+                      <PhraseActions phrase={p} speechOk={speechOk} onEnlarge={() => setEnlarged(p)} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
 
         <p className="mt-10 text-xs text-muted">
-          Phrases use Taiwanese Mandarin vocabulary and Traditional Chinese characters. Pinyin shows dictionary tones; in speech, some tones change (for example 不 before a fourth tone is
-          pronounced bú).
+          Phrases use Taiwanese Mandarin vocabulary and Traditional Chinese characters. Pinyin shows dictionary tones; in speech, some tones change (for example 不 before a fourth tone is pronounced
+          bú).
         </p>
       </div>
 
-      <ShowCard open={!!enlarged} onClose={() => setEnlarged(null)} title={enlarged?.english ?? ''} chinese={enlarged?.chinese ?? ''} pinyin={enlarged?.pinyin ?? ''} english={enlarged?.english ?? ''} />
+      <ShowCard
+        open={!!enlarged}
+        onClose={() => setEnlarged(null)}
+        title={enlarged?.english ?? ''}
+        chinese={enlarged?.chinese ?? ''}
+        pinyin={enlarged?.pinyin ?? ''}
+        english={enlarged?.english ?? ''}
+      />
     </>
   )
 }

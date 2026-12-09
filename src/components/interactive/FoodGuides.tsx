@@ -1,44 +1,17 @@
-import { Coffee, MapPin, MessageCircle, Shuffle, Snowflake, TrainFront, Users, UtensilsCrossed, Volume2 } from 'lucide-react'
+import { Coffee, MapPin, MessageCircle, Shuffle, Snowflake, TrainFront, Users, UtensilsCrossed } from 'lucide-react'
 import { ICE_LEVELS, NIGHT_MARKET_TIPS, NIGHT_MARKETS, ORDERING_PHRASES, ORDERING_TIPS, SUGAR_LEVELS } from '../../data/nightMarkets'
-import { useAnnounce } from '../../hooks/Announcer'
 import type { MandarinLine, NightMarketTip } from '../../types/content'
-import { speakMandarin } from '../../utils/speech'
 import { Photo } from '../common/Photo'
+import { LineText, ListenButton as Listen } from './MandarinText'
 import { SourceList } from '../common/SourceList'
+
+function ListenButton({ line, speechOk }: { line: MandarinLine; speechOk: boolean }) {
+  return <Listen text={line.chinese} label={`Listen: “${line.english}”`} speechOk={speechOk} />
+}
 
 const TIP_KINDS: Record<NightMarketTip['kind'], { label: string; icon: typeof Users; cls: string }> = {
   common: { label: 'Common practice', icon: Users, cls: 'bg-tint text-jade' },
   context: { label: 'Depends on context', icon: Shuffle, cls: 'bg-blush text-terracotta-ink' },
-}
-
-function ListenButton({ line, speechOk }: { line: MandarinLine; speechOk: boolean }) {
-  const announce = useAnnounce()
-  if (!speechOk) return null
-  return (
-    <button
-      type="button"
-      className="icon-btn shrink-0"
-      aria-label={`Listen: “${line.english}”`}
-      onClick={() => {
-        if (speakMandarin(line.chinese) === 'no-voice') announce('No Mandarin voice found on this device; use the Pinyin as a guide.')
-      }}
-    >
-      <Volume2 className="h-5 w-5" aria-hidden="true" />
-    </button>
-  )
-}
-
-/** Chinese (green), Pinyin (orange) and English (dark), the same colour coding as the phrasebook. */
-function LineText({ line, size = 'text-xl' }: { line: MandarinLine; size?: string }) {
-  return (
-    <div className="min-w-0">
-      <p lang="zh-Hant" className={`zh font-semibold text-jade ${size}`}>
-        {line.chinese}
-      </p>
-      <p className="font-medium text-terracotta-ink">{line.pinyin}</p>
-      <p className="text-charcoal">{line.english}</p>
-    </div>
-  )
 }
 
 function LevelList({ title, icon: Icon, lines, speechOk }: { title: string; icon: typeof Coffee; lines: MandarinLine[]; speechOk: boolean }) {
@@ -63,7 +36,9 @@ export function OrderingBasics({ speechOk }: { speechOk: boolean }) {
   return (
     <section id="ordering" aria-labelledby="ordering-title" className="scroll-mt-24">
       <p className="eyebrow">Ordering basics</p>
-      <h2 id="ordering-title" className="mt-1 text-3xl">A few words that work everywhere</h2>
+      <h2 id="ordering-title" className="mt-1 text-3xl">
+        A few words that work everywhere
+      </h2>
       <p className="mt-2 max-w-2xl leading-relaxed text-charcoal">
         Many restaurants have English menus or QR-code menus, and translation apps read printed menus well. Breakfast shops, stalls and drink stands are where these phrases help most.
       </p>
@@ -101,9 +76,12 @@ export function NightMarketsSection({ onStreetFood }: { onStreetFood: () => void
   return (
     <section id="night-markets" aria-labelledby="markets-title" className="scroll-mt-24">
       <p className="eyebrow">Night markets & street food</p>
-      <h2 id="markets-title" className="mt-1 text-3xl">How night markets work</h2>
+      <h2 id="markets-title" className="mt-1 text-3xl">
+        How night markets work
+      </h2>
       <p className="mt-2 max-w-2xl leading-relaxed text-charcoal">
-        Night markets are streets of food stalls and small shops, and one of the cheapest ways to try Taiwanese snacks. Each tip is labelled so you can tell common practice from things that depend on the market or the stall.
+        Night markets are streets of food stalls and small shops, and one of the cheapest ways to try Taiwanese snacks. Each tip is labelled so you can tell common practice from things that depend on
+        the market or the stall.
       </p>
 
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
@@ -133,7 +111,9 @@ export function NightMarketsSection({ onStreetFood }: { onStreetFood: () => void
       </div>
 
       <h3 className="mt-10 text-2xl">Well-known night markets</h3>
-      <p className="mt-2 max-w-2xl leading-relaxed text-charcoal">A few of the best-known markets, with facts from official tourism pages. Opening times change, so check the linked page before you go.</p>
+      <p className="mt-2 max-w-2xl leading-relaxed text-charcoal">
+        A few of the best-known markets, with facts from official tourism pages. Opening times change, so check the linked page before you go.
+      </p>
       <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {NIGHT_MARKETS.map((m) => (
           <li key={m.id} id={`item-${m.id}`} tabIndex={-1} className="panel flex flex-col overflow-hidden">

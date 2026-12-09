@@ -63,7 +63,7 @@ export default function About() {
             <h2 id="credits-title" className="text-3xl">Image credits</h2>
             <p className="mt-3 text-sm text-muted">
               Photographs come from Wikimedia Commons and are used under the licences shown. They were resized and converted to WebP. Illustrations, icons and the compass logo are original
-              or from Lucide (ISC licence).
+              or from Lucide (ISC licence). Stroke-order animations use Hanzi Writer (MIT licence) with stroke data from Make Me a Hanzi (Arphic Public License).
             </p>
             <ul className="mt-4 divide-y divide-line rounded-lg border border-line bg-paper text-sm">
               {IMAGE_CREDITS.map((c) => (

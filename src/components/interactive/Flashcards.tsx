@@ -100,6 +100,11 @@ export function Flashcards({ phrases, speechOk, onEnlarge }: { phrases: Phrase[]
         <button type="button" className="btn-secondary" onClick={() => flip(!flipped)}>
           <RotateCw className="h-4 w-4" aria-hidden="true" /> {flipped ? 'Show English' : 'Reveal'}
         </button>
+        {speechOk && !flipped && (
+          <button type="button" className="btn-secondary" onClick={() => listen()} aria-label={`Hear it in Mandarin before revealing: “${card.english}”`}>
+            <Volume2 className="h-4 w-4" aria-hidden="true" /> Hear it
+          </button>
+        )}
         <button type="button" className="btn-secondary" onClick={() => go(nextIndex(index, order.length))} aria-label="Next card">
           Next <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ARRIVAL_TASKS } from '../../src/data/arrival'
 import { CULTURE_SCENARIOS } from '../../src/data/culture'
 import { buildDietaryCard } from '../../src/data/food'
@@ -103,5 +103,36 @@ describe('speech synthesis fallback', () => {
     expect(pickMandarinVoice([v('en-US'), v('zh-CN'), v('zh-TW')])?.lang).toBe('zh-TW')
     expect(pickMandarinVoice([v('en-US'), v('zh-CN')])?.lang).toBe('zh-CN')
     expect(pickMandarinVoice([v('en-US')])).toBeNull()
+  })
+  it('waits for voices that load late, then speaks with the Mandarin voice', () => {
+    vi.useFakeTimers()
+    const spoken: SpeechSynthesisUtterance[] = []
+    let voices: SpeechSynthesisVoice[] = []
+    const listeners: (() => void)[] = []
+    const w = window as unknown as Record<string, unknown>
+    w.SpeechSynthesisUtterance = function (this: { text: string }, t: string) {
+      this.text = t
+    }
+    w.speechSynthesis = {
+      getVoices: () => voices,
+      cancel: () => {},
+      speak: (u: SpeechSynthesisUtterance) => spoken.push(u),
+      addEventListener: (_: string, f: () => void) => listeners.push(f),
+      removeEventListener: () => {},
+    }
+    try {
+      expect(speakMandarin('你好')).toBe('spoken')
+      expect(spoken).toHaveLength(0)
+      voices = [{ lang: 'en-US', name: 'en' } as SpeechSynthesisVoice, { lang: 'zh-TW', name: 'zh' } as SpeechSynthesisVoice]
+      listeners.forEach((f) => f())
+      expect(spoken).toHaveLength(1)
+      expect(spoken[0].voice?.lang).toBe('zh-TW')
+      vi.runAllTimers()
+      expect(spoken).toHaveLength(1)
+    } finally {
+      delete w.speechSynthesis
+      delete w.SpeechSynthesisUtterance
+      vi.useRealTimers()
+    }
   })
 })
