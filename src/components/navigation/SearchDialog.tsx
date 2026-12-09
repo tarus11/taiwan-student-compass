@@ -1,7 +1,7 @@
 import { ArrowRight, SearchX } from 'lucide-react'
 import { useMemo, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { groupResults, searchSite } from '../../utils/search'
+import { groupResults, isSearchable, searchSite } from '../../utils/search'
 import { Modal } from '../common/Modal'
 import { SearchField } from '../common/Toolbar'
 
@@ -34,9 +34,9 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
     <Modal open onClose={onClose} title="Search Taiwan Student Compass" size="full">
       <div onKeyDown={onKeyDown}>
         <SearchField value={query} onChange={setQuery} label="Search all content" placeholder="Try “EasyCard”, “捷運” or “vegetarian”" />
-        <p className="mt-2 text-xs text-muted">Searches pages, tasks, phrases (English, Chinese or Pinyin), food, stores, culture, destinations and resources.</p>
+        <p className="mt-2 text-xs text-muted">Searches pages, tasks, phrases and Chinese characters (English, Chinese or Pinyin), food, stores, culture, destinations and resources.</p>
 
-        {trimmed.length < 2 ? (
+        {!isSearchable(trimmed) ? (
           <div className="mt-6">
             <p className="text-sm font-semibold text-charcoal">Popular searches</p>
             <div className="mt-2 flex flex-wrap gap-2">

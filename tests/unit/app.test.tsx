@@ -453,5 +453,19 @@ describe('Mandarin rules tab', () => {
       expect(screen.getByRole('heading', { level: 2, name: new RegExp(name) })).toBeInTheDocument()
     }
     expect(screen.getByText('ní hǎo')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Strokes: how to write 國/ }))
+    expect(await screen.findByRole('dialog', { name: /Stroke order: 國/ })).toBeInTheDocument()
+  })
+})
+
+describe('character search', () => {
+  it('opens the Characters tab at the searched character', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    await user.click(screen.getByRole('button', { name: 'Search' }))
+    await user.type(await screen.findByRole('searchbox', { name: 'Search all content' }), '繳')
+    await user.click(await screen.findByRole('button', { name: /繳 jiǎo · pay \(a bill\)/ }))
+    expect(await screen.findByRole('list', { name: 'Character index' })).toBeInTheDocument()
+    await waitFor(() => expect(document.getElementById('item-char-pay-bill')).toHaveFocus())
   })
 })

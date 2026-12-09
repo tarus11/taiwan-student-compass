@@ -2,6 +2,7 @@ import { PenLine, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { CHARACTER_GROUPS, CHARACTERS } from '../../data/characters'
 import type { CharacterGroup, HanziEntry } from '../../types/content'
+import { useFocusParam } from '../../hooks/useFocusParam'
 import { filterCharacters } from '../../utils/filters'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../common/Toolbar'
 import { ListenButton } from './MandarinText'
@@ -21,6 +22,8 @@ export function CharacterIndex({ speechOk }: { speechOk: boolean }) {
     setQuery('')
     setGroups([])
   }
+  // Opened from site-wide search: clear filters so the focused card is visible.
+  useFocusParam(clear)
 
   return (
     <div>

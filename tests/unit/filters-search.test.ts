@@ -5,7 +5,7 @@ import { PHRASES } from '../../src/data/phrases'
 import { RESOURCES } from '../../src/data/resources'
 import { STORES } from '../../src/data/essentials'
 import { filterDestinations, filterFoods, filterPhrases, filterResources, filterStores } from '../../src/utils/filters'
-import { getIndex, groupResults, searchSite } from '../../src/utils/search'
+import { getIndex, groupResults, isSearchable, searchSite } from '../../src/utils/search'
 
 describe('phrase filters', () => {
   it('combines search with category filters', () => {
@@ -77,5 +77,20 @@ describe('global search', () => {
   it('links only to real routes', () => {
     const routes = ['/arrive/checklist', '/arrive/mandarin', '/live/transport', '/live/food', '/live/essentials', '/explore/culture', '/explore/discover', '/digital-lifelines', '/my-compass', '/about']
     for (const e of getIndex()) expect(routes).toContain(e.path.split('?')[0])
+  })
+})
+
+describe('character search', () => {
+  it('finds characters by character, meaning, Pinyin and where they are seen', () => {
+    const first = (q: string) => searchSite(q)[0]
+    expect(first('出')).toMatchObject({ id: 'char-exit', category: 'Chinese characters', path: '/arrive/mandarin?mode=chars&focus=char-exit' })
+    expect(searchSite('receipts').some((r) => r.id === 'char-issue')).toBe(true)
+    expect(searchSite('xie').some((r) => r.id === 'char-thank')).toBe(true)
+    expect(searchSite('convenience stores').some((r) => r.category === 'Chinese characters')).toBe(true)
+  })
+  it('accepts a single Chinese character but not a single letter', () => {
+    expect(isSearchable('出')).toBe(true)
+    expect(isSearchable('a')).toBe(false)
+    expect(isSearchable('ab')).toBe(true)
   })
 })

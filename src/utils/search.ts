@@ -1,4 +1,5 @@
 import { ARRIVAL_TASKS } from '../data/arrival'
+import { CHARACTER_GROUPS, CHARACTERS } from '../data/characters'
 import { CULTURE_SCENARIOS, CULTURE_TOPICS, HOLIDAYS } from '../data/culture'
 import { DESTINATIONS } from '../data/destinations'
 import { SERVICE_GUIDES, STORES } from '../data/essentials'
@@ -14,6 +15,7 @@ export type SearchCategory =
   | 'Pages'
   | 'Arrival tasks'
   | 'Mandarin phrases'
+  | 'Chinese characters'
   | 'Transport'
   | 'Food'
   | 'Stores & services'
@@ -41,6 +43,14 @@ export function buildIndex(): SearchEntry[] {
     { id: 'page-about', category: 'Pages', title: 'About & privacy', subtitle: 'Project purpose, privacy and image credits.', path: '/about', text: ['privacy credits licence'] },
     ...ARRIVAL_TASKS.map((t) => ({ id: t.id, category: 'Arrival tasks' as const, title: t.title, subtitle: t.details.slice(0, 110) + '…', path: focus('/arrive/checklist', t.id), text: [t.details, ...(t.steps ?? [])] })),
     ...PHRASES.map((p) => ({ id: p.id, category: 'Mandarin phrases' as const, title: p.english, subtitle: `${p.chinese} · ${p.pinyin}`, path: focus('/arrive/mandarin', p.id), text: [p.chinese, p.pinyin, p.context] })),
+    ...CHARACTERS.map((c) => ({
+      id: c.id,
+      category: 'Chinese characters' as const,
+      title: `${c.char} ${c.pinyin} · ${c.meaning}`,
+      subtitle: `${c.word} ${c.wordPinyin} · ${c.wordEnglish} · seen on: ${c.where}`,
+      path: `/arrive/mandarin?mode=chars&focus=${encodeURIComponent(c.id)}`,
+      text: [c.where, CHARACTER_GROUPS.find((g) => g.id === c.group)?.label ?? '', 'character hanzi'],
+    })),
     ...TRANSPORT_GUIDES.map((g) => ({ id: g.id, category: 'Transport' as const, title: g.name, subtitle: g.summary, path: focus('/live/transport', g.id), text: [g.chinese, g.whatItIs, g.whenUseful] })),
     ...FOODS.map((f) => ({ id: f.id, category: 'Food' as const, title: f.english, subtitle: `${f.chinese} · ${f.pinyin}`, path: focus('/live/food', f.id), text: [f.description, f.ingredientText] })),
     ...NIGHT_MARKETS.map((m) => ({ id: m.id, category: 'Food' as const, title: m.name, subtitle: `${m.chinese} · ${m.city}`, path: focus('/live/food', m.id), text: [m.knownFor, m.area, 'night market street food'] })),
@@ -61,9 +71,15 @@ export function getIndex(): SearchEntry[] {
 }
 
 /** Rank: title match first, then subtitle, then body text. Returns at most `limit` results. */
+/** Queries need two letters, but a single Chinese character (e.g. 出) is a meaningful search. */
+export function isSearchable(query: string): boolean {
+  const q = normalize(query)
+  return q.length >= 2 || /\p{Script=Han}/u.test(q)
+}
+
 export function searchSite(query: string, index: SearchEntry[] = getIndex(), limit = 60): SearchEntry[] {
   const q = normalize(query)
-  if (q.length < 2) return []
+  if (!isSearchable(q)) return []
   const scored: { e: SearchEntry; score: number }[] = []
   for (const e of index) {
     if (!matchesQuery(q, [e.title, e.subtitle, ...e.text])) continue

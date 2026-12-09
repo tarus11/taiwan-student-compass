@@ -1,6 +1,10 @@
 import { BookOpen, Music, PenLine, Repeat, Type } from 'lucide-react'
+import { useState } from 'react'
 import { CHARACTER_RULES, PINYIN_RULES, STROKE_RULES, TONE_CHANGES, TONES, type RuleItem } from '../../data/rules'
 import { ListenButton } from './MandarinText'
+import { StrokeOrder } from './StrokeOrder'
+
+type OnStrokes = (char: string, meaning: string) => void
 
 /** Small pitch diagram for a tone: a line from left to right, high at the top. */
 function ToneContour({ points }: { points: string }) {
@@ -16,7 +20,7 @@ function ToneContour({ points }: { points: string }) {
   )
 }
 
-function RuleCard({ rule, speechOk }: { rule: RuleItem; speechOk: boolean }) {
+function RuleCard({ rule, speechOk, onStrokes }: { rule: RuleItem; speechOk: boolean; onStrokes?: OnStrokes }) {
   return (
     <li className="panel flex flex-col p-5">
       <h3 className="text-lg">{rule.title}</h3>
@@ -40,7 +44,14 @@ function RuleCard({ rule, speechOk }: { rule: RuleItem; speechOk: boolean }) {
                 </p>
                 <p className="text-sm text-charcoal">{e.english}</p>
               </div>
-              <ListenButton text={e.chinese} label={`Listen: ${e.chinese}, ${e.english}`} speechOk={speechOk} />
+              <div className="flex shrink-0 items-center gap-1">
+                <ListenButton text={e.chinese} label={`Listen: ${e.chinese}, ${e.english}`} speechOk={speechOk} />
+                {onStrokes && (
+                  <button type="button" className="btn-ghost border border-line" aria-label={`Strokes: how to write ${e.chinese} (${e.english})`} onClick={() => onStrokes(e.chinese, e.english)}>
+                    <PenLine className="h-4 w-4" aria-hidden="true" /> Strokes
+                  </button>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -49,7 +60,23 @@ function RuleCard({ rule, speechOk }: { rule: RuleItem; speechOk: boolean }) {
   )
 }
 
-function RuleSection({ id, icon: Icon, title, intro, rules, speechOk }: { id: string; icon: typeof Music; title: string; intro: string; rules: RuleItem[]; speechOk: boolean }) {
+function RuleSection({
+  id,
+  icon: Icon,
+  title,
+  intro,
+  rules,
+  speechOk,
+  onStrokes,
+}: {
+  id: string
+  icon: typeof Music
+  title: string
+  intro: string
+  rules: RuleItem[]
+  speechOk: boolean
+  onStrokes?: OnStrokes
+}) {
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="flex items-center gap-2 text-2xl">
@@ -58,7 +85,7 @@ function RuleSection({ id, icon: Icon, title, intro, rules, speechOk }: { id: st
       <p className="mt-2 max-w-3xl leading-relaxed text-charcoal">{intro}</p>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {rules.map((r) => (
-          <RuleCard key={r.id} rule={r} speechOk={speechOk} />
+          <RuleCard key={r.id} rule={r} speechOk={speechOk} onStrokes={onStrokes} />
         ))}
       </ul>
     </section>
@@ -67,6 +94,7 @@ function RuleSection({ id, icon: Icon, title, intro, rules, speechOk }: { id: st
 
 /** Rules tab: tones, tone changes, reading Pinyin, how characters work and stroke order. */
 export function RulesGuide({ speechOk }: { speechOk: boolean }) {
+  const [strokes, setStrokes] = useState<{ char: string; meaning: string } | null>(null)
   return (
     <div className="space-y-12">
       <section aria-labelledby="tones-title">
@@ -130,10 +158,12 @@ export function RulesGuide({ speechOk }: { speechOk: boolean }) {
         id="strokes-title"
         icon={PenLine}
         title="Stroke order basics"
-        intro="Characters are written in a set order of strokes. These rules cover most characters; open the Characters tab and tap Strokes to watch a character being written."
+        intro="Characters are written in a set order of strokes. These rules cover most characters; tap Strokes on an example to watch it being written, then practise tracing it."
         rules={STROKE_RULES}
         speechOk={speechOk}
+        onStrokes={(char, meaning) => setStrokes({ char, meaning })}
       />
+      <StrokeOrder char={strokes?.char ?? null} meaning={strokes?.meaning ?? ''} onClose={() => setStrokes(null)} />
     </div>
   )
 }

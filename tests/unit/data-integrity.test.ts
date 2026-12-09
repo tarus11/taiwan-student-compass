@@ -166,6 +166,7 @@ describe('character index and numbers', () => {
       expect(existsSync(resolve('public/strokes', `${c.char.codePointAt(0)!.toString(16)}.json`)), c.char).toBe(true)
     }
     expect(existsSync(resolve('public/strokes/ARPHICPL.TXT'))).toBe(true)
+    for (const r of STROKE_RULES) for (const e of r.examples ?? []) expect(existsSync(resolve('public/strokes', `${e.chinese.codePointAt(0)!.toString(16)}.json`)), e.chinese).toBe(true)
   })
 
   it('has complete number content', () => {
