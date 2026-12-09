@@ -53,7 +53,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     { kind: 'common', text: 'Other key festivals include the Lantern Festival, Tomb Sweeping Day, Dragon Boat Festival and Mid-Autumn Festival.' },
     { kind: 'context', text: 'Ghost Month (the seventh lunar month) comes with traditions some people follow, such as avoiding certain activities at night.' },
   ] },
-  { id: 'belonging', title: 'Community, friendship & belonging', summary: 'Building a support network makes adjusting easier.', image: 'images/culture/belonging.webp', imageAlt: 'Hikers on a grassy trail above the hillside town of Jiufen', imageCaption: 'Hiking with classmates or clubs is a popular way to make friends.', points: [
+  { id: 'belonging', title: 'Community, friendship & belonging', summary: 'Building a support network makes adjusting easier.', image: 'images/culture/belonging.webp', imageAlt: 'Taipei 101 and the city skyline at sunset, seen from Elephant Mountain (Xiangshan), Taipei', imageCaption: 'Hiking with classmates or clubs is a popular way to make friends. This is the view from Elephant Mountain (象山) in Taipei.', points: [
     { kind: 'common', text: 'Student clubs, language exchanges and volunteer groups are great ways to meet local and international students.' },
     { kind: 'context', text: 'Friendships may start more slowly but are often very loyal. Shared meals and small favours matter.' },
     { kind: 'common', text: 'Feeling homesick or tired in the first months is normal. University counselling services are there to help.' },

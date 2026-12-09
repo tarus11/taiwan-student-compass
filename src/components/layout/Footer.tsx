@@ -9,8 +9,8 @@ export function Footer() {
         <div>
           <Wordmark light />
           <p className="mt-4 max-w-sm text-sm text-lime/90">
-            An independent, student-made learning companion for international students in Taiwan. Not an official NTUST or Taiwanese government website — always confirm important
-            requirements with official sources.
+            A student project to help international students settle into life in Taiwan. This is not an official NTUST or government website, so please check important
+            requirements with the official source.
           </p>
         </div>
         <nav aria-label="Guides">

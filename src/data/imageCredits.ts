@@ -804,11 +804,11 @@ export const IMAGE_CREDITS: ImageCredit[] = [
   {
     "file": "images/culture/belonging.webp",
     "subject": "culture-belonging",
-    "title": "202503 由上方處俯瞰雞籠山步道與九份地區的風景(含爬山人群).jpg",
-    "author": "Junyu-K",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:202503_%E7%94%B1%E4%B8%8A%E6%96%B9%E8%99%95%E4%BF%AF%E7%9E%B0%E9%9B%9E%E7%B1%A0%E5%B1%B1%E6%AD%A5%E9%81%93%E8%88%87%E4%B9%9D%E4%BB%BD%E5%9C%B0%E5%8D%80%E7%9A%84%E9%A2%A8%E6%99%AF%28%E5%90%AB%E7%88%AC%E5%B1%B1%E4%BA%BA%E7%BE%A4%29.jpg"
+    "title": "View of Taipei City from Xiangshan 20250905.jpg",
+    "author": "Sinsyuan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Taipei_City_from_Xiangshan_20250905.jpg"
   },
   {
     "file": "images/holidays/new-year.webp",
