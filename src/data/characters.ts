@@ -30,6 +30,13 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-see', char: '見', pinyin: 'jiàn', meaning: 'see; meet', where: 'Saying goodbye', group: 'greetings', word: '見面', wordPinyin: 'jiànmiàn', wordEnglish: 'to meet up' },
   { id: 'char-early', char: '早', pinyin: 'zǎo', meaning: 'early; morning', where: 'Mornings', group: 'greetings', word: '早安', wordPinyin: 'zǎo’ān', wordEnglish: 'good morning' },
   { id: 'char-joy', char: '歡', pinyin: 'huān', meaning: 'joyful', where: 'Shop entrances', group: 'greetings', word: '歡迎光臨', wordPinyin: 'huānyíng guānglín', wordEnglish: 'welcome (said as you enter a shop)' },
+  { id: 'char-recognise', char: '認', pinyin: 'rèn', meaning: 'to recognise', where: 'Meeting people', group: 'greetings', word: '認識', wordPinyin: 'rènshi', wordEnglish: 'to get to know (someone)' },
+  { id: 'char-call', char: '叫', pinyin: 'jiào', meaning: 'to be called; to call', where: 'Introductions', group: 'greetings', word: '叫做', wordPinyin: 'jiàozuò', wordEnglish: 'to be called' },
+  { id: 'char-name', char: '名', pinyin: 'míng', meaning: 'name', where: 'Introductions', group: 'greetings', word: '名字', wordPinyin: 'míngzi', wordEnglish: 'name' },
+  { id: 'char-be', char: '是', pinyin: 'shì', meaning: 'to be; yes', where: 'Answering', group: 'greetings', word: '是的', wordPinyin: 'shìde', wordEnglish: 'yes, that’s right' },
+  { id: 'char-welcome', char: '迎', pinyin: 'yíng', meaning: 'to welcome', where: 'Shop entrances', group: 'greetings', word: '歡迎', wordPinyin: 'huānyíng', wordEnglish: 'welcome' },
+  { id: 'char-evening', char: '晚', pinyin: 'wǎn', meaning: 'evening; late', where: 'Evenings', group: 'greetings', word: '晚安', wordPinyin: 'wǎn’ān', wordEnglish: 'good night' },
+  { id: 'char-friend', char: '朋', pinyin: 'péng', meaning: 'friend', where: 'Meeting people', group: 'greetings', word: '朋友', wordPinyin: 'péngyou', wordEnglish: 'friend' },
 
   // Signs & safety
   { id: 'char-enter', char: '入', pinyin: 'rù', meaning: 'enter', where: 'Entrances', group: 'signs', word: '入口', wordPinyin: 'rùkǒu', wordEnglish: 'entrance' },
@@ -47,6 +54,13 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-urgent', char: '急', pinyin: 'jí', meaning: 'urgent', where: 'Emergency signs', group: 'signs', word: '緊急出口', wordPinyin: 'jǐnjí chūkǒu', wordEnglish: 'emergency exit' },
   { id: 'char-danger', char: '危', pinyin: 'wēi', meaning: 'danger', where: 'Warning signs', group: 'signs', word: '危險', wordPinyin: 'wēixiǎn', wordEnglish: 'dangerous' },
   { id: 'char-safe', char: '安', pinyin: 'ān', meaning: 'safe; calm', where: 'Safety signs', group: 'signs', word: '安全', wordPinyin: 'ānquán', wordEnglish: 'safe; safety' },
+  { id: 'char-rescue', char: '救', pinyin: 'jiù', meaning: 'to rescue; to save', where: 'Emergencies', group: 'signs', word: '救命', wordPinyin: 'jiùmìng', wordEnglish: 'help!' },
+  { id: 'char-heart', char: '心', pinyin: 'xīn', meaning: 'heart; mind', where: 'Warning signs', group: 'signs', word: '小心', wordPinyin: 'xiǎoxīn', wordEnglish: 'be careful' },
+  { id: 'char-do-not', char: '勿', pinyin: 'wù', meaning: 'do not', where: 'Notices', group: 'signs', word: '請勿', wordPinyin: 'qǐngwù', wordEnglish: 'please do not' },
+  { id: 'char-tobacco', char: '菸', pinyin: 'yān', meaning: 'tobacco; cigarette', where: 'No-smoking signs', group: 'signs', word: '吸菸', wordPinyin: 'xīyān', wordEnglish: 'to smoke' },
+  { id: 'char-fire', char: '火', pinyin: 'huǒ', meaning: 'fire', where: 'Fire safety', group: 'signs', word: '火災', wordPinyin: 'huǒzāi', wordEnglish: 'fire (emergency)' },
+  { id: 'char-ladder', char: '梯', pinyin: 'tī', meaning: 'ladder; stairs', where: 'Lifts & stairs', group: 'signs', word: '電梯', wordPinyin: 'diàntī', wordEnglish: 'lift; elevator' },
+  { id: 'char-wash', char: '洗', pinyin: 'xǐ', meaning: 'to wash', where: 'Toilets', group: 'signs', word: '洗手間', wordPinyin: 'xǐshǒujiān', wordEnglish: 'restroom' },
 
   // Places & transport
   { id: 'char-station', char: '站', pinyin: 'zhàn', meaning: 'station; stop', where: 'MRT & bus stops', group: 'places', word: '捷運站', wordPinyin: 'jiéyùn zhàn', wordEnglish: 'MRT station' },
@@ -62,6 +76,15 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-post', char: '郵', pinyin: 'yóu', meaning: 'post; mail', where: 'Post offices', group: 'places', word: '郵局', wordPinyin: 'yóujú', wordEnglish: 'post office' },
   { id: 'char-silver', char: '銀', pinyin: 'yín', meaning: 'silver', where: 'Banks', group: 'places', word: '銀行', wordPinyin: 'yínháng', wordEnglish: 'bank' },
   { id: 'char-shop', char: '店', pinyin: 'diàn', meaning: 'shop', where: 'Shop signs', group: 'places', word: '便利商店', wordPinyin: 'biànlì shāngdiàn', wordEnglish: 'convenience store' },
+  { id: 'char-quick', char: '捷', pinyin: 'jié', meaning: 'quick', where: 'MRT', group: 'places', word: '捷運', wordPinyin: 'jiéyùn', wordEnglish: 'MRT (metro)' },
+  { id: 'char-transport', char: '運', pinyin: 'yùn', meaning: 'to transport; luck', where: 'MRT & sports', group: 'places', word: '運動', wordPinyin: 'yùndòng', wordEnglish: 'sport; exercise' },
+  { id: 'char-public', char: '公', pinyin: 'gōng', meaning: 'public', where: 'Buses & parks', group: 'places', word: '公車', wordPinyin: 'gōngchē', wordEnglish: 'bus' },
+  { id: 'char-garden', char: '園', pinyin: 'yuán', meaning: 'garden; park', where: 'Parks & campus', group: 'places', word: '公園', wordPinyin: 'gōngyuán', wordEnglish: 'park' },
+  { id: 'char-institution', char: '院', pinyin: 'yuàn', meaning: 'institution; courtyard', where: 'Hospitals', group: 'places', word: '醫院', wordPinyin: 'yīyuàn', wordEnglish: 'hospital' },
+  { id: 'char-machine', char: '機', pinyin: 'jī', meaning: 'machine; plane', where: 'Airports & phones', group: 'places', word: '機場', wordPinyin: 'jīchǎng', wordEnglish: 'airport' },
+  { id: 'char-field', char: '場', pinyin: 'chǎng', meaning: 'place; field', where: 'Markets & stadiums', group: 'places', word: '停車場', wordPinyin: 'tíngchēchǎng', wordEnglish: 'car park' },
+  { id: 'char-city', char: '市', pinyin: 'shì', meaning: 'city; market', where: 'Markets & cities', group: 'places', word: '夜市', wordPinyin: 'yèshì', wordEnglish: 'night market' },
+  { id: 'char-platform', char: '臺', pinyin: 'tái', meaning: 'platform; Taiwan', where: 'Place names', group: 'places', word: '臺北', wordPinyin: 'Táiběi', wordEnglish: 'Taipei' },
 
   // Directions
   { id: 'char-east', char: '東', pinyin: 'dōng', meaning: 'east', where: 'Maps & names', group: 'directions', word: '東部', wordPinyin: 'dōngbù', wordEnglish: 'the east (of Taiwan)' },
@@ -74,6 +97,12 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-down', char: '下', pinyin: 'xià', meaning: 'down; off', where: 'Buses & trains', group: 'directions', word: '下車', wordPinyin: 'xiàchē', wordEnglish: 'get off' },
   { id: 'char-front', char: '前', pinyin: 'qián', meaning: 'front', where: 'Directions', group: 'directions', word: '前面', wordPinyin: 'qiánmiàn', wordEnglish: 'in front; ahead' },
   { id: 'char-back', char: '後', pinyin: 'hòu', meaning: 'back; after', where: 'Directions', group: 'directions', word: '後面', wordPinyin: 'hòumiàn', wordEnglish: 'behind' },
+  { id: 'char-which', char: '哪', pinyin: 'nǎ', meaning: 'which; where', where: 'Asking the way', group: 'directions', word: '哪裡', wordPinyin: 'nǎlǐ', wordEnglish: 'where' },
+  { id: 'char-side', char: '邊', pinyin: 'biān', meaning: 'side', where: 'Directions', group: 'directions', word: '左邊', wordPinyin: 'zuǒbiān', wordEnglish: 'left side' },
+  { id: 'char-straight', char: '直', pinyin: 'zhí', meaning: 'straight', where: 'Directions', group: 'directions', word: '直走', wordPinyin: 'zhízǒu', wordEnglish: 'go straight on' },
+  { id: 'char-turn', char: '轉', pinyin: 'zhuǎn', meaning: 'to turn', where: 'Directions', group: 'directions', word: '右轉', wordPinyin: 'yòuzhuǎn', wordEnglish: 'turn right' },
+  { id: 'char-walk', char: '走', pinyin: 'zǒu', meaning: 'to walk; to leave', where: 'Directions', group: 'directions', word: '走路', wordPinyin: 'zǒulù', wordEnglish: 'to walk' },
+  { id: 'char-near', char: '近', pinyin: 'jìn', meaning: 'near', where: 'Directions', group: 'directions', word: '附近', wordPinyin: 'fùjìn', wordEnglish: 'nearby' },
 
   // Food & drink
   { id: 'char-eat', char: '吃', pinyin: 'chī', meaning: 'eat', where: 'Eating out', group: 'food', word: '好吃', wordPinyin: 'hǎochī', wordEnglish: 'delicious' },
@@ -93,6 +122,16 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-ice', char: '冰', pinyin: 'bīng', meaning: 'ice; iced', where: 'Drink stands', group: 'food', word: '去冰', wordPinyin: 'qù bīng', wordEnglish: 'no ice' },
   { id: 'char-sugar', char: '糖', pinyin: 'táng', meaning: 'sugar', where: 'Drink stands', group: 'food', word: '半糖', wordPinyin: 'bàn táng', wordEnglish: 'half sugar' },
   { id: 'char-hot', char: '熱', pinyin: 'rè', meaning: 'hot', where: 'Drink stands', group: 'food', word: '熱的', wordPinyin: 'rè de', wordEnglish: 'a hot one (drink)' },
+  { id: 'char-dish', char: '菜', pinyin: 'cài', meaning: 'dish; vegetables', where: 'Menus', group: 'food', word: '青菜', wordPinyin: 'qīngcài', wordEnglish: 'green vegetables' },
+  { id: 'char-soup', char: '湯', pinyin: 'tāng', meaning: 'soup', where: 'Menus', group: 'food', word: '湯麵', wordPinyin: 'tāngmiàn', wordEnglish: 'noodle soup' },
+  { id: 'char-milk', char: '奶', pinyin: 'nǎi', meaning: 'milk', where: 'Drink shops', group: 'food', word: '奶茶', wordPinyin: 'nǎichá', wordEnglish: 'milk tea' },
+  { id: 'char-precious', char: '珍', pinyin: 'zhēn', meaning: 'precious', where: 'Bubble tea', group: 'food', word: '珍珠', wordPinyin: 'zhēnzhū', wordEnglish: 'pearls (tapioca balls)' },
+  { id: 'char-sweet', char: '甜', pinyin: 'tián', meaning: 'sweet', where: 'Drink orders', group: 'food', word: '甜點', wordPinyin: 'tiándiǎn', wordEnglish: 'dessert' },
+  { id: 'char-less', char: '少', pinyin: 'shǎo', meaning: 'few; less', where: 'Drink orders', group: 'food', word: '少冰', wordPinyin: 'shǎo bīng', wordEnglish: 'less ice' },
+  { id: 'char-outside', char: '外', pinyin: 'wài', meaning: 'outside', where: 'Ordering', group: 'food', word: '外帶', wordPinyin: 'wàidài', wordEnglish: 'takeaway' },
+  { id: 'char-inside', char: '內', pinyin: 'nèi', meaning: 'inside; inner', where: 'Ordering', group: 'food', word: '內用', wordPinyin: 'nèiyòng', wordEnglish: 'eat in' },
+  { id: 'char-fruit', char: '果', pinyin: 'guǒ', meaning: 'fruit; result', where: 'Markets', group: 'food', word: '水果', wordPinyin: 'shuǐguǒ', wordEnglish: 'fruit' },
+  { id: 'char-coffee', char: '咖', pinyin: 'kā', meaning: '(used in coffee)', where: 'Cafés', group: 'food', word: '咖啡', wordPinyin: 'kāfēi', wordEnglish: 'coffee' },
 
   // Money & shopping
   { id: 'char-yuan', char: '元', pinyin: 'yuán', meaning: 'dollar (written)', where: 'Price tags', group: 'money', word: '100元', wordPinyin: 'yībǎi yuán', wordEnglish: 'NT$100 on a price tag' },
@@ -103,6 +142,12 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-discount', char: '折', pinyin: 'zhé', meaning: 'discount', where: 'Sales', group: 'money', word: '八折', wordPinyin: 'bā zhé', wordEnglish: '20% off (you pay 80%)' },
   { id: 'char-card', char: '卡', pinyin: 'kǎ', meaning: 'card', where: 'Paying', group: 'money', word: '悠遊卡', wordPinyin: 'Yōuyóukǎ', wordEnglish: 'EasyCard' },
   { id: 'char-cash', char: '現', pinyin: 'xiàn', meaning: 'now; in cash', where: 'Paying', group: 'money', word: '現金', wordPinyin: 'xiànjīn', wordEnglish: 'cash' },
+  { id: 'char-price', char: '價', pinyin: 'jià', meaning: 'price; value', where: 'Price tags', group: 'money', word: '價錢', wordPinyin: 'jiàqián', wordEnglish: 'price' },
+  { id: 'char-exempt', char: '免', pinyin: 'miǎn', meaning: 'free of; exempt', where: 'Offers', group: 'money', word: '免費', wordPinyin: 'miǎnfèi', wordEnglish: 'free of charge' },
+  { id: 'char-give', char: '送', pinyin: 'sòng', meaning: 'to give; to deliver', where: 'Offers', group: 'money', word: '買一送一', wordPinyin: 'mǎi yī sòng yī', wordEnglish: 'buy one, get one free' },
+  { id: 'char-pay', char: '付', pinyin: 'fù', meaning: 'to pay', where: 'Checkouts', group: 'money', word: '付款', wordPinyin: 'fùkuǎn', wordEnglish: 'payment' },
+  { id: 'char-look-for', char: '找', pinyin: 'zhǎo', meaning: 'to look for; give change', where: 'Checkouts', group: 'money', word: '找錢', wordPinyin: 'zhǎoqián', wordEnglish: 'to give change' },
+  { id: 'char-expensive', char: '貴', pinyin: 'guì', meaning: 'expensive', where: 'Shopping', group: 'money', word: '太貴了', wordPinyin: 'tài guì le', wordEnglish: 'too expensive' },
 
   // Convenience stores
   { id: 'char-super', char: '超', pinyin: 'chāo', meaning: 'super; beyond', where: 'Store names', group: 'convenience', word: '超商', wordPinyin: 'chāoshāng', wordEnglish: 'convenience store' },
@@ -118,6 +163,11 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-send', char: '寄', pinyin: 'jì', meaning: 'send by post', where: 'Sending parcels', group: 'convenience', word: '寄件', wordPinyin: 'jìjiàn', wordEnglish: 'send a parcel' },
   { id: 'char-pay-bill', char: '繳', pinyin: 'jiǎo', meaning: 'pay (a bill)', where: 'Bill payments', group: 'convenience', word: '繳費', wordPinyin: 'jiǎofèi', wordEnglish: 'pay a bill' },
   { id: 'char-fee', char: '費', pinyin: 'fèi', meaning: 'fee; cost', where: 'Bill payments', group: 'convenience', word: '電費', wordPinyin: 'diànfèi', wordEnglish: 'electricity bill' },
+  { id: 'char-micro', char: '微', pinyin: 'wēi', meaning: 'tiny; micro', where: 'Microwaves', group: 'convenience', word: '微波', wordPinyin: 'wēibō', wordEnglish: 'to microwave' },
+  { id: 'char-image', char: '影', pinyin: 'yǐng', meaning: 'shadow; image', where: 'Photocopiers', group: 'convenience', word: '影印', wordPinyin: 'yǐngyìn', wordEnglish: 'photocopy' },
+  { id: 'char-wrap', char: '包', pinyin: 'bāo', meaning: 'to wrap; bag', where: 'Parcels', group: 'convenience', word: '包裹', wordPinyin: 'bāoguǒ', wordEnglish: 'parcel' },
+  { id: 'char-staff', char: '員', pinyin: 'yuán', meaning: 'member; staff', where: 'Counters', group: 'convenience', word: '店員', wordPinyin: 'diànyuán', wordEnglish: 'shop assistant' },
+  { id: 'char-gather', char: '集', pinyin: 'jí', meaning: 'to gather', where: 'Loyalty points', group: 'convenience', word: '集點', wordPinyin: 'jídiǎn', wordEnglish: 'collect points' },
 
   // Campus & everyday
   { id: 'char-study', char: '學', pinyin: 'xué', meaning: 'study; learn', where: 'Campus', group: 'everyday', word: '學生', wordPinyin: 'xuéshēng', wordEnglish: 'student' },
@@ -132,4 +182,15 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-not', char: '不', pinyin: 'bù', meaning: 'not; no', where: 'Everyday', group: 'everyday', word: '不要', wordPinyin: 'bù yào', wordEnglish: 'don’t want' },
   { id: 'char-have', char: '有', pinyin: 'yǒu', meaning: 'have; there is', where: 'Shops', group: 'everyday', word: '有沒有', wordPinyin: 'yǒu méiyǒu', wordEnglish: 'do you have …?' },
   { id: 'char-not-have', char: '沒', pinyin: 'méi', meaning: 'not have', where: 'Shops', group: 'everyday', word: '沒有', wordPinyin: 'méiyǒu', wordEnglish: 'don’t have; there isn’t' },
+  { id: 'char-life', char: '生', pinyin: 'shēng', meaning: 'life; to be born', where: 'Campus', group: 'everyday', word: '學生', wordPinyin: 'xuéshēng', wordEnglish: 'student' },
+  { id: 'char-old', char: '老', pinyin: 'lǎo', meaning: 'old', where: 'Campus', group: 'everyday', word: '老師', wordPinyin: 'lǎoshī', wordEnglish: 'teacher' },
+  { id: 'char-master', char: '師', pinyin: 'shī', meaning: 'teacher; master', where: 'Taxis & trades', group: 'everyday', word: '師傅', wordPinyin: 'shīfù', wordEnglish: 'master (polite for drivers, cooks)' },
+  { id: 'char-book', char: '書', pinyin: 'shū', meaning: 'book', where: 'Bookshops', group: 'everyday', word: '書店', wordPinyin: 'shūdiàn', wordEnglish: 'bookshop' },
+  { id: 'char-hall', char: '館', pinyin: 'guǎn', meaning: 'hall; building', where: 'Libraries', group: 'everyday', word: '圖書館', wordPinyin: 'túshūguǎn', wordEnglish: 'library' },
+  { id: 'char-picture', char: '圖', pinyin: 'tú', meaning: 'picture; map', where: 'Maps', group: 'everyday', word: '地圖', wordPinyin: 'dìtú', wordEnglish: 'map' },
+  { id: 'char-lodge', char: '宿', pinyin: 'sù', meaning: 'to stay overnight', where: 'Dorms', group: 'everyday', word: '宿舍', wordPinyin: 'sùshè', wordEnglish: 'dormitory' },
+  { id: 'char-hand', char: '手', pinyin: 'shǒu', meaning: 'hand', where: 'Phones', group: 'everyday', word: '手機', wordPinyin: 'shǒujī', wordEnglish: 'mobile phone' },
+  { id: 'char-net', char: '網', pinyin: 'wǎng', meaning: 'net; internet', where: 'Wi-Fi & apps', group: 'everyday', word: '網路', wordPinyin: 'wǎnglù', wordEnglish: 'internet' },
+  { id: 'char-now', char: '今', pinyin: 'jīn', meaning: 'now; this', where: 'Dates', group: 'everyday', word: '今天', wordPinyin: 'jīntiān', wordEnglish: 'today' },
+  { id: 'char-bright', char: '明', pinyin: 'míng', meaning: 'bright; next', where: 'Dates', group: 'everyday', word: '明天', wordPinyin: 'míngtiān', wordEnglish: 'tomorrow' },
 ]

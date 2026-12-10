@@ -13,6 +13,7 @@ import { useAnnounce } from '../hooks/Announcer'
 import { useProgress } from '../hooks/ProgressContext'
 import { knownIds } from '../hooks/knownIds'
 import { arrivalProgress } from '../utils/arrival'
+import { DECKS } from '../utils/listening'
 import { downloadText } from '../utils/clipboard'
 import { buildExport, parseProgressJson, percent, type ProgressState } from '../utils/progress'
 import { recommendNextStep } from '../utils/recommend'
@@ -68,7 +69,8 @@ export default function MyCompass() {
   const outstanding = ARRIVAL_TASKS.filter((t) => !state.arrival.includes(t.id))
   const isEmpty =
     state.arrival.length + state.phraseFavourites.length + state.phraseLearned.length + state.destinationSaved.length + state.bucketList.length + state.visited.length + state.resourceBookmarks.length === 0 &&
-    !state.quizBest
+    !state.quizBest &&
+    state.listeningBest.length === 0
 
   const byId = <T extends { id: string }>(list: T[], ids: string[]) => ids.map((id) => list.find((x) => x.id === id)).filter((x): x is T => !!x)
 
@@ -146,6 +148,21 @@ export default function MyCompass() {
               items={byId(PHRASES, state.phraseFavourites).map((p) => ({ id: p.id, label: p.english, sub: p.chinese, to: `/arrive/mandarin?focus=${p.id}` }))}
               empty="No saved phrases yet — tap the heart on any phrase."
             />
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">Listening game best scores</p>
+            {state.listeningBest.length ? (
+              <ul className="mt-1 space-y-1 text-sm">
+                {state.listeningBest.map((b) => (
+                  <li key={b.deck} className="flex justify-between gap-3">
+                    <span className="text-charcoal">{DECKS.find((d) => d.id === b.deck)?.label ?? b.deck}</span>
+                    <span className="font-semibold text-jade">{b.score}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-1 text-sm text-muted">
+                No scores yet. <Link to="/arrive/mandarin?mode=game">Play the listening game</Link>
+              </p>
+            )}
           </Card>
 
           <Card title="Culture Challenge" icon={<Trophy className="h-4 w-4" aria-hidden="true" />} link="/explore/culture?challenge=1" linkLabel={state.quizBest ? 'Try to beat it' : 'Take the challenge'}>

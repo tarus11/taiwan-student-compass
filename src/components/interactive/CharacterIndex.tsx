@@ -1,10 +1,11 @@
-import { PenLine, Search } from 'lucide-react'
+import { BookOpen, LibraryBig, PenLine, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { CHARACTER_GROUPS, CHARACTERS } from '../../data/characters'
 import type { CharacterGroup, HanziEntry } from '../../types/content'
 import { useFocusParam } from '../../hooks/useFocusParam'
 import { filterCharacters } from '../../utils/filters'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../common/Toolbar'
+import { DictionarySearch } from './DictionarySearch'
 import { ListenButton } from './MandarinText'
 import { StrokeOrder } from './StrokeOrder'
 
@@ -14,6 +15,23 @@ import { StrokeOrder } from './StrokeOrder'
  * and an animated stroke order.
  */
 export function CharacterIndex({ speechOk }: { speechOk: boolean }) {
+  const [view, setView] = useState<'common' | 'dictionary'>('common')
+  return (
+    <div>
+      <div role="group" aria-label="Character list" className="mb-6 flex flex-wrap gap-2">
+        <button type="button" className="chip" aria-pressed={view === 'common'} onClick={() => setView('common')}>
+          <BookOpen className="h-4 w-4" aria-hidden="true" /> Common characters ({CHARACTERS.length})
+        </button>
+        <button type="button" className="chip" aria-pressed={view === 'dictionary'} onClick={() => setView('dictionary')}>
+          <LibraryBig className="h-4 w-4" aria-hidden="true" /> All characters (dictionary)
+        </button>
+      </div>
+      {view === 'common' ? <CommonCharacters speechOk={speechOk} /> : <DictionarySearch speechOk={speechOk} />}
+    </div>
+  )
+}
+
+function CommonCharacters({ speechOk }: { speechOk: boolean }) {
   const [query, setQuery] = useState('')
   const [groups, setGroups] = useState<CharacterGroup[]>([])
   const [strokesOf, setStrokesOf] = useState<HanziEntry | null>(null)
@@ -29,7 +47,7 @@ export function CharacterIndex({ speechOk }: { speechOk: boolean }) {
     <div>
       <p className="max-w-3xl leading-relaxed text-charcoal">
         Characters you will see on signs, menus and price tags. Each card shows the Pinyin, the meaning, where you usually see it and an everyday word that uses it. Tap Strokes to see how to write it.
-        Learning to recognise a few dozen helps you read signs long before you can speak much Mandarin.
+        Learning to recognise a few dozen helps you read signs long before you can speak much Mandarin. For any other character, open the full dictionary.
       </p>
       <div className="mt-5 space-y-4">
         <SearchField value={query} onChange={setQuery} label="Search characters" placeholder="Search a character, Pinyin or meaning, e.g. “exit” or “chu”" />

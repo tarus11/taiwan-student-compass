@@ -28,6 +28,7 @@ A presentation script that shows evidence for each assessment criterion. Times a
 - Search `nali` (no tone marks) → finds 捷運站在哪裡？. Play audio (Web Speech, free).
 - Press **Enlarge**: the full-screen “show to staff” mode for use at a counter.
 - Switch to **Flashcards**: flip, *I know this one*, shuffle. Learned count updates.
+- Optional class activity: **Listening game → Pass the phone** with two volunteers (10 words each) to show immediate feedback and friendly competition.
 
 ### 4:30 – 5:30 · Taiwanese Food — *Practicality, responsible design*
 - Build a dietary card: *I am vegetarian* + *Peanut allergy* → Chinese card with an allergy cross-contact sentence. Show full screen.

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { STORAGE_KEY, addToList, emptyProgress, toggleInList, type ListKey, type ProgressState, type QuizBest } from '../utils/progress'
+import { STORAGE_KEY, addToList, emptyProgress, mergeListeningBest, toggleInList, type ListKey, type ProgressState, type QuizBest } from '../utils/progress'
 import { isStorageAvailable, removeItem, writeItem } from '../utils/storage'
 import { loadProgress } from './loadProgress'
 
@@ -12,6 +12,8 @@ interface ProgressApi {
   add: (key: ListKey, id: string) => void
   setList: (key: ListKey, ids: string[]) => void
   recordQuiz: (score: number, total: number) => boolean
+  /** Save a listening game score if it beats the best for that word set; returns true for a new best. */
+  recordListening: (deck: string, score: number) => boolean
   replaceAll: (next: ProgressState) => void
   resetKeys: (keys: ListKey[], includeQuiz?: boolean) => void
   resetAll: () => void
@@ -68,13 +70,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [state.quizBest],
   )
 
+  const recordListening = useCallback(
+    (deck: string, score: number) => {
+      const { list, isBest } = mergeListeningBest(state.listeningBest, deck, score, new Date().toISOString().slice(0, 10))
+      if (isBest) setState((s) => ({ ...s, listeningBest: list }))
+      return isBest
+    },
+    [state.listeningBest],
+  )
+
   const replaceAll = useCallback((next: ProgressState) => setState(next), [])
 
   const resetKeys = useCallback((keys: ListKey[], includeQuiz = false) => {
     setState((s) => {
       const next = { ...s }
       for (const k of keys) next[k] = []
-      if (includeQuiz) next.quizBest = null
+      if (includeQuiz) {
+        next.quizBest = null
+        next.listeningBest = []
+      }
       return next
     })
   }, [])
@@ -85,8 +99,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const api = useMemo(
-    () => ({ state, persistent, has, toggle, add, setList, recordQuiz, replaceAll, resetKeys, resetAll }),
-    [state, persistent, has, toggle, add, setList, recordQuiz, replaceAll, resetKeys, resetAll],
+    () => ({ state, persistent, has, toggle, add, setList, recordQuiz, recordListening, replaceAll, resetKeys, resetAll }),
+    [state, persistent, has, toggle, add, setList, recordQuiz, recordListening, replaceAll, resetKeys, resetAll],
   )
   return <ProgressContext.Provider value={api}>{children}</ProgressContext.Provider>
 }

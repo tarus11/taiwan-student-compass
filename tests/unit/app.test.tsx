@@ -1,5 +1,7 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import App from '../../src/App'
 import { ARRIVAL_TASKS } from '../../src/data/arrival'
@@ -467,5 +469,132 @@ describe('character search', () => {
     await user.click(await screen.findByRole('button', { name: /繳 jiǎo · pay \(a bill\)/ }))
     expect(await screen.findByRole('list', { name: 'Character index' })).toBeInTheDocument()
     await waitFor(() => expect(document.getElementById('item-char-pay-bill')).toHaveFocus())
+  })
+})
+
+describe('Character dictionary', () => {
+  it('searches all characters, then words, by English, Pinyin or characters', async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      const name = String(url).split('/').pop()!
+      return new Response(readFileSync(resolve('public/dictionary', name), 'utf8'), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    try {
+      renderAt('/arrive/mandarin?mode=chars')
+      fireEvent.click(await screen.findByRole('button', { name: /All characters \(dictionary\)/ }))
+      const field = await screen.findByLabelText('Search the dictionary')
+      expect(screen.getByText(/9,\d{3}/)).toBeInTheDocument()
+      fireEvent.change(field, { target: { value: 'thank' } })
+      const chars = await screen.findByRole('list', { name: 'Characters found' })
+      expect(within(chars).getAllByRole('listitem')[0]).toHaveTextContent('謝')
+      expect(within(chars).getAllByRole('listitem')[0]).toHaveTextContent('Common · Thanking')
+      fireEvent.change(field, { target: { value: '学' } })
+      await waitFor(() => expect(within(screen.getByRole('list', { name: 'Characters found' })).getAllByRole('listitem')[0]).toHaveTextContent('學'))
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      fireEvent.click(screen.getByRole('button', { name: /Also search words/ }))
+      fireEvent.change(field, { target: { value: 'library' } })
+      const words = await screen.findByRole('list', { name: 'Words found' }, { timeout: 5000 })
+      expect(within(words).getAllByRole('listitem')[0]).toHaveTextContent('圖書館')
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  }, 15000)
+})
+
+describe('Character recognition', () => {
+  const choices = () => within(screen.getByRole('list', { name: 'Answer choices' })).getAllByRole('button')
+
+  it('plays Character → Meaning with the category on the card, then lists missed characters', async () => {
+    renderAt('/arrive/mandarin?mode=recognise')
+    expect(await screen.findByText('Greetings & polite words · Character recognition')).toBeInTheDocument()
+    expect(screen.getByText('Character 1 of 18')).toBeInTheDocument()
+    expect(screen.getByText('Choose the meaning')).toBeInTheDocument()
+    for (let i = 0; i < 18; i++) {
+      const key = screen.getByTestId('recognition-question').getAttribute('data-key')!
+      expect(choices()).toHaveLength(4)
+      // Answer the first one wrongly, the rest correctly.
+      fireEvent.click(choices().find((b) => (b.getAttribute('data-key') === key) === (i > 0))!)
+      expect(screen.getByText(i > 0 ? 'Correct!' : 'Not quite.')).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: /^(Next|See results)/ }))
+    }
+    expect(screen.getByRole('heading', { name: 'Round complete' })).toBeInTheDocument()
+    expect(screen.getByText(/of 18/).parentElement).toHaveTextContent('17 of 18')
+    expect(screen.getByRole('heading', { name: 'Characters to practise' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Go to the listening game/ }))
+    expect(await screen.findByText('Choose the word you heard')).toBeInTheDocument()
+  })
+
+  it('plays Meaning → Character with number keys and shows the category of mixed characters', async () => {
+    renderAt('/arrive/mandarin?mode=recognise')
+    fireEvent.click(await screen.findByRole('button', { name: 'All characters' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Meaning → Character' }))
+    expect(screen.getByText('Character 1 of 20')).toBeInTheDocument()
+    expect(screen.getByText('Choose the character')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Write/ })).not.toBeInTheDocument()
+    const key = screen.getByTestId('recognition-question').getAttribute('data-key')!
+    const position = choices().findIndex((b) => b.getAttribute('data-key') === key)
+    fireEvent.keyDown(window, { key: String(position + 1) })
+    expect(screen.getByText('Correct!')).toBeInTheDocument()
+    expect(screen.getByText('Score 1')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Write/ })).toBeInTheDocument()
+    expect(screen.getByTestId('recognition-category').textContent).toMatch(/ · Character recognition$/)
+  })
+})
+
+describe('Listening game', () => {
+  const answer = (right: boolean) => {
+    const key = screen.getByTestId('listening-target').getAttribute('data-key')!
+    const choices = within(screen.getByRole('list', { name: 'Answer choices' })).getAllByRole('button')
+    const button = choices.find((b) => (b.getAttribute('data-key') === key) === right)!
+    fireEvent.click(button)
+    act(() => {
+      vi.advanceTimersByTime(right ? 800 : 2000)
+    })
+  }
+
+  it('plays Beat your best, saves the best score and lists missed words', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      renderAt('/arrive/mandarin?mode=game')
+      fireEvent.click(await screen.findByRole('button', { name: /Start/ }))
+      expect(within(screen.getByRole('list', { name: 'Answer choices' })).getAllByRole('button')).toHaveLength(12) // greetings has more than 12 words, so the grid is full
+      answer(true)
+      answer(true)
+      answer(false)
+      expect(screen.getByText('Score 2')).toBeInTheDocument()
+      act(() => {
+        vi.advanceTimersByTime(61_000)
+      })
+      expect(await screen.findByRole('heading', { name: 'Time’s up!' })).toBeInTheDocument()
+      expect(screen.getByText('New best score!')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Words to practise' })).toBeInTheDocument()
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).listeningBest).toEqual([expect.objectContaining({ deck: 'greetings', score: 2 })])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('plays Pass the phone for two players and declares the winner', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      renderAt('/arrive/mandarin?mode=game')
+      fireEvent.click(await screen.findByRole('button', { name: /Pass the phone/ }))
+      fireEvent.click(screen.getByRole('button', { name: 'Numbers, months & weekdays' }))
+      fireEvent.change(screen.getByLabelText('Player 1 name'), { target: { value: 'Ana' } })
+      fireEvent.change(screen.getByLabelText('Player 2 name'), { target: { value: 'Ben' } })
+      fireEvent.click(screen.getByRole('button', { name: /^Start$/ }))
+      fireEvent.click(screen.getByRole('button', { name: /Start Ana’s turn/ }))
+      for (let i = 0; i < 10; i++) answer(i < 8)
+      expect(screen.getByRole('heading', { name: 'Pass the phone' })).toBeInTheDocument()
+      expect(screen.getByText('Ana scored 8.')).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: /Start Ben’s turn/ }))
+      for (let i = 0; i < 10; i++) answer(i < 5)
+      expect(screen.getByRole('heading', { name: 'Ana wins!' })).toBeInTheDocument()
+      expect(screen.getByText('8 / 10')).toBeInTheDocument()
+      expect(screen.getByText('5 / 10')).toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

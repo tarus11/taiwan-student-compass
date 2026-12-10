@@ -1,6 +1,6 @@
 /**
  * Progress model, validation and import/export helpers. Everything a user
- * does on the site is stored as lists of content ids plus a quiz score —
+ * does on the site is stored as lists of content ids plus game scores —
  * never names, documents or any other personal information.
  */
 
@@ -27,7 +27,15 @@ export interface QuizBest {
   date: string
 }
 
-export type ProgressState = { version: 1; quizBest: QuizBest | null } & Record<ListKey, string[]>
+/** Best “Beat your best” score in the Mandarin listening game, one per word set. */
+export interface ListeningBest {
+  deck: string
+  score: number
+  /** ISO date the score was achieved. */
+  date: string
+}
+
+export type ProgressState = { version: 1; quizBest: QuizBest | null; listeningBest: ListeningBest[] } & Record<ListKey, string[]>
 
 export function emptyProgress(): ProgressState {
   return {
@@ -41,6 +49,7 @@ export function emptyProgress(): ProgressState {
     resourceBookmarks: [],
     dietary: [],
     quizBest: null,
+    listeningBest: [],
   }
 }
 
@@ -80,6 +89,31 @@ function cleanQuiz(value: unknown): QuizBest | null | undefined {
   return { score, total, date: safeDate }
 }
 
+const MAX_LISTENING_SCORE = 999
+
+/** Older saves have no listening scores: treat a missing field as an empty list. */
+function cleanListening(value: unknown): ListeningBest[] | null {
+  if (value === undefined || value === null) return []
+  if (!Array.isArray(value)) return null
+  const out: ListeningBest[] = []
+  for (const item of value.slice(0, 50)) {
+    if (!item || typeof item !== 'object') return null
+    const { deck, score, date } = item as Record<string, unknown>
+    if (typeof deck !== 'string' || !ID_PATTERN.test(deck)) return null
+    if (typeof score !== 'number' || !Number.isInteger(score) || score < 0 || score > MAX_LISTENING_SCORE) return null
+    if (out.some((b) => b.deck === deck)) continue
+    out.push({ deck, score, date: typeof date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(date) ? date.slice(0, 10) : '' })
+  }
+  return out
+}
+
+/** Keep the better of the stored and new score for a word set. Returns the new list and whether the score is a new best. */
+export function mergeListeningBest(list: ListeningBest[], deck: string, score: number, date: string): { list: ListeningBest[]; isBest: boolean } {
+  const prev = list.find((b) => b.deck === deck)
+  if (score <= 0 || (prev && prev.score >= score)) return { list, isBest: false }
+  return { list: [...list.filter((b) => b.deck !== deck), { deck, score, date }], isBest: true }
+}
+
 export type ValidationResult = { ok: true; state: ProgressState } | { ok: false; error: string }
 
 /**
@@ -112,6 +146,9 @@ export function validateProgress(input: unknown, knownIds?: Partial<Record<ListK
   const quiz = cleanQuiz(body.quizBest)
   if (quiz === undefined) return { ok: false, error: 'The saved culture challenge score is invalid.' }
   state.quizBest = quiz
+  const listening = cleanListening(body.listeningBest)
+  if (listening === null) return { ok: false, error: 'The saved listening game scores are invalid.' }
+  state.listeningBest = listening
   return { ok: true, state }
 }
 

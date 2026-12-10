@@ -1,4 +1,4 @@
-import { Hash, Heart, Layers, List, Scale, Type, VolumeX } from 'lucide-react'
+import { Gamepad2, Hash, ScanEye, Heart, Layers, List, Scale, Type, VolumeX } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Notice } from '../components/common/Notice'
@@ -6,7 +6,9 @@ import { PageHeader } from '../components/common/PageHeader'
 import { ProgressBar } from '../components/common/ProgressBar'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../components/common/Toolbar'
 import { CharacterIndex } from '../components/interactive/CharacterIndex'
+import { CharacterRecognition } from '../components/interactive/CharacterRecognition'
 import { Flashcards } from '../components/interactive/Flashcards'
+import { ListeningGame } from '../components/interactive/ListeningGame'
 import { NumbersGuide } from '../components/interactive/NumbersGuide'
 import { RulesGuide } from '../components/interactive/RulesGuide'
 import { PhraseActions } from '../components/interactive/PhraseActions'
@@ -20,7 +22,7 @@ import { percent } from '../utils/progress'
 import { isSpeechSupported } from '../utils/speech'
 import { filterPhrases } from '../utils/filters'
 
-type Mode = 'list' | 'cards' | 'chars' | 'numbers' | 'rules'
+type Mode = 'list' | 'cards' | 'chars' | 'numbers' | 'rules' | 'recognise' | 'game'
 
 const MODES: { id: Mode; label: string; icon: typeof List }[] = [
   { id: 'list', label: 'Phrasebook', icon: List },
@@ -28,6 +30,8 @@ const MODES: { id: Mode; label: string; icon: typeof List }[] = [
   { id: 'chars', label: 'Characters', icon: Type },
   { id: 'numbers', label: 'Numbers', icon: Hash },
   { id: 'rules', label: 'Rules', icon: Scale },
+  { id: 'recognise', label: 'Recognition', icon: ScanEye },
+  { id: 'game', label: 'Listening game', icon: Gamepad2 },
 ]
 
 export default function Mandarin() {
@@ -110,6 +114,10 @@ export default function Mandarin() {
           <NumbersGuide speechOk={speechOk} />
         ) : mode === 'rules' ? (
           <RulesGuide speechOk={speechOk} />
+        ) : mode === 'recognise' ? (
+          <CharacterRecognition speechOk={speechOk} onListeningGame={() => setMode('game')} />
+        ) : mode === 'game' ? (
+          <ListeningGame speechOk={speechOk} />
         ) : (
           <>
             <div className="mb-6 space-y-4">
