@@ -6,3 +6,6 @@ coverage
 playwright-report
 test-results
 .DS_Store
+
+# Course report (kept private, not published with the site)
+Taiwan_Student_Compass_Final_Project_Report*
