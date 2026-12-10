@@ -47,8 +47,8 @@ export default function Culture() {
         title={info.title}
         subtitle={info.subtitle}
         crumbs={[{ label: 'Home', path: '/' }, { label: 'Explore', path: '/explore' }, { label: info.title }]}
-        image="images/temple.webp"
-        imageAlt="The ornate roofs and courtyard of Mengjia Longshan Temple in Taipei, with visitors"
+        image="images/jiufen.webp"
+        imageAlt="Red lanterns hanging above a narrow lane in Jiufen at night"
       >
         <a
           href="#challenge"
