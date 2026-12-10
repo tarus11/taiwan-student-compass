@@ -4,7 +4,7 @@ import { ModuleIcon } from '../components/common/ModuleIcon'
 import { PageHeader } from '../components/common/PageHeader'
 import { GROUPS, MODULES } from '../data/modules'
 
-const IMAGES = { arrive: 'images/campus.webp', live: 'images/mrt.webp', explore: 'images/temple.webp' } as const
+const IMAGES = { arrive: 'images/campus.webp', live: 'images/mrt.webp', explore: 'images/taitung.webp' } as const
 
 export default function GroupPage({ group }: { group: 'arrive' | 'live' | 'explore' }) {
   const info = GROUPS[group]
