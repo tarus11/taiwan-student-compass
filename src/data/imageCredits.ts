@@ -2,7 +2,7 @@ import type { ImageCredit } from '../types/content'
 
 /**
  * Photographs downloaded from Wikimedia Commons on 2026-12-07 (store, dish and
- * transport photos on 2026-12-08; drink, store, night-market and culture photos on 2026-12-09),
+ * transport photos on 2026-12-08; drink, store, night-market and culture photos on 2026-12-09; Taipei, Fulong and Taipei Zoo destination photos on 2026-12-11),
  * resized (store, dish, drink and transport photos also centre-cropped or
  * cropped around the subject to 16:9) and converted to WebP (no other changes). Licence and author data were read
  * from each file's Commons metadata. Images under CC BY-SA remain under that
@@ -926,6 +926,78 @@ export const IMAGE_CREDITS: ImageCredit[] = [
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Judicial_Yuan_Building_central_20230503.jpg"
+  },
+  {
+    "file": "images/taipei-zoo.webp",
+    "subject": "taipei-zoo",
+    "title": "Taipei Zoo Entrance.jpg",
+    "author": "Yu tptw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Zoo_Entrance.jpg"
+  },
+  {
+    "file": "images/national-palace-museum.webp",
+    "subject": "national-palace-museum",
+    "title": "Taipei Taiwan National-Palace-Museum-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_National-Palace-Museum-01.jpg"
+  },
+  {
+    "file": "images/maokong.webp",
+    "subject": "maokong",
+    "title": "Maokong Gondola 2014 3.jpg",
+    "author": "Smiley.toerist",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maokong_Gondola_2014_3.jpg"
+  },
+  {
+    "file": "images/cks-memorial-hall.webp",
+    "subject": "cks-memorial-hall",
+    "title": "Taipei Taiwan Chiang-Kai-Shek-Memorial-Hall-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Chiang-Kai-Shek-Memorial-Hall-01.jpg"
+  },
+  {
+    "file": "images/dadaocheng-riverside.webp",
+    "subject": "dadaocheng-riverside",
+    "title": "Sanchong skyline from Dadaocheng Wharf 2013.jpg",
+    "author": "othree",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanchong_skyline_from_Dadaocheng_Wharf_2013.jpg"
+  },
+  {
+    "file": "images/longshan-temple.webp",
+    "subject": "longshan-temple",
+    "title": "Taipei Taiwan Mengjia-Longshan-Temple-00.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Mengjia-Longshan-Temple-00.jpg"
+  },
+  {
+    "file": "images/ximending.webp",
+    "subject": "ximending",
+    "title": "Ximending-commercial-buildings.jpg",
+    "author": "Alfred Twu",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Ximending-commercial-buildings.jpg"
+  },
+  {
+    "file": "images/fulong-beach.webp",
+    "subject": "fulong-beach",
+    "title": "Fulong Beach footbridge 20240705.jpg",
+    "author": "Allervous",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fulong_Beach_footbridge_20240705.jpg"
   },
 ]
 

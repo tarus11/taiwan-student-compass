@@ -1,13 +1,13 @@
-import { Bookmark, Globe, Smartphone } from 'lucide-react'
+import { Bookmark, Globe, Phone, Siren, Smartphone } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ExternalLink } from '../components/common/ExternalLink'
 import { Notice } from '../components/common/Notice'
 import { PageHeader } from '../components/common/PageHeader'
 import { VerifiedTag } from '../components/common/SourceList'
 import { ChipGroup, EmptyState, ResultCount, SearchField } from '../components/common/Toolbar'
 import { moduleById } from '../data/modules'
-import { RESOURCE_CATEGORIES, RESOURCES } from '../data/resources'
+import { EMERGENCY_NUMBERS, RESOURCE_CATEGORIES, RESOURCES } from '../data/resources'
 import { useAnnounce } from '../hooks/Announcer'
 import { useProgress } from '../hooks/ProgressContext'
 import { useFocusParam } from '../hooks/useFocusParam'
@@ -44,6 +44,32 @@ export default function Resources() {
           Links marked “Link checked” responded when this directory was last reviewed. Websites change — if a link fails, search for the organisation’s name. App availability and language
           options are shown only where confirmed.
         </Notice>
+
+        <section id="item-emergency-numbers" tabIndex={-1} aria-labelledby="emergency-title" className="panel mt-6 border-2 border-terracotta-ink p-5 outline-none sm:p-6">
+          <h2 id="emergency-title" className="flex items-center gap-2 text-2xl">
+            <Siren className="h-6 w-6 text-terracotta-ink" aria-hidden="true" /> Emergency in Taiwan
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {EMERGENCY_NUMBERS.map((e) => (
+              <li key={e.number}>
+                <a href={`tel:${e.number}`} className="flex min-h-11 items-center gap-4 rounded-lg bg-blush px-4 py-3 no-underline hover:underline" aria-label={`Call ${e.number}, ${e.label}`}>
+                  <Phone className="h-5 w-5 shrink-0 text-terracotta-ink" aria-hidden="true" />
+                  <span className="font-display text-4xl font-semibold text-terracotta-ink">{e.number}</span>
+                  <span>
+                    <span className="block font-semibold text-charcoal">{e.label}</span>
+                    <span lang="zh-Hant" className="zh text-sm text-muted">
+                      {e.chinese}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-charcoal">
+            For non-emergency questions in English, use the Foreigners in Taiwan hotline (1990) listed below. Need the words?{' '}
+            <Link to="/arrive/mandarin?focus=help">Emergency phrases in the Mandarin Survival Kit</Link>.
+          </p>
+        </section>
 
         <div className="mt-6 space-y-4">
           <SearchField value={query} onChange={setQuery} label="Search resources" placeholder="Search, e.g. “weather”, “bus” or “immigration”" />

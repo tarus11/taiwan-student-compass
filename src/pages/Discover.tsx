@@ -136,7 +136,7 @@ export default function Discover() {
 
   return (
     <>
-      <PageHeader eyebrow="Explore" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Explore', path: '/explore' }, { label: info.title }]} image="images/jiufen.webp" imageAlt="Red lanterns hanging above a narrow lane in Jiufen at night">
+      <PageHeader eyebrow="Explore" title={info.title} subtitle={info.subtitle} crumbs={[{ label: 'Home', path: '/' }, { label: 'Explore', path: '/explore' }, { label: info.title }]} image="images/taipei-zoo.webp" imageAlt="The entrance of Taipei Zoo, with its name in Chinese and English above a flower bed">
         <p className="max-w-xl text-sm text-muted">
           Discover the beauty, diversity and heritage of Taiwan through its natural landscapes, historic towns, cultural landmarks and vibrant cities. Make the most of your time as an
           international student by exploring the island and creating meaningful experiences beyond university life.

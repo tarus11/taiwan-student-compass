@@ -186,7 +186,7 @@ describe('Discover Taiwan', () => {
       expect(stored().bucketList).toEqual(['tainan'])
       expect(stored().visited).toEqual(['tainan'])
     })
-    expect(screen.getByText('1 of 21')).toBeInTheDocument()
+    expect(screen.getByText('1 of 29')).toBeInTheDocument()
   })
 
   it('selects a destination from the map', async () => {
@@ -290,6 +290,14 @@ describe('Digital Lifelines and My Compass', () => {
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+
+  it('shows the emergency numbers as a Digital Lifelines card, not in the footer', async () => {
+    renderAt('/digital-lifelines')
+    const card = await screen.findByRole('region', { name: 'Emergency in Taiwan' })
+    expect(within(card).getByRole('link', { name: 'Call 110, Police' })).toHaveAttribute('href', 'tel:110')
+    expect(within(card).getByRole('link', { name: 'Call 119, Fire and ambulance' })).toHaveAttribute('href', 'tel:119')
+    expect(within(screen.getByRole('contentinfo')).queryByText(/110/)).toBeNull()
   })
 
   it('shows meaningful empty states for first-time users', async () => {

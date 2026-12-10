@@ -60,6 +60,14 @@ export function buildIndex(): SearchEntry[] {
     ...HOLIDAYS.map((h) => ({ id: `holiday-${h.id}`, category: 'Culture' as const, title: h.name, subtitle: `${h.chinese} · ${h.when}`, path: focus('/explore/culture', h.id), text: [h.customs, h.tip ?? '', 'festival holiday'] })),
     ...CULTURE_SCENARIOS.map((s) => ({ id: `scenario-${s.id}`, category: 'Culture' as const, title: `Challenge: ${s.topic}`, subtitle: s.situation, path: '/explore/culture?challenge=1', text: [s.context] })),
     ...DESTINATIONS.map((d) => ({ id: d.id, category: 'Destinations' as const, title: d.name, subtitle: `${d.chinese} · ${d.area}`, path: focus('/explore/discover', d.id), text: [d.description, ...d.experiences] })),
+    {
+      id: 'emergency-numbers',
+      category: 'Digital resources',
+      title: 'Emergency numbers: 110 police, 119 fire and ambulance',
+      subtitle: 'Call 110 or 119 in an emergency in Taiwan.',
+      path: focus('/digital-lifelines', 'emergency-numbers'),
+      text: ['emergency police fire ambulance help 警察 救護車 phone call'],
+    },
     ...RESOURCES.map((r) => ({ id: r.id, category: 'Digital resources' as const, title: r.name, subtitle: r.description, path: focus('/digital-lifelines', r.id), text: [r.whyUseful, r.category] })),
   ]
 }

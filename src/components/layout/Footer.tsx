@@ -41,7 +41,6 @@ export function Footer() {
               <Link to="/about#credits" className="text-lime no-underline hover:text-ivory hover:underline">Image credits</Link>
             </li>
           </ul>
-          <p className="mt-6 text-xs text-lime/80">Emergency in Taiwan: 110 police · 119 fire &amp; ambulance</p>
         </nav>
       </div>
       <div className="border-t border-white/10">

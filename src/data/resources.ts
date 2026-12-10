@@ -68,3 +68,9 @@ export const RESOURCES: DigitalResource[] = [
   // Waste
   { id: 'taipei-dep', name: 'Taipei Department of Environmental Protection', category: 'waste', description: 'Taipei’s rules on garbage bags, recycling and collection times.', whyUseful: 'Find out how and when to dispose of waste in Taipei.', platforms: ['Web'], url: 'https://www.dep.gov.taipei/', verified: v },
 ]
+
+/** Emergency numbers shown on the Digital Lifelines emergency card (national numbers, see CONTENT_REVIEW.md). */
+export const EMERGENCY_NUMBERS: { number: string; label: string; chinese: string }[] = [
+  { number: '110', label: 'Police', chinese: '警察' },
+  { number: '119', label: 'Fire and ambulance', chinese: '消防、救護車' },
+]
