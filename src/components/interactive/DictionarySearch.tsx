@@ -2,8 +2,8 @@ import { BookA, Loader2, PenLine, Search } from 'lucide-react'
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { CHARACTERS } from '../../data/characters'
 import { STROKE_RULES } from '../../data/rules'
-import { asset } from '../../utils/assets'
-import { prepareEntries, searchDictionary, type DictEntry, type DictionaryFile } from '../../utils/dictionary'
+import { searchDictionary, type DictEntry, type DictionaryFile } from '../../utils/dictionary'
+import { loadDictionary } from '../../utils/dictionaryLoader'
 import { EmptyState, SearchField } from '../common/Toolbar'
 import { ExternalLink } from '../common/ExternalLink'
 import { ListenButton } from './MandarinText'
@@ -15,16 +15,9 @@ type Load = { status: 'loading' } | { status: 'error' } | { status: 'ready'; ent
 const WITH_STROKES = new Set([...CHARACTERS.map((c) => c.char), ...STROKE_RULES.flatMap((r) => (r.examples ?? []).map((e) => e.chinese))])
 const COMMON = new Map(CHARACTERS.map((c) => [c.char, c]))
 
-async function loadFile(name: string): Promise<{ entries: DictEntry[]; file: DictionaryFile }> {
-  const res = await fetch(asset(`dictionary/${name}`))
-  if (!res.ok) throw new Error(String(res.status))
-  const file = (await res.json()) as DictionaryFile
-  return { file, entries: prepareEntries(file.entries) }
-}
-
 /** Search every Traditional character (and optionally words) by English, Pinyin or characters. */
-export function DictionarySearch({ speechOk }: { speechOk: boolean }) {
-  const [query, setQuery] = useState('')
+export function DictionarySearch({ speechOk, initialQuery = '' }: { speechOk: boolean; initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery)
   const deferred = useDeferredValue(query)
   const [withWords, setWithWords] = useState(false)
   const [chars, setChars] = useState<Load>({ status: 'loading' })
@@ -33,7 +26,7 @@ export function DictionarySearch({ speechOk }: { speechOk: boolean }) {
 
   useEffect(() => {
     let live = true
-    loadFile('characters.json').then(
+    loadDictionary('characters.json').then(
       (r) => live && setChars({ status: 'ready', ...r }),
       () => live && setChars({ status: 'error' }),
     )
@@ -47,7 +40,7 @@ export function DictionarySearch({ speechOk }: { speechOk: boolean }) {
     setWithWords(next)
     if (next && (!words || words.status === 'error')) {
       setWords({ status: 'loading' })
-      loadFile('words.json').then(
+      loadDictionary('words.json').then(
         (r) => setWords({ status: 'ready', ...r }),
         () => setWords({ status: 'error' }),
       )

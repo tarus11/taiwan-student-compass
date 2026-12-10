@@ -87,6 +87,10 @@ describe('content integrity', () => {
     }
   })
 
+  it('has a photo for every dish and drink', () => {
+    for (const f of FOODS) expect(f.image, f.id).toBeTruthy()
+  })
+
   it('has every referenced image on disk with a credit', () => {
     const credited = new Set(IMAGE_CREDITS.map((c) => c.file))
     for (const item of [...DESTINATIONS, ...STORES, ...FOODS, ...TRANSPORT_GUIDES, ...NIGHT_MARKETS, ...CULTURE_TOPICS, ...HOLIDAYS]) {

@@ -270,6 +270,28 @@ describe('Digital Lifelines and My Compass', () => {
     expect(within(card).getByRole('link', { name: 'LINE' })).toHaveAttribute('href', '#/digital-lifelines?focus=line')
   })
 
+  it('saves a full progress report as PDF through the print dialog', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderAt('/digital-lifelines')
+    await user.click(await screen.findByRole('button', { name: 'Bookmark LINE' }))
+    unmount()
+    const print = vi.fn()
+    vi.stubGlobal('print', print)
+    try {
+      renderAt('/my-compass')
+      await user.click(await screen.findByRole('button', { name: /Save as PDF/ }))
+      expect(print).toHaveBeenCalledTimes(1)
+      expect(document.title).toMatch(/^taiwan-student-compass-progress-\d{4}-\d{2}-\d{2}$/)
+      const report = screen.getByTestId('progress-report')
+      expect(report).toHaveTextContent('Taiwan Student Compass: my progress')
+      expect(report).toHaveTextContent('Bookmarked resources (1)')
+      expect(within(report).getByText('LINE')).toBeInTheDocument()
+      expect(report).toHaveTextContent(/Arrival checklist: 0 of \d+ done/)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('shows meaningful empty states for first-time users', async () => {
     renderAt('/my-compass')
     expect(await screen.findByText(/Nothing is saved yet/)).toBeInTheDocument()
@@ -319,6 +341,25 @@ describe('global search', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /Taiwanese Food/ })).toBeInTheDocument()
   })
 
+  it('includes dictionary characters and opens the dictionary at the result', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(readFileSync(resolve('public/dictionary/characters.json'), 'utf8'), { status: 200 })),
+    )
+    try {
+      const user = userEvent.setup()
+      renderAt('/')
+      await user.click(screen.getByRole('button', { name: 'Search' }))
+      await user.type(await screen.findByRole('searchbox', { name: 'Search all content' }), 'dragon')
+      const section = await screen.findByRole('region', { name: 'Dictionary characters' })
+      await user.click(within(section).getByRole('button', { name: /龍.*lóng/ }))
+      expect(await screen.findByRole('searchbox', { name: 'Search the dictionary' })).toHaveValue('龍')
+      expect(await screen.findByRole('list', { name: 'Characters found' })).toHaveTextContent('龍')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('shows a clear no-results message', async () => {
     const user = userEvent.setup()
     renderAt('/')
@@ -354,13 +395,11 @@ describe('theme toggle', () => {
 })
 
 describe('store and dish photos', () => {
-  it('shows a described photo with the Chinese name on dish cards, and the tile when a dish has no photo', async () => {
+  it('shows a described photo with the Chinese name on dish cards', async () => {
     renderAt('/live/food')
     const card = (await screen.findByRole('heading', { name: 'Beef noodle soup' })).closest('li')!
     expect(within(card).getByRole('img', { name: /beef noodle soup/i })).toHaveAttribute('src', expect.stringContaining('images/food/beef-noodles.webp'))
     expect(within(card).getAllByText('牛肉麵').length).toBeGreaterThan(0)
-    const noPhoto = screen.getByRole('heading', { name: /Rice roll/ }).closest('li')!
-    expect(within(noPhoto).queryByRole('img')).toBeNull()
   })
 
   it('shows a storefront photo on store cards', async () => {
@@ -490,12 +529,12 @@ describe('Character dictionary', () => {
       expect(within(chars).getAllByRole('listitem')[0]).toHaveTextContent('Common · Thanking')
       fireEvent.change(field, { target: { value: '学' } })
       await waitFor(() => expect(within(screen.getByRole('list', { name: 'Characters found' })).getAllByRole('listitem')[0]).toHaveTextContent('學'))
-      expect(fetchMock).toHaveBeenCalledTimes(1)
       fireEvent.click(screen.getByRole('button', { name: /Also search words/ }))
       fireEvent.change(field, { target: { value: 'library' } })
       const words = await screen.findByRole('list', { name: 'Words found' }, { timeout: 5000 })
       expect(within(words).getAllByRole('listitem')[0]).toHaveTextContent('圖書館')
-      expect(fetchMock).toHaveBeenCalledTimes(2)
+      // Words load only when asked for (the character file may already be cached from an earlier search).
+      expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith('words.json'))).toHaveLength(1)
     } finally {
       vi.unstubAllGlobals()
     }

@@ -60,6 +60,8 @@ export default function Mandarin() {
     if (m !== 'list') next.set('mode', m)
     else next.delete('mode')
     next.delete('focus')
+    next.delete('view')
+    next.delete('q')
     setParams(next, { replace: true })
   }
   const clear = () => {

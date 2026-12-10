@@ -113,7 +113,10 @@ function rawScore(e: DictEntry, q: string, han: boolean, wordRx: RegExp | null, 
 
 function score(e: DictEntry, q: string, han: boolean, wordRx: RegExp | null, compact: string, tones: string, vKey: string): number {
   const s = rawScore(e, q, han, wordRx, compact, tones, vKey)
-  return s > 0 && e.minor ? Math.max(1, s - 20) : s
+  if (s <= 0) return s
+  // Surnames, abbreviations and names, and characters that almost no dictionary word uses (rare or obscure ones), rank lower.
+  const rare = [...e.trad].length === 1 && e.uses < 3
+  return Math.max(1, s - (e.minor ? 20 : 0) - (rare ? 25 : 0))
 }
 
 export interface DictionaryResult {

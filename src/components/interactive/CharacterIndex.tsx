@@ -1,5 +1,6 @@
 import { BookOpen, LibraryBig, PenLine, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { CHARACTER_GROUPS, CHARACTERS } from '../../data/characters'
 import type { CharacterGroup, HanziEntry } from '../../types/content'
 import { useFocusParam } from '../../hooks/useFocusParam'
@@ -15,7 +16,15 @@ import { StrokeOrder } from './StrokeOrder'
  * and an animated stroke order.
  */
 export function CharacterIndex({ speechOk }: { speechOk: boolean }) {
-  const [view, setView] = useState<'common' | 'dictionary'>('common')
+  // ?view=dictionary&q=… (from site-wide search) opens the dictionary with that search.
+  const [params] = useSearchParams()
+  const q = params.get('q') ?? ''
+  const dictionary = params.get('view') === 'dictionary'
+  return <CharacterViews key={`${dictionary}-${q}`} speechOk={speechOk} initialView={dictionary ? 'dictionary' : 'common'} initialQuery={q} />
+}
+
+function CharacterViews({ speechOk, initialView, initialQuery }: { speechOk: boolean; initialView: 'common' | 'dictionary'; initialQuery: string }) {
+  const [view, setView] = useState(initialView)
   return (
     <div>
       <div role="group" aria-label="Character list" className="mb-6 flex flex-wrap gap-2">
@@ -26,7 +35,7 @@ export function CharacterIndex({ speechOk }: { speechOk: boolean }) {
           <LibraryBig className="h-4 w-4" aria-hidden="true" /> All characters (dictionary)
         </button>
       </div>
-      {view === 'common' ? <CommonCharacters speechOk={speechOk} /> : <DictionarySearch speechOk={speechOk} />}
+      {view === 'common' ? <CommonCharacters speechOk={speechOk} /> : <DictionarySearch speechOk={speechOk} initialQuery={initialQuery} />}
     </div>
   )
 }

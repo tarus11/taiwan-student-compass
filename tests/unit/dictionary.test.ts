@@ -41,6 +41,7 @@ describe('dictionary search', () => {
     expect(first(chars, 'nu3')).toBe('女')
     expect(searchDictionary(chars, 'book').results[0].pinyin).toBe('shū')
     expect(first(chars, 'water')).toBe('水')
+    expect(first(chars, 'dragon')).toBe('龍')
   })
 
   it('breaks a typed word into its characters, in order', () => {
