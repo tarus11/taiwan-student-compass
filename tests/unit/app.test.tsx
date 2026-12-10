@@ -292,11 +292,14 @@ describe('Digital Lifelines and My Compass', () => {
     }
   })
 
-  it('shows the emergency numbers as a Digital Lifelines card, not in the footer', async () => {
+  it('lists emergency numbers as Emergencies panels with call buttons and official links, not in the footer', async () => {
     renderAt('/digital-lifelines')
-    const card = await screen.findByRole('region', { name: 'Emergency in Taiwan' })
-    expect(within(card).getByRole('link', { name: 'Call 110, Police' })).toHaveAttribute('href', 'tel:110')
-    expect(within(card).getByRole('link', { name: 'Call 119, Fire and ambulance' })).toHaveAttribute('href', 'tel:119')
+    const police = (await screen.findByRole('heading', { name: 'Police: call 110' })).closest('li')!
+    expect(within(police).getByText('Emergencies')).toBeInTheDocument()
+    expect(within(police).getByRole('link', { name: 'Call 110' })).toHaveAttribute('href', 'tel:110')
+    expect(within(police).getByRole('link', { name: /Visit website/ })).toHaveAttribute('href', 'https://www.npa.gov.tw/en/')
+    const fire = screen.getByRole('heading', { name: 'Fire and ambulance: call 119' }).closest('li')!
+    expect(within(fire).getByRole('link', { name: 'Call 119' })).toHaveAttribute('href', 'tel:119')
     expect(within(screen.getByRole('contentinfo')).queryByText(/110/)).toBeNull()
   })
 

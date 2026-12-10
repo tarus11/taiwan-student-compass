@@ -4,6 +4,7 @@ import { LAST_LINK_CHECK } from './sources'
 const v = LAST_LINK_CHECK
 
 export const RESOURCE_CATEGORIES: { id: ResourceCategory; label: string }[] = [
+  { id: 'emergency', label: 'Emergencies' },
   { id: 'university', label: 'University services' },
   { id: 'immigration', label: 'Immigration' },
   { id: 'government', label: 'Government services' },
@@ -24,6 +25,9 @@ export const RESOURCE_CATEGORIES: { id: ResourceCategory; label: string }[] = [
  * observed; leave undefined when unknown.
  */
 export const RESOURCES: DigitalResource[] = [
+  // Emergencies (links checked 2026-12-11)
+  { id: 'police-110', name: 'Police: call 110', category: 'emergency', description: 'Taiwan’s police emergency number, run by the National Police Agency. Call 110 for crime, traffic accidents or when you feel unsafe.', whyUseful: 'Tell the operator where you are first. The agency’s English website has information on police services.', platforms: ['Web'], english: true, url: 'https://www.npa.gov.tw/en/', verified: '2026-12-11', call: '110' },
+  { id: 'nfa', name: 'Fire and ambulance: call 119', category: 'emergency', description: 'Taiwan’s number for fire, ambulance and rescue, run by the National Fire Agency.', whyUseful: 'Call 119 for fires, medical emergencies and rescues. The agency’s website also covers fire safety and earthquake and typhoon preparedness.', platforms: ['Web'], english: true, url: 'https://www.nfa.gov.tw/eng/', verified: '2026-12-11', call: '119' },
   // University (NTUST)
   { id: 'ntust-website', name: 'NTUST official website', category: 'university', description: 'The university’s official English site with news, academic calendar and department links.', whyUseful: 'The authoritative starting point for anything about Taiwan Tech.', platforms: ['Web'], english: true, url: 'https://www.ntust.edu.tw/home.php?Lang=en', verified: v },
   { id: 'ntust-oia', name: 'NTUST Office of International Affairs', category: 'university', description: 'Support for international students: admission, arrival, residence, insurance and events.', whyUseful: 'Your first contact for visas, ARC, insurance and arrival questions at NTUST.', platforms: ['Web'], english: true, url: 'https://oia.ntust.edu.tw/index.php?Lang=en', verified: v },
@@ -36,7 +40,7 @@ export const RESOURCES: DigitalResource[] = [
   { id: 'boca', name: 'Bureau of Consular Affairs', category: 'immigration', description: 'Ministry of Foreign Affairs information on visas and entry.', whyUseful: 'Check the visa rules that apply to your nationality.', platforms: ['Web'], english: true, url: 'https://www.boca.gov.tw/mp-2.html', verified: v },
   { id: 'arrival-card', name: 'Online Arrival Card', category: 'immigration', description: 'Submit your arrival card online before landing.', whyUseful: 'Saves time at the immigration counter.', platforms: ['Web'], url: 'https://twac.immigration.gov.tw/', verified: v },
   // Government
-  { id: 'nhi', name: 'National Health Insurance Administration', category: 'government', description: 'Information on Taiwan’s National Health Insurance for foreign residents.', whyUseful: 'Understand NHI eligibility and how to use your NHI card.', platforms: ['Web'], url: 'https://www.nhi.gov.tw/en/' },
+  { id: 'nhi', name: 'National Health Insurance Administration', category: 'government', description: 'Information on Taiwan’s National Health Insurance for foreign residents.', whyUseful: 'Understand NHI eligibility and how to use your NHI card.', platforms: ['Web'], url: 'https://www.nhi.gov.tw/en/', verified: '2026-12-11' },
   { id: 'taiwan-gov', name: 'Taiwan.gov.tw', category: 'government', description: 'The Executive Yuan’s portal with general information about Taiwan.', whyUseful: 'Background on public holidays, government and society.', platforms: ['Web'], url: 'https://www.taiwan.gov.tw/', verified: v },
   // Transport
   { id: 'taipei-metro', name: 'Taipei Metro', category: 'transport', description: 'Maps, fares, rules and service updates for the Taipei MRT.', whyUseful: 'Plan metro trips and check service disruptions.', platforms: ['Web', 'iOS', 'Android'], english: true, url: 'https://english.metro.taipei/', verified: v },
@@ -57,7 +61,6 @@ export const RESOURCES: DigitalResource[] = [
   { id: 'cwa', name: 'Central Weather Administration', category: 'weather', description: 'Official forecasts, typhoon warnings and earthquake reports.', whyUseful: 'Check typhoon alerts and the weather before trips.', platforms: ['Web', 'iOS', 'Android'], english: true, url: 'https://www.cwa.gov.tw/eng/', verified: v },
   // Safety
   { id: 'nia-1990', name: 'Foreigners in Taiwan hotline (1990)', category: 'safety', description: 'National Immigration Agency notice about its multilingual information hotline for foreign residents, reached by dialling 1990 in Taiwan.', whyUseful: 'Ask questions about living in Taiwan in English and other languages. In an emergency call 110 (police) or 119 (fire and ambulance).', platforms: ['Web'], english: true, url: 'https://www.immigration.gov.tw/5475/5478/6928/6940/204896/204917/', verified: v },
-  { id: 'nfa', name: 'National Fire Agency', category: 'safety', description: 'Fire safety and disaster prevention information.', whyUseful: 'Learn earthquake and typhoon preparedness.', platforms: ['Web'], url: 'https://www.nfa.gov.tw/', verified: v },
   { id: 'cdc', name: 'Taiwan Centers for Disease Control', category: 'safety', description: 'Public health information, vaccinations and disease alerts.', whyUseful: 'Check health advisories such as dengue fever alerts in summer.', platforms: ['Web'], url: 'https://www.cdc.gov.tw/', verified: v },
   // Tourism
   { id: 'taiwan-tourism', name: 'Taiwan Tourism Administration', category: 'tourism', description: 'Official tourism information about destinations and events.', whyUseful: 'Plan weekend trips and discover festivals.', platforms: ['Web'], english: true, url: 'https://eng.taiwan.net.tw/', verified: v },
@@ -67,10 +70,4 @@ export const RESOURCES: DigitalResource[] = [
   { id: 'pchome', name: 'PChome 24h', category: 'shopping', description: 'An online retailer known for fast delivery.', whyUseful: 'Electronics and household items with quick delivery.', platforms: ['Web', 'iOS', 'Android'], url: 'https://24h.pchome.com.tw/', verified: v },
   // Waste
   { id: 'taipei-dep', name: 'Taipei Department of Environmental Protection', category: 'waste', description: 'Taipei’s rules on garbage bags, recycling and collection times.', whyUseful: 'Find out how and when to dispose of waste in Taipei.', platforms: ['Web'], url: 'https://www.dep.gov.taipei/', verified: v },
-]
-
-/** Emergency numbers shown on the Digital Lifelines emergency card (national numbers, see CONTENT_REVIEW.md). */
-export const EMERGENCY_NUMBERS: { number: string; label: string; chinese: string }[] = [
-  { number: '110', label: 'Police', chinese: '警察' },
-  { number: '119', label: 'Fire and ambulance', chinese: '消防、救護車' },
 ]

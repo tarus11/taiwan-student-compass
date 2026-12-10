@@ -295,6 +295,7 @@ export interface Destination {
 }
 
 export type ResourceCategory =
+  | 'emergency'
   | 'university'
   | 'immigration'
   | 'government'
@@ -319,6 +320,8 @@ export interface DigitalResource {
   english?: boolean
   url: string
   verified?: string
+  /** Phone number shown as a “Call” button (emergency numbers only). */
+  call?: string
 }
 
 export interface ImageCredit {

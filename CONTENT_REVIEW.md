@@ -37,7 +37,7 @@ Last review: **2026-12-07**. Re-run the checks below at least once per semester 
 |---|---|---|
 | **Bus+ app** | Its website (`busplus.com.tw`) did not respond, so no official link could be verified. **Removed** from the Digital Lifelines directory; it is mentioned only by name as an example app in the bus guide. | Add back with an official link once verified. |
 | Hi-Life website | Returned HTTP 403 to the automated check (bot blocking). Shown with “Link not yet verified”. | Open manually in a browser and set `verified` if it works. |
-| NHI Administration website | HTTP 403 to automated check. Shown as not yet verified. | Same as above. |
+| NHI Administration website | HTTP 403 to the automated check; confirmed working in a browser by the project author on 2026-12-11 and marked as checked on that date. | None. |
 | Watsons Taiwan, momo shop, Uber Taiwan, Taiwan Taxi | Blocked or did not respond to automated checks. Watsons appears only by name; the others are not linked. | Verify manually before adding links. |
 | App platform availability (iOS/Android) | Based on the services’ public presence; not checked in app stores. | Optional: confirm in app stores. |
 | Mandarin phrases (67) and dietary card sentences | Written in Taiwanese Mandarin usage with Traditional characters and dictionary-tone Pinyin. Not yet reviewed by a native speaker. | Ask a native Taiwanese Mandarin speaker (e.g. a classmate or the language centre) to review `src/data/phrases.ts` and `DIETARY_OPTIONS` in `src/data/food.ts`. |

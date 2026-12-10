@@ -16,7 +16,7 @@ export const SOURCES = {
   niaHotline: { organisation: 'National Immigration Agency (NIA)', url: 'https://www.immigration.gov.tw/5475/5478/6928/6940/204896/204917/', description: 'Notice that the Foreigners in Taiwan hotline moved to the short number 1990.', verified: v },
   boca: { organisation: 'Bureau of Consular Affairs, MOFA', url: 'https://www.boca.gov.tw/mp-2.html', description: 'Official visa types, eligibility and application rules by nationality.', verified: v },
   studyInTaiwan: { organisation: 'Study in Taiwan (Ministry of Education)', url: 'https://www.studyintaiwan.org/', description: 'Government portal for international students, including living and insurance information.', verified: v },
-  nhi: { organisation: 'National Health Insurance Administration', url: 'https://www.nhi.gov.tw/en/', description: 'National Health Insurance eligibility and enrolment for foreign residents.' },
+  nhi: { organisation: 'National Health Insurance Administration', url: 'https://www.nhi.gov.tw/en/', description: 'National Health Insurance eligibility and enrolment for foreign residents.', verified: '2026-12-11' },
   ntust: { organisation: 'National Taiwan University of Science and Technology', url: 'https://www.ntust.edu.tw/home.php?Lang=en', description: 'Official NTUST English website.', verified: v },
   ntustOia: { organisation: 'NTUST Office of International Affairs', url: 'https://oia.ntust.edu.tw/index.php?Lang=en', description: 'Admission, arrival, residence and insurance guidance for NTUST international students.', verified: v },
   airport: { organisation: 'Taoyuan International Airport', url: 'https://www.taoyuan-airport.com/english', description: 'Official airport information: terminals, transport and services.', verified: v },
