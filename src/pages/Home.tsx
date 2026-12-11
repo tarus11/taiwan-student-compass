@@ -11,7 +11,7 @@ const JOURNEY = [
   { step: '01', title: 'Arrive', text: 'A checklist for every stage from packing to your first month, plus the Mandarin you need on day one.', to: '/arrive' },
   { step: '02', title: 'Living', text: 'Transport, food and the convenience-store services that make daily life in Taiwan easy.', to: '/live' },
   { step: '03', title: 'Explore', text: 'Understand local customs and discover the island beyond campus.', to: '/explore' },
-  { step: '04', title: 'Thrive', text: 'Track your progress, save what matters and pick up where you left off in My Compass.', to: '/my-compass' },
+  { step: '04', title: 'Thrive', text: 'Track your progress, save what matters and pick up where you left off in My Compass.', to: '/my-compass', link: 'My Compass' },
 ]
 
 const TOOLS = [
@@ -99,7 +99,7 @@ export default function Home() {
               <h3 className="mt-2 text-xl">{j.title}</h3>
               <p className="mt-2 text-sm text-muted">{j.text}</p>
               <Link to={j.to} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold no-underline hover:underline">
-                Go to {j.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                Go to {'link' in j ? j.link : j.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </li>
           ))}
@@ -177,7 +177,7 @@ export default function Home() {
               <p className="mt-3 text-lime/90">Historic towns, mountain lakes and the Pacific coast — all within reach of campus by train.</p>
             </div>
             <Link to="/explore/discover" className="btn border border-lime/40 text-ivory hover:bg-white/10">
-              See all 21 destinations <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              See all {DESTINATIONS.length} destinations <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
