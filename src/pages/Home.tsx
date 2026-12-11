@@ -228,11 +228,11 @@ export default function Home() {
           <div>
             <p className="eyebrow">Project purpose</p>
             <h2 id="purpose-title" className="mt-2 text-3xl sm:text-4xl">
-              Designed with students, for students.
+              Designed by a student, for students.
             </h2>
             <p className="mt-4 text-muted">
-              Taiwan Student Compass applies digital learning design to the real challenge of starting life in a new country. It is an independent academic project — not an official
-              university or government service.
+              Taiwan Student Compass is designed to help with the real challenge of starting life in a new country. It is an independent academic project, not an official university or
+              government service.
             </p>
             <Link to="/about" className="mt-4 inline-flex items-center gap-1 font-semibold no-underline hover:underline">
               About the project <ArrowRight className="h-4 w-4" aria-hidden="true" />
