@@ -58,7 +58,7 @@ export interface Phrase {
   context: string
 }
 
-export type CharacterGroup = 'greetings' | 'signs' | 'places' | 'directions' | 'food' | 'money' | 'convenience' | 'everyday'
+export type CharacterGroup = 'greetings' | 'signs' | 'places' | 'directions' | 'food' | 'money' | 'convenience' | 'everyday' | 'market-buying'
 
 /** One entry in the character index: a single character and an everyday word that uses it. */
 export interface HanziEntry {
@@ -68,7 +68,10 @@ export interface HanziEntry {
   meaning: string
   /** Short label: where the character is usually seen, e.g. “Doors” or “Price tags”. */
   where: string
+  /** Main category, shown on the card in mixed quizzes. */
   group: CharacterGroup
+  /** Other categories whose filter, quiz and listening set also include this character. */
+  also?: CharacterGroup[]
   word: string
   wordPinyin: string
   wordEnglish: string

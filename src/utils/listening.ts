@@ -1,7 +1,8 @@
-import { CHARACTERS } from '../data/characters'
+import { CHARACTER_GROUPS, CHARACTERS } from '../data/characters'
 import { NUMBER_WORDS, WEEKDAYS } from '../data/numbers'
 import { PHRASES } from '../data/phrases'
 import type { CharacterGroup } from '../types/content'
+import { inCharacterGroup } from './filters'
 import { monthName, MONTH_NAMES } from './numbers'
 import { shuffle } from './text'
 
@@ -18,17 +19,19 @@ export interface ListeningItem {
   english: string
 }
 
-export const DECKS = [
-  { id: 'greetings', label: 'Greetings & polite words' },
-  { id: 'convenience', label: 'Convenience stores' },
-  { id: 'food', label: 'Food & drink' },
+/** Character categories played together as one set; every other category is a set of its own. */
+const SIGN_GROUPS: CharacterGroup[] = ['signs', 'places', 'directions']
+
+export type DeckId = CharacterGroup | 'numbers' | 'phrases' | 'all'
+
+/** New character categories appear here automatically. Best scores are saved by set id, so ids must not change. */
+export const DECKS: { id: DeckId; label: string }[] = [
+  ...CHARACTER_GROUPS.filter((g) => !SIGN_GROUPS.includes(g.id)),
   { id: 'signs', label: 'Signs, places & directions' },
   { id: 'numbers', label: 'Numbers, months & weekdays' },
   { id: 'phrases', label: 'Short phrases' },
   { id: 'all', label: 'Everything' },
-] as const
-
-export type DeckId = (typeof DECKS)[number]['id']
+]
 
 export const GRID_SIZES = [6, 12, 24] as const
 export const SOLO_SECONDS = 60
@@ -36,7 +39,7 @@ export const WORDS_PER_TURN = 10
 export const MAX_PLAYERS = 4
 
 const fromCharacters = (groups: CharacterGroup[]): ListeningItem[] =>
-  CHARACTERS.filter((c) => groups.includes(c.group)).map((c) => ({ key: c.id, chinese: c.word, pinyin: c.wordPinyin, english: c.wordEnglish }))
+  CHARACTERS.filter((c) => groups.some((g) => inCharacterGroup(c, g))).map((c) => ({ key: c.id, chinese: c.word, pinyin: c.wordPinyin, english: c.wordEnglish }))
 
 function numberItems(): ListeningItem[] {
   return [
@@ -59,19 +62,13 @@ function phraseItems(): ListeningItem[] {
 /** Words for a deck: no duplicates and no Arabic numerals (they would give the answer away). */
 export function buildDeck(deck: DeckId): ListeningItem[] {
   const raw: ListeningItem[] =
-    deck === 'greetings'
-      ? fromCharacters(['greetings'])
-      : deck === 'convenience'
-        ? fromCharacters(['convenience'])
-        : deck === 'food'
-          ? fromCharacters(['food'])
-          : deck === 'signs'
-            ? fromCharacters(['signs', 'places', 'directions'])
-            : deck === 'numbers'
-              ? numberItems()
-              : deck === 'phrases'
-                ? phraseItems()
-                : [...fromCharacters(['greetings', 'signs', 'places', 'directions', 'food', 'money', 'convenience', 'everyday']), ...numberItems(), ...phraseItems()]
+    deck === 'numbers'
+      ? numberItems()
+      : deck === 'phrases'
+        ? phraseItems()
+        : deck === 'all'
+          ? [...fromCharacters(CHARACTER_GROUPS.map((g) => g.id)), ...numberItems(), ...phraseItems()]
+          : fromCharacters(deck === 'signs' ? SIGN_GROUPS : [deck])
   const seen = new Set<string>()
   return raw.filter((item) => {
     if (/[0-9]/.test(item.chinese) || seen.has(item.chinese)) return false

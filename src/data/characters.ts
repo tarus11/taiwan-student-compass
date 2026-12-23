@@ -9,6 +9,7 @@ export const CHARACTER_GROUPS: { id: CharacterGroup; label: string }[] = [
   { id: 'money', label: 'Money & shopping' },
   { id: 'convenience', label: 'Convenience stores' },
   { id: 'everyday', label: 'Campus & everyday' },
+  { id: 'market-buying', label: 'Market: buying & units' },
 ]
 
 /**
@@ -134,20 +135,23 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-coffee', char: '咖', pinyin: 'kā', meaning: '(used in coffee)', where: 'Cafés', group: 'food', word: '咖啡', wordPinyin: 'kāfēi', wordEnglish: 'coffee' },
 
   // Money & shopping
-  { id: 'char-yuan', char: '元', pinyin: 'yuán', meaning: 'dollar (written)', where: 'Price tags', group: 'money', word: '100元', wordPinyin: 'yībǎi yuán', wordEnglish: 'NT$100 on a price tag' },
-  { id: 'char-kuai', char: '塊', pinyin: 'kuài', meaning: 'dollar (spoken)', where: 'Talking prices', group: 'money', word: '一百塊', wordPinyin: 'yībǎi kuài', wordEnglish: 'a hundred dollars' },
-  { id: 'char-money', char: '錢', pinyin: 'qián', meaning: 'money', where: 'Paying', group: 'money', word: '多少錢', wordPinyin: 'duōshǎo qián', wordEnglish: 'how much?' },
-  { id: 'char-buy', char: '買', pinyin: 'mǎi', meaning: 'buy', where: 'Shopping', group: 'money', word: '買票', wordPinyin: 'mǎi piào', wordEnglish: 'buy a ticket' },
-  { id: 'char-sell', char: '賣', pinyin: 'mài', meaning: 'sell', where: 'Shops & stalls', group: 'money', word: '賣完了', wordPinyin: 'mài wán le', wordEnglish: 'sold out' },
+  { id: 'char-yuan', char: '元', pinyin: 'yuán', meaning: 'dollar (written)', where: 'Price tags', group: 'money', also: ['market-buying'], word: '100元', wordPinyin: 'yībǎi yuán', wordEnglish: 'NT$100 on a price tag' },
+  { id: 'char-kuai', char: '塊', pinyin: 'kuài', meaning: 'dollar (spoken)', where: 'Talking prices', group: 'money', also: ['market-buying'], word: '一百塊', wordPinyin: 'yībǎi kuài', wordEnglish: 'a hundred dollars' },
+  { id: 'char-money', char: '錢', pinyin: 'qián', meaning: 'money', where: 'Paying', group: 'money', also: ['market-buying'], word: '多少錢', wordPinyin: 'duōshǎo qián', wordEnglish: 'how much?' },
+  { id: 'char-buy', char: '買', pinyin: 'mǎi', meaning: 'buy', where: 'Shopping', group: 'money', also: ['market-buying'], word: '買票', wordPinyin: 'mǎi piào', wordEnglish: 'buy a ticket' },
+  { id: 'char-sell', char: '賣', pinyin: 'mài', meaning: 'sell', where: 'Shops & stalls', group: 'money', also: ['market-buying'], word: '賣完了', wordPinyin: 'mài wán le', wordEnglish: 'sold out' },
   { id: 'char-discount', char: '折', pinyin: 'zhé', meaning: 'discount', where: 'Sales', group: 'money', word: '八折', wordPinyin: 'bā zhé', wordEnglish: '20% off (you pay 80%)' },
   { id: 'char-card', char: '卡', pinyin: 'kǎ', meaning: 'card', where: 'Paying', group: 'money', word: '悠遊卡', wordPinyin: 'Yōuyóukǎ', wordEnglish: 'EasyCard' },
   { id: 'char-cash', char: '現', pinyin: 'xiàn', meaning: 'now; in cash', where: 'Paying', group: 'money', word: '現金', wordPinyin: 'xiànjīn', wordEnglish: 'cash' },
-  { id: 'char-price', char: '價', pinyin: 'jià', meaning: 'price; value', where: 'Price tags', group: 'money', word: '價錢', wordPinyin: 'jiàqián', wordEnglish: 'price' },
+  { id: 'char-price', char: '價', pinyin: 'jià', meaning: 'price; value', where: 'Price tags', group: 'money', also: ['market-buying'], word: '價錢', wordPinyin: 'jiàqián', wordEnglish: 'price' },
   { id: 'char-exempt', char: '免', pinyin: 'miǎn', meaning: 'free of; exempt', where: 'Offers', group: 'money', word: '免費', wordPinyin: 'miǎnfèi', wordEnglish: 'free of charge' },
   { id: 'char-give', char: '送', pinyin: 'sòng', meaning: 'to give; to deliver', where: 'Offers', group: 'money', word: '買一送一', wordPinyin: 'mǎi yī sòng yī', wordEnglish: 'buy one, get one free' },
   { id: 'char-pay', char: '付', pinyin: 'fù', meaning: 'to pay', where: 'Checkouts', group: 'money', word: '付款', wordPinyin: 'fùkuǎn', wordEnglish: 'payment' },
-  { id: 'char-look-for', char: '找', pinyin: 'zhǎo', meaning: 'to look for; give change', where: 'Checkouts', group: 'money', word: '找錢', wordPinyin: 'zhǎoqián', wordEnglish: 'to give change' },
-  { id: 'char-expensive', char: '貴', pinyin: 'guì', meaning: 'expensive', where: 'Shopping', group: 'money', word: '太貴了', wordPinyin: 'tài guì le', wordEnglish: 'too expensive' },
+  { id: 'char-look-for', char: '找', pinyin: 'zhǎo', meaning: 'to look for; give change', where: 'Checkouts', group: 'money', also: ['market-buying'], word: '找錢', wordPinyin: 'zhǎoqián', wordEnglish: 'to give change' },
+  { id: 'char-expensive', char: '貴', pinyin: 'guì', meaning: 'expensive', where: 'Shopping', group: 'money', also: ['market-buying'], word: '太貴了', wordPinyin: 'tài guì le', wordEnglish: 'too expensive' },
+  { id: 'char-suitable', char: '宜', pinyin: 'yí', meaning: 'suitable', where: 'Bargains', group: 'money', also: ['market-buying'], word: '便宜', wordPinyin: 'piányi', wordEnglish: 'cheap' },
+  { id: 'char-special', char: '特', pinyin: 'tè', meaning: 'special', where: 'Sale signs', group: 'money', also: ['market-buying'], word: '特價', wordPinyin: 'tèjià', wordEnglish: 'special price' },
+  { id: 'char-calculate', char: '算', pinyin: 'suàn', meaning: 'to calculate', where: 'Bargaining', group: 'money', also: ['market-buying'], word: '算便宜一點', wordPinyin: 'suàn piányi yīdiǎn', wordEnglish: 'make it a bit cheaper' },
 
   // Convenience stores
   { id: 'char-super', char: '超', pinyin: 'chāo', meaning: 'super; beyond', where: 'Store names', group: 'convenience', word: '超商', wordPinyin: 'chāoshāng', wordEnglish: 'convenience store' },
@@ -193,4 +197,22 @@ export const CHARACTERS: HanziEntry[] = [
   { id: 'char-net', char: '網', pinyin: 'wǎng', meaning: 'net; internet', where: 'Wi-Fi & apps', group: 'everyday', word: '網路', wordPinyin: 'wǎnglù', wordEnglish: 'internet' },
   { id: 'char-now', char: '今', pinyin: 'jīn', meaning: 'now; this', where: 'Dates', group: 'everyday', word: '今天', wordPinyin: 'jīntiān', wordEnglish: 'today' },
   { id: 'char-bright', char: '明', pinyin: 'míng', meaning: 'bright; next', where: 'Dates', group: 'everyday', word: '明天', wordPinyin: 'míngtiān', wordEnglish: 'tomorrow' },
+
+  // Market: buying & units (traditional markets). Money characters join through `also`.
+  { id: 'char-jin', char: '斤', pinyin: 'jīn', meaning: 'catty (600 g in Taiwan)', where: 'Market prices', group: 'market-buying', word: '一斤', wordPinyin: 'yī jīn', wordEnglish: 'one jin (600 g)' },
+  { id: 'char-liang', char: '兩', pinyin: 'liǎng', meaning: 'two; 1/16 of a jin', where: 'Market scales', group: 'market-buying', word: '四兩', wordPinyin: 'sì liǎng', wordEnglish: 'four liang (150 g)' },
+  { id: 'char-bunch', char: '把', pinyin: 'bǎ', meaning: 'bunch; handful', where: 'Vegetable stalls', group: 'market-buying', word: '一把', wordPinyin: 'yī bǎ', wordEnglish: 'one bunch (e.g. of greens)' },
+  { id: 'char-round-item', char: '顆', pinyin: 'kē', meaning: 'counter for round things', where: 'Fruit stalls', group: 'market-buying', word: '一顆', wordPinyin: 'yī kē', wordEnglish: 'one (round item, e.g. an egg)' },
+  { id: 'char-long-item', char: '條', pinyin: 'tiáo', meaning: 'counter for long things', where: 'Market stalls', group: 'market-buying', word: '一條', wordPinyin: 'yī tiáo', wordEnglish: 'one (long item, e.g. a cucumber)' },
+  { id: 'char-box', char: '盒', pinyin: 'hé', meaning: 'box', where: 'Packed food', group: 'market-buying', word: '一盒', wordPinyin: 'yī hé', wordEnglish: 'one box (e.g. of strawberries)' },
+  { id: 'char-portion', char: '份', pinyin: 'fèn', meaning: 'portion; serving', where: 'Cooked food stalls', group: 'market-buying', word: '一份', wordPinyin: 'yī fèn', wordEnglish: 'one portion' },
+  { id: 'char-animal', char: '隻', pinyin: 'zhī', meaning: 'counter for animals', where: 'Poultry stalls', group: 'market-buying', word: '一隻', wordPinyin: 'yī zhī', wordEnglish: 'one (animal, e.g. a whole chicken)' },
+  { id: 'char-pick', char: '挑', pinyin: 'tiāo', meaning: 'to pick out by hand', where: 'Fruit stalls', group: 'market-buying', word: '挑水果', wordPinyin: 'tiāo shuǐguǒ', wordEnglish: 'to pick out fruit' },
+  { id: 'char-choose', char: '選', pinyin: 'xuǎn', meaning: 'to choose; to elect', where: 'Offers', group: 'market-buying', word: '任選', wordPinyin: 'rènxuǎn', wordEnglish: 'choose any (on mixed offers)' },
+  { id: 'char-cut', char: '切', pinyin: 'qiē', meaning: 'to cut', where: 'Meat & fruit stalls', group: 'market-buying', word: '切片', wordPinyin: 'qiēpiàn', wordEnglish: 'to slice' },
+  { id: 'char-kill', char: '殺', pinyin: 'shā', meaning: 'to kill', where: 'Bargaining', group: 'market-buying', word: '殺價', wordPinyin: 'shājià', wordEnglish: 'to haggle' },
+  { id: 'char-scales', char: '秤', pinyin: 'chèng', meaning: 'scales', where: 'Market stalls', group: 'market-buying', word: '磅秤', wordPinyin: 'bàngchèng', wordEnglish: 'weighing scales' },
+  { id: 'char-new', char: '新', pinyin: 'xīn', meaning: 'new', where: 'Food signs', group: 'market-buying', word: '新鮮', wordPinyin: 'xīnxiān', wordEnglish: 'fresh' },
+  { id: 'char-produce', char: '產', pinyin: 'chǎn', meaning: 'to produce', where: 'Food labels', group: 'market-buying', word: '產地', wordPinyin: 'chǎndì', wordEnglish: 'place of origin' },
+  { id: 'char-ground', char: '地', pinyin: 'dì', meaning: 'ground; place', where: 'Food signs', group: 'market-buying', word: '在地', wordPinyin: 'zàidì', wordEnglish: 'local' },
 ]

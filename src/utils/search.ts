@@ -1,5 +1,6 @@
 import { ARRIVAL_TASKS } from '../data/arrival'
 import { CHARACTER_GROUPS, CHARACTERS } from '../data/characters'
+import { inCharacterGroup } from './filters'
 import { CULTURE_SCENARIOS, CULTURE_TOPICS, HOLIDAYS } from '../data/culture'
 import { DESTINATIONS } from '../data/destinations'
 import { SERVICE_GUIDES, STORES } from '../data/essentials'
@@ -49,7 +50,7 @@ export function buildIndex(): SearchEntry[] {
       title: `${c.char} ${c.pinyin} · ${c.meaning}`,
       subtitle: `${c.word} ${c.wordPinyin} · ${c.wordEnglish} · seen on: ${c.where}`,
       path: `/arrive/mandarin?mode=chars&focus=${encodeURIComponent(c.id)}`,
-      text: [c.where, CHARACTER_GROUPS.find((g) => g.id === c.group)?.label ?? '', 'character hanzi'],
+      text: [c.where, ...CHARACTER_GROUPS.filter((g) => inCharacterGroup(c, g.id)).map((g) => g.label), 'character hanzi'],
     })),
     ...TRANSPORT_GUIDES.map((g) => ({ id: g.id, category: 'Transport' as const, title: g.name, subtitle: g.summary, path: focus('/live/transport', g.id), text: [g.chinese, g.whatItIs, g.whenUseful] })),
     ...FOODS.map((f) => ({ id: f.id, category: 'Food' as const, title: f.english, subtitle: `${f.chinese} · ${f.pinyin}`, path: focus('/live/food', f.id), text: [f.description, f.ingredientText] })),

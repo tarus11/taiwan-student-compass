@@ -467,6 +467,22 @@ describe('Mandarin characters and numbers', () => {
     expect(await screen.findByRole('dialog', { name: /Stroke order: 出/ })).toBeInTheDocument()
   })
 
+  it('filters the index to market characters, including shared money ones', async () => {
+    const user = userEvent.setup()
+    renderAt('/arrive/mandarin?mode=chars')
+    await user.click(await screen.findByRole('button', { name: 'Market: buying & units' }))
+    expect(document.getElementById('item-char-jin')).toBeInTheDocument()
+    expect(document.getElementById('item-char-money')).toBeInTheDocument()
+    expect(document.getElementById('item-char-exit')).not.toBeInTheDocument()
+  })
+
+  it('shows market price patterns labelled as made-up examples', async () => {
+    renderAt('/arrive/mandarin?mode=numbers')
+    const list = await screen.findByRole('list', { name: 'Market price patterns' })
+    expect(within(list).getByText('三個一百')).toBeInTheDocument()
+    expect(screen.getByText(/made-up practice examples, not real prices/)).toBeInTheDocument()
+  })
+
   it('converts numbers and checks practice answers', async () => {
     const user = userEvent.setup()
     renderAt('/arrive/mandarin?mode=numbers')

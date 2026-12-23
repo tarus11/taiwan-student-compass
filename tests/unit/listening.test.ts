@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { CHARACTER_GROUPS } from '../../src/data/characters'
 import { buildDeck, chooseTarget, DECKS, makeOptions, ranking, winners } from '../../src/utils/listening'
 import { emptyProgress, mergeListeningBest, parseProgressJson, validateProgress } from '../../src/utils/progress'
 
@@ -14,6 +15,14 @@ describe('listening game decks', () => {
         expect(w.pinyin && w.english).toBeTruthy()
       }
     }
+  })
+
+  it('gives every character category a set, with signs, places and directions combined', () => {
+    const ids = DECKS.map((d) => d.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const g of CHARACTER_GROUPS) expect(ids.includes(g.id) || ['places', 'directions'].includes(g.id), g.id).toBe(true)
+    expect(buildDeck('signs').map((w) => w.chinese)).toEqual(expect.arrayContaining(['入口', '夜市']))
+    expect(buildDeck('market-buying').map((w) => w.chinese)).toEqual(expect.arrayContaining(['一斤', '多少錢']))
   })
 
   it('includes greetings, convenience-store words and numbers', () => {

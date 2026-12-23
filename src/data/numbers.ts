@@ -48,6 +48,22 @@ export const NUMBER_TIPS: { id: string; title: string; text: string; example: Ma
   },
 ]
 
+/** Price patterns heard and seen at market stalls. The amounts are made-up practice examples, not real prices. */
+export const MARKET_PRICES: { id: string; line: MandarinLine; trap: string }[] = [
+  { id: 'per-jin', line: { chinese: '一斤五十', pinyin: 'yī jīn wǔshí', english: 'NT$50 per jin (600 g)' }, trap: 'The word for dollars (塊) is often dropped, and the price is not per kilogram.' },
+  { id: 'three-for', line: { chinese: '三個一百', pinyin: 'sān ge yībǎi', english: 'three for NT$100' }, trap: 'The price is for all three together, not NT$100 each.' },
+  { id: 'short-price', line: { chinese: '一百五', pinyin: 'yībǎi wǔ', english: 'NT$150' }, trap: 'Not 105: that is 一百零五 (yībǎi líng wǔ).' },
+  { id: 'discount', line: { chinese: '八折', pinyin: 'bā zhé', english: '20% off' }, trap: 'The number is the part you pay: 八折 means you pay 80%, not that you save 80%.' },
+  { id: 'one-free', line: { chinese: '買一送一', pinyin: 'mǎi yī sòng yī', english: 'buy one, get one free' }, trap: '送 can mean “to deliver”, but on offers it means “to give free”.' },
+]
+
+/** Traditional Taiwanese market weights: 16 兩 make one 斤 (台斤, 600 g). */
+export const MARKET_WEIGHTS: MandarinLine[] = [
+  { chinese: '一斤', pinyin: 'yī jīn', english: '600 g' },
+  { chinese: '半斤', pinyin: 'bàn jīn', english: '300 g' },
+  { chinese: '一兩', pinyin: 'yī liǎng', english: '37.5 g' },
+]
+
 /** Days of the week. 星期 is standard; 禮拜 is just as common in everyday Taiwanese speech. */
 export const WEEKDAYS: { english: string; chinese: string; pinyin: string; alt: string; altPinyin: string }[] = [
   { english: 'Monday', chinese: '星期一', pinyin: 'xīngqí yī', alt: '禮拜一', altPinyin: 'lǐbài yī' },

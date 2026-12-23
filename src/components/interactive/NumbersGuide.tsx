@@ -1,6 +1,6 @@
-import { Calculator, CalendarDays, CheckCircle2, Ear, RefreshCw, XCircle } from 'lucide-react'
+import { Calculator, CalendarDays, CheckCircle2, Ear, RefreshCw, Store, XCircle } from 'lucide-react'
 import { useId, useState } from 'react'
-import { DATE_TIME_LINES, DATE_TIPS, NUMBER_TIPS, NUMBER_WORDS, WEEKDAYS } from '../../data/numbers'
+import { DATE_TIME_LINES, DATE_TIPS, MARKET_PRICES, MARKET_WEIGHTS, NUMBER_TIPS, NUMBER_WORDS, WEEKDAYS } from '../../data/numbers'
 import { useAnnounce } from '../../hooks/Announcer'
 import {
   chineseDate,
@@ -319,6 +319,47 @@ export function NumbersGuide({ speechOk }: { speechOk: boolean }) {
               </div>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="market-title">
+        <h2 id="market-title" className="flex items-center gap-2 text-2xl">
+          <Store className="h-6 w-6 text-sage-ink" aria-hidden="true" /> Market prices
+        </h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-charcoal">
+          How prices are said and written at traditional markets. <strong>The amounts are made-up practice examples, not real prices.</strong>
+        </p>
+        <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="Market price patterns">
+          {MARKET_PRICES.map((p) => (
+            <li key={p.id} className="panel flex flex-col p-5">
+              <div className="flex items-start justify-between gap-3">
+                <LineText line={p.line} size="text-3xl" />
+                <ListenButton text={p.line.chinese} label={`Listen: ${p.line.chinese}, ${p.line.english}`} speechOk={speechOk} />
+              </div>
+              <p className="mt-3 border-t border-line pt-3 leading-relaxed text-charcoal">
+                <strong>Watch out:</strong> {p.trap}
+              </p>
+            </li>
+          ))}
+          <li className="panel p-5">
+            <h3 className="text-lg">Market weights</h3>
+            <ul className="mt-2 space-y-1" aria-label="Market weights">
+              {MARKET_WEIGHTS.map((w) => (
+                <li key={w.chinese} className="flex items-center justify-between gap-3">
+                  <p className="text-charcoal">
+                    <span lang="zh-Hant" className="zh text-xl font-semibold text-jade">
+                      {w.chinese}
+                    </span>{' '}
+                    <span className="font-medium text-terracotta-ink">{w.pinyin}</span> = {w.english}
+                  </p>
+                  <ListenButton text={w.chinese} label={`Listen: ${w.chinese}, ${w.english}`} speechOk={speechOk} />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm text-muted">
+              This is the Taiwanese <span lang="zh-Hant">台斤</span>. In mainland China a <span lang="zh-Hant">斤</span> is 500 g.
+            </p>
+          </li>
         </ul>
       </section>
 

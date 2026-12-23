@@ -8,7 +8,7 @@ import { DESTINATIONS } from '../../src/data/destinations'
 import { SERVICE_GUIDES, STORES } from '../../src/data/essentials'
 import { DIETARY_OPTIONS, FOODS } from '../../src/data/food'
 import { IMAGE_CREDITS } from '../../src/data/imageCredits'
-import { DATE_TIME_LINES, DATE_TIPS, NUMBER_TIPS, NUMBER_WORDS, WEEKDAYS } from '../../src/data/numbers'
+import { DATE_TIME_LINES, DATE_TIPS, MARKET_PRICES, MARKET_WEIGHTS, NUMBER_TIPS, NUMBER_WORDS, WEEKDAYS } from '../../src/data/numbers'
 import { ICE_LEVELS, NIGHT_MARKET_TIPS, NIGHT_MARKETS, ORDERING_PHRASES, SUGAR_LEVELS } from '../../src/data/nightMarkets'
 import { PHRASES } from '../../src/data/phrases'
 import { RESOURCES } from '../../src/data/resources'
@@ -160,6 +160,10 @@ describe('character index and numbers', () => {
       expect(c.where.length).toBeGreaterThan(0)
       expect(c.where.length).toBeLessThanOrEqual(20)
       expect(groups).toContain(c.group)
+      for (const g of c.also ?? []) {
+        expect(groups).toContain(g)
+        expect(g).not.toBe(c.group)
+      }
       expect(c.word).toContain(c.char)
       expect(c.meaning && c.wordPinyin && c.wordEnglish).toBeTruthy()
     }
@@ -181,6 +185,12 @@ describe('character index and numbers', () => {
     expect(WEEKDAYS.map((w) => w.chinese)).toEqual(['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期天'])
     for (const w of WEEKDAYS) expect(w.alt && w.altPinyin).toBeTruthy()
     expect(DATE_TIPS.length).toBeGreaterThanOrEqual(3)
+  })
+
+  it('has complete market price patterns and weights', () => {
+    expect(new Set(MARKET_PRICES.map((p) => p.id)).size).toBe(MARKET_PRICES.length)
+    for (const p of MARKET_PRICES) expect(p.trap && p.line.chinese && p.line.pinyin && p.line.english).toBeTruthy()
+    expect(MARKET_WEIGHTS.map((w) => w.english)).toEqual(['600 g', '300 g', '37.5 g'])
   })
 })
 

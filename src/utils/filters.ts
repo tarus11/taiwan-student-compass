@@ -80,6 +80,9 @@ export function filterResources(resources: DigitalResource[], query: string, cat
   )
 }
 
+/** Whether a character belongs to a category, as its main one or an extra one. */
+export const inCharacterGroup = (e: HanziEntry, group: CharacterGroup) => e.group === group || !!e.also?.includes(group)
+
 export function filterCharacters(entries: HanziEntry[], query: string, groups: CharacterGroup[]): HanziEntry[] {
-  return entries.filter((e) => anyOf(groups, e.group) && matchesQuery(query, [e.char, e.pinyin, e.meaning, e.where, e.word, e.wordPinyin, e.wordEnglish]))
+  return entries.filter((e) => overlaps(groups, [e.group, ...(e.also ?? [])]) && matchesQuery(query, [e.char, e.pinyin, e.meaning, e.where, e.word, e.wordPinyin, e.wordEnglish]))
 }

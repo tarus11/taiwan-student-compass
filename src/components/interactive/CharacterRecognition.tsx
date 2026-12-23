@@ -173,7 +173,7 @@ function Round({
   return (
     <div className="panel mx-auto mt-8 max-w-3xl p-5 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
-        <p data-testid="recognition-category">{groupLabel(q.item.group)} · Character recognition</p>
+        <p data-testid="recognition-category">{groupLabel(set === 'all' ? q.item.group : set)} · Character recognition</p>
         <p>
           Character {index + 1} of {questions.length}
         </p>

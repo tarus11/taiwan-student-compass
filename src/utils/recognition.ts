@@ -1,5 +1,6 @@
 import { CHARACTER_GROUPS, CHARACTERS } from '../data/characters'
 import type { CharacterGroup, HanziEntry } from '../types/content'
+import { inCharacterGroup } from './filters'
 import { shuffle } from './text'
 
 /**
@@ -37,16 +38,17 @@ export function makeQuestions(set: RecognitionSet, rand: () => number = Math.ran
     set === 'all'
       ? shuffle(pool, rand).slice(0, MIXED_ROUND)
       : shuffle(
-          pool.filter((c) => c.group === set),
+          pool.filter((c) => inCharacterGroup(c, set)),
           rand,
         )
   return items.map((item) => {
+    const group = set === 'all' ? item.group : set
     const same = shuffle(
-      pool.filter((c) => c.group === item.group && c.id !== item.id),
+      pool.filter((c) => inCharacterGroup(c, group) && c.id !== item.id),
       rand,
     )
     const other = shuffle(
-      pool.filter((c) => c.group !== item.group),
+      pool.filter((c) => !inCharacterGroup(c, group)),
       rand,
     )
     const wrong = [...same, ...other].slice(0, OPTION_COUNT - 1)
